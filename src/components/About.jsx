@@ -177,12 +177,12 @@ export default function About() {
     {
       icon: <FiLayers size={28} />,
       title: 'Projects',
-      desc: 'VendorBridge ERP · AssetFlow ERP · Smart Grid Telemetry',
+      desc: 'VendorBridge ERP · AssetFlow ERP · AuditLens · Cuebolt',
     },
     {
       icon: <FiAward size={28} />,
       title: 'Achievements',
-      desc: 'Redis Associate Developer (92%) · NPTEL C++ Elite Topper (Top 5% of 26,183) · 250+ LeetCode solved',
+      desc: 'Redis Associate Developer (92%) · Oracle Agentic AI Foundations · NPTEL C++ Elite (Top 5% of 26,183) · 250+ LeetCode solved',
     },
   ];
 
@@ -315,22 +315,25 @@ export default function About() {
             I&rsquo;m a results-driven <span className="text-[#D4AF37] font-semibold">Software Engineer</span>{' '}
             who{' '}
             <span className="text-[#D4AF37] font-semibold">
-              engineers scalable systems and accessible interfaces
+              engineers scalable backends and accessible interfaces
             </span>{' '}
-            — spanning high-concurrency backends, modern full-stack front ends, and autonomous LLM
-            orchestration. I build secure, high-performance web systems with{' '}
+            — high-concurrency Node.js and NestJS services, modern React front ends, and
+            evidence-grounded LLM pipelines. I build with{' '}
             <span className="text-[#cbb59d] font-medium">React</span>,{' '}
             <span className="text-[#cbb59d] font-medium">TypeScript</span>,{' '}
             <span className="text-[#cbb59d] font-medium">NestJS</span> and{' '}
-            <span className="text-[#cbb59d] font-medium">PostgreSQL</span>, ship them on{' '}
+            <span className="text-[#cbb59d] font-medium">PostgreSQL</span>, ship on{' '}
             <span className="text-[#cbb59d] font-medium">AWS</span> with Docker, Nginx and Prometheus,
-            and keep them correct under concurrency with row locks, triggers and role-based access
+            and keep systems correct under concurrency with row locks, triggers and role-based access
             control.
           </Rise>
           <Rise as="p" delay={0.1} className="text-[#E8DFD8] text-sm md:text-base lg:text-lg xl:text-xl leading-relaxed max-w-2xl">
-            Strong DSA and OOP fundamentals —{' '}
-            <span className="text-[#D4AF37] font-semibold">250+ LeetCode problems solved</span> — keep
-            my code clean and highly optimized. Most recently a{' '}
+            The numbers I can stand behind:{' '}
+            <span className="text-[#D4AF37] font-semibold">692 automated checks</span> across 8 suites
+            on VendorBridge, <span className="text-[#D4AF37] font-semibold">451</span> on AssetFlow,{' '}
+            <span className="text-[#D4AF37] font-semibold">p95 35.4 ms at 25 VUs</span> under k6 load,
+            and <span className="text-[#D4AF37] font-semibold">88.2% single-agent accuracy</span> on
+            AuditLens&rsquo; 62-case synthetic harness. Most recently a{' '}
             <span className="text-[#D4AF37] font-semibold">Full Stack Developer Intern at Kagnus</span>{' '}
             Engineering Network (remote), where I built the VendorBridge procurement ERP. Currently
             pursuing my B.Tech in Electrical Engineering at Punjab Engineering College, Chandigarh (GPA

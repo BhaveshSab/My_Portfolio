@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { useScroll, useTransform, useSpring } from "framer-motion";
 import useIsMobile from '../utils/useIsMobile';
+import { createFrameSequence } from '../utils/frameSequence';
 
 /**
  * "Welcome to my Portfolio" — the laptop cinematic.
@@ -29,8 +30,11 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
   const canvasRef = useRef(null);
   const canvasWrapRef = useRef(null);
   const headingRef = useRef(null);
-  const images = useRef([]);
-  const [loaded, setLoaded] = useState(false);
+  const sequenceRef = useRef(null);
+  const renderRef = useRef(null);
+  // `ready` flips on the first decoded frame; the remaining 239 stream in
+  // behind the already-painted canvas instead of blocking a full-screen loader.
+  const [ready, setReady] = useState(false);
   const [loadingProgress, setLoadingProgress] = useState(0);
 
   // 1. Scroll tracking, scoped to this section
@@ -76,7 +80,10 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
     const sync = () => {
       if (canvasWrapRef.current) {
         canvasWrapRef.current.style.opacity = opacity.get().toFixed(4);
-        canvasWrapRef.current.style.filter = blur.get();
+        // Skip identity filters: a `blur(0px)` still costs a filter pass.
+        const blurValue = blur.get();
+        canvasWrapRef.current.style.filter =
+          blurValue === 'blur(0px)' ? '' : blurValue;
       }
       if (headingRef.current) {
         headingRef.current.style.opacity = headingOpacity.get().toFixed(4);
@@ -103,7 +110,7 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
       if (done) return;
       const r = el.getBoundingClientRect();
       const vh = window.innerHeight || 1;
-      if (r.top < vh * 1.5 && r.bottom > -vh) {
+      if (r.top < vh * 2.2 && r.bottom > -vh) {
         done = true;
         setNearViewport(true);
         window.removeEventListener('scroll', check);
@@ -119,36 +126,31 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
     };
   }, []);
 
-  // Preloading — robust, StrictMode-safe, never hangs on failures; starts
-  // only when the section is near the viewport.
+  // Streaming preload — starts only when the section approaches, paints on the
+  // first decoded frame, then fetches the rest in scroll order through a small
+  // pool so the browser is not hit with 240 simultaneous requests.
   useEffect(() => {
     if (!nearViewport) return;
-    let cancelled = false;
-    let loadedCount = 0;
-    images.current = [];
-
-    for (let i = 0; i < frameCount; i++) {
-      const img = new Image();
-      img.src = frameUrl(i);
-      const done = () => {
-        if (cancelled) return;
-        loadedCount++;
-        setLoadingProgress(Math.floor((loadedCount / frameCount) * 100));
-        if (loadedCount === frameCount) setLoaded(true);
-      };
-      img.onload = done;
-      img.onerror = done;
-      images.current.push(img);
-    }
-
+    const sequence = createFrameSequence({
+      count: frameCount,
+      urlFor: frameUrl,
+      concurrency: 6,
+      onFirstFrame: () => setReady(true),
+      onProgress: (settled, total) => {
+        setLoadingProgress(Math.floor((settled / total) * 100));
+        if (renderRef.current) renderRef.current();
+      },
+    });
+    sequenceRef.current = sequence;
     return () => {
-      cancelled = true;
+      sequence.cancel();
+      if (sequenceRef.current === sequence) sequenceRef.current = null;
     };
   }, [frameCount, nearViewport]);
 
   // Canvas rendering — redraw whenever the scrubbed frame changes
   useEffect(() => {
-    if (!loaded) return;
+    if (!ready) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -158,7 +160,8 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
         0,
         Math.min(frameCount - 1, Math.round(frameIndex.get()))
       );
-      const img = images.current[index];
+      // Nearest decoded frame — scrubbing never stalls on an in-flight one.
+      const img = sequenceRef.current?.get(index);
       if (!img || !img.complete || img.naturalHeight === 0) return;
 
       const { clientWidth: cw, clientHeight: ch } = canvas;
@@ -192,15 +195,17 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
       render();
     };
 
+    renderRef.current = render;
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
     const unsubscribe = frameIndex.on("change", render);
 
     return () => {
+      renderRef.current = null;
       window.removeEventListener("resize", resizeCanvas);
       unsubscribe();
     };
-  }, [loaded, frameIndex, frameCount]);
+  }, [ready, frameIndex, frameCount]);
 
   return (
     <section
@@ -210,8 +215,9 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
     >
       {/* Sticky full-screen viewport: canvas pinned while the track scrolls */}
       <div className="sticky top-0 left-0 w-full h-screen overflow-hidden flex items-center justify-center perspective-2000">
-        {/* Loading overlay */}
-        {!loaded && (
+        {/* Loading overlay — only until the FIRST frame decodes; the rest of
+            the sequence streams in behind the already-painted canvas. */}
+        {!ready && (
           <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-black">
             <div className="text-[#cbb59d] font-mono text-[10px] uppercase tracking-[0.5em] mb-4">
               Syncing Core Frames... {loadingProgress}%
@@ -219,7 +225,7 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
             <div className="w-1/4 h-[1px] bg-[#cbb59d]/10 overflow-hidden">
               <div
                 className="h-full bg-[#cbb59d] transition-all duration-300 ease-out"
-                style={{ width: `${loadingProgress}%` }}
+                style={{ width: `${Math.max(6, loadingProgress)}%` }}
               />
             </div>
           </div>

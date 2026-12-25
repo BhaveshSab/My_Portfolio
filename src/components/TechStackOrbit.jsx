@@ -46,6 +46,12 @@ import {
   SiPostman,
   SiGit,
   SiGoogle,
+  SiNginx,
+  SiPrometheus,
+  SiGrafana,
+  SiReactrouter,
+  SiVite,
+  SiTerraform,
 } from 'react-icons/si';
 
 const SECTION_CARDS = [
@@ -55,54 +61,54 @@ const SECTION_CARDS = [
     title: 'Languages & Core',
     tagline: 'Algorithmic Problem Solving & Type Safety',
     categoryIcon: FiCode,
-    skills: ['C++', 'Python', 'JavaScript', 'TypeScript', 'DSA', 'OOPs'],
-    metrics: '250+ LeetCode Solved | Elite NPTEL C++ (Top 5%)',
+    skills: ['C++', 'Python', 'JavaScript', 'TypeScript', 'SQL', 'DSA', 'OOPs'],
+    metrics: '250+ LeetCode | NPTEL C++ Elite (Top 5% of 26,183)',
     description:
-      'Expertise in low-level memory handling, algorithm design, asynchronous paradigms, and strict full-stack type safety.',
+      'Low-level C++ and Python fundamentals behind 250+ LeetCode problems, paired with strict TypeScript across every project.',
   },
   {
     id: 'frontend',
     code: '02 // CLIENT',
     title: 'Frontend Ecosystem',
-    tagline: 'Reactive UI & Performant Web Apps',
+    tagline: 'Accessible UI & Performant Web Apps',
     categoryIcon: FiLayout,
-    skills: ['React.js', 'TypeScript', 'Radix UI', 'Tailwind CSS', 'Framer Motion', 'shadcn/ui'],
-    metrics: 'SSR / SSG Architecture | Dynamic Layout Animations',
+    skills: ['React.js', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'Framer Motion', 'React Router', 'Vite'],
+    metrics: '146 kB gzipped first load | 128 Vitest checks',
     description:
-      'Building modular glassmorphic component systems, state management feeds, and fluid interactive animations.',
+      'Accessible React interfaces — focus-trapped dialogs, WAI-ARIA comboboxes, light/dark token themes and code-split routes.',
   },
   {
     id: 'backend',
     code: '03 // SERVER',
     title: 'Backend & Systems',
-    tagline: 'Scalable Microservices & Real-Time APIs',
+    tagline: 'High-Concurrency APIs & Data Integrity',
     categoryIcon: FiServer,
-    skills: ['Node.js', 'NestJS', 'Express.js', 'REST APIs', 'JWT Auth', 'Redis'],
-    metrics: 'Concurrency Locking | Row-Level Transactional Safety',
+    skills: ['Node.js', 'NestJS', 'Express.js', 'REST APIs', 'PostgreSQL', 'Prisma ORM', 'Redis', 'JWT Auth'],
+    metrics: '100 HTTP handlers | 66-endpoint REST API',
     description:
-      'Architecting RESTful endpoints, real-time bi-directional socket pipelines, and secure stateless token authentication.',
+      'NestJS and Express services on PostgreSQL with row locks, GiST exclusion constraints, BullMQ outboxes and Redis rate limiting.',
   },
   {
     id: 'database-cloud',
     code: '04 // INFRA',
-    title: 'Database & Cloud',
-    tagline: 'Relational Schemas & Container Deployments',
+    title: 'Database, Cloud & DevOps',
+    tagline: 'Relational Schemas, Containers & Observability',
     categoryIcon: FiDatabase,
-    skills: ['PostgreSQL', 'MongoDB', 'Prisma ORM', 'Advanced SQL', 'AWS (EC2/S3)', 'Docker'],
-    metrics: '18-Table Procurement Schema | 13-Model Asset Schema',
+    skills: ['PostgreSQL', 'Redis', 'Docker', 'Nginx', 'AWS (EC2/S3)', 'Prometheus', 'Grafana', 'Terraform'],
+    metrics: '14-service Compose stack | 18 alert rules',
     description:
-      'ACID-compliant relational database modeling, NoSQL document indexing, Dockerized isolation, and AWS cloud compute.',
+      'Docker Compose on AWS EC2 with Terraform, Prometheus/Grafana alerting, nightly S3 backups and rehearsed restores (14 s from S3).',
   },
   {
     id: 'ai-tools',
     code: '05 // AGENTIC',
-    title: 'AI & Developer Tools',
-    tagline: 'Automations & Multi-Model Workflows',
+    title: 'AI & Agentic Systems',
+    tagline: 'MCP Tools, Hybrid Retrieval & Evaluation',
     categoryIcon: FiZap,
-    skills: ['Scikit-learn', 'Streamlit', 'MQTT / ESP32', 'n8n Workflows', 'Postman', 'Git & GitHub'],
-    metrics: 'Isolation Forest Anomalies | 11 Alert Rules',
+    skills: ['LLM Integration', 'MCP', 'RAG', 'Python', 'pgvector', 'Redis', 'Docker', 'Git & GitHub'],
+    metrics: '88.2% single-agent accuracy | 0 wrong non-refusal verdicts',
     description:
-      'Streaming ESP32 telemetry into Python anomaly-detection pipelines, alongside self-hosted automation and CI workflows.',
+      'MCP tool servers, hybrid full-text + pgvector retrieval, refusal gates, verbatim citations and prompt-injection testing, scored on a 62-case synthetic harness.',
   },
 ];
 
@@ -143,6 +149,16 @@ const SKILL_ICONS = {
   Postman: SiPostman,
   'Git & GitHub': SiGit,
   Vercel: SiVercel,
+  SQL: FiDatabase,
+  'React Router': SiReactrouter,
+  Vite: SiVite,
+  MCP: FiCpu,
+  RAG: FiZap,
+  pgvector: SiPostgresql,
+  Terraform: SiTerraform,
+  Nginx: SiNginx,
+  Prometheus: SiPrometheus,
+  Grafana: SiGrafana,
 };
 
 // Official brand colors for each skill logo (dark-brand marks fall back to a light tone on the black surface)
@@ -177,6 +193,16 @@ const BRAND_COLORS = {
   Postman: '#FF6C37',
   'Git & GitHub': '#F05032',
   Vercel: '#E8DFD8',
+  SQL: '#E8DFD8',
+  'React Router': '#CA4245',
+  Vite: '#646CFF',
+  MCP: '#D4AF37',
+  RAG: '#D4AF37',
+  pgvector: '#699ECA',
+  Terraform: '#7B42BC',
+  Nginx: '#009639',
+  Prometheus: '#E6522C',
+  Grafana: '#F46800',
 };
 
 // Dock orchestration variants — tiles stagger upward from below the dock

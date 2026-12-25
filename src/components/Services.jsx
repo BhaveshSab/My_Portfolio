@@ -22,22 +22,22 @@ export default function Services() {
     {
       icon: <FiLayout size={24} />,
       title: "Frontend Development",
-      p: "Create responsive, fast, and modern user interfaces using React, Tailwind CSS, and reusable components.",
+      p: "Build accessible, fast interfaces with React 18/19, TypeScript and Tailwind CSS — token-based light/dark themes, focus-trapped dialogs and code-split routes.",
     },
     {
       icon: <FiServer size={24} />,
       title: "Backend & API Design",
-      p: "Design and develop secure REST APIs and database integration using FastAPI, Node.js, and MongoDB.",
+      p: "Design Node.js, NestJS and Express APIs on PostgreSQL with Prisma, row locks, Redis rate limiting and role-based access control.",
     },
     {
       icon: <FiCloud size={24} />,
       title: "Deployment & Hosting",
-      p: "Deploy applications on cloud platforms with domain setup and production-ready server configurations.",
+      p: "Ship on AWS EC2 with Docker Compose, Nginx and Let's Encrypt TLS, Terraform, Prometheus/Grafana alerting and rehearsed S3 restores.",
     },
     {
       icon: <FiZap size={24} />,
       title: "Real-Time Solutions",
-      p: "Develop features like chat apps and live notifications using WebSockets and FastAPI.",
+      p: "Add live features with WebSockets, WebRTC streaming, BullMQ background workers and Redis-backed limits.",
     },
   ];
 
@@ -157,16 +157,16 @@ export default function Services() {
 
               <div className="flex gap-4 mb-8">
                 <div className="h-10 px-3 bg-[#cbb59d] flex items-center justify-center rounded-sm">
-                   <span className="text-black font-black text-[10px] tracking-tighter">AGROGANAM</span>
+                   <span className="text-black font-black text-[10px] tracking-tighter">KAGNUS</span>
                 </div>
                 <div className="h-10 px-3 border border-[#8C6D4F]/20 flex items-center justify-center rounded-sm">
-                   <span className="text-[#E8DFD8] font-bold text-[10px] tracking-widest">INCUBATION</span>
+                   <span className="text-[#E8DFD8] font-bold text-[10px] tracking-widest">INTERNSHIP</span>
                 </div>
               </div>
 
               <p className="text-[#B8976B] font-light text-sm leading-relaxed mb-12">
-                Completed a 6-month internship at <span className="text-[#E8DFD8] font-medium">Agroganam Technologies</span>, 
-                delivering production-level apps and collaborating on real-time incubation center projects.
+                Worked as a <span className="text-[#E8DFD8] font-medium">Full Stack Developer Intern at Kagnus Engineering Network</span> (Oct – Nov 2026), 
+                building VendorBridge — a procurement ERP with 66 REST endpoints and 692 automated checks.
               </p>
 
               <div className="mt-auto space-y-6">

@@ -29,12 +29,57 @@ const ITEMS = [
     title: 'Full stack developer intern',
     org: 'Kagnus Engineering Network · Remote',
     points: [
-      'Built VendorBridge, a procurement ERP covering RFQs, approvals, purchase orders and invoices, with 40+ REST endpoints and 4 role-based tiers.',
-      'Made approvals race-safe with row locks and an append-only audit log, backed by 400+ automated tests.',
+      'Built VendorBridge, a procurement ERP with a REST API of 66 endpoints on a 25-model Prisma schema and 4 role-based tiers.',
+      'Made approvals race-safe with row locks and an append-only double-entry AP ledger; 692 automated checks across 8 suites.',
     ],
     links: [
       { label: 'VendorBridge repo', href: 'https://github.com/BhaveshSab/VendorBridge-kagnus' },
       { label: 'Live demo', href: 'https://vendor-bridge-kagnus.vercel.app' },
+    ],
+  },
+  {
+    id: 'assetflow',
+    year: '2026',
+    date: 'JUL 2026 – DEC 2026',
+    title: 'AssetFlow',
+    org: 'Asset and resource management ERP · Self-hosted',
+    points: [
+      'Built a NestJS platform with 100 HTTP handlers across 18 controllers and a React 18 SPA; 451 Jest and Vitest checks and a 12-job CI pipeline.',
+      'Self-hosted on AWS EC2 with Docker Compose, Nginx, Prometheus and Grafana — p95 35.4 ms at 25 VUs, 14 s restore from S3.',
+    ],
+    links: [
+      { label: 'Source', href: 'https://github.com/BhaveshSab/assetflow' },
+      { label: 'Live demo', href: 'https://www.bhaveshsabnani.tech/assetflow/' },
+    ],
+  },
+  {
+    id: 'auditlens',
+    year: '2026',
+    date: 'NOV 2026 – DEC 2026',
+    title: 'AuditLens',
+    org: 'Evidence-grounded policy review · MCP + hybrid retrieval',
+    points: [
+      'MCP stdio server with six read-only tools and hybrid full-text + pgvector retrieval; 88.2% single-agent accuracy over 62 synthetic cases × 3 live repeats.',
+      '0 wrong non-refusal verdicts across 153 prompt-injection rows; 118 passing tests and 3 CI jobs.',
+    ],
+    links: [
+      { label: 'AuditLens repo', href: 'https://github.com/BhaveshSab/auditlens' },
+      { label: 'Live demo', href: 'https://www.bhaveshsabnani.tech/auditlens/' },
+    ],
+  },
+  {
+    id: 'cuebolt',
+    year: '2026',
+    date: 'DEC 2026 – PRESENT',
+    title: 'Cuebolt',
+    org: 'Concurrent computer-use agent · WebRTC + DeepSeek',
+    points: [
+      'Four async loops with latest-frame backpressure; time to first command p95 974 ms sequential and 929 ms concurrent.',
+      '30/30 acknowledged clicks and 0 wrong clicks on a 34-target Calculator benchmark; 50 engine tests.',
+    ],
+    links: [
+      { label: 'Cuebolt repo', href: 'https://github.com/BhaveshSab/Cuebolt' },
+      { label: 'Live demo', href: 'https://bhaveshsab.github.io/Cuebolt/demo/' },
     ],
   },
   {
@@ -46,21 +91,6 @@ const ITEMS = [
     points: [
       'Redis Associate Developer, scored 92%.',
       'Oracle Agentic AI Certified Foundations Associate.',
-    ],
-  },
-  {
-    id: 'assetflow',
-    year: '2026',
-    date: 'JUL 2026 – NOV 2026',
-    title: 'AssetFlow',
-    org: 'Asset and resource management ERP · Self-hosted',
-    points: [
-      'Built a 13-screen React app on a NestJS backend with 79 REST endpoints and role-based access across 4 roles.',
-      'Deployed it on AWS EC2 with Docker, Nginx, Prometheus and Grafana, with nightly encrypted backups to S3.',
-    ],
-    links: [
-      { label: 'Source', href: 'https://github.com/BhaveshSab/assetflow' },
-      { label: 'Live demo', href: 'https://odoohackathon-ujkn.vercel.app' },
     ],
   },
   {

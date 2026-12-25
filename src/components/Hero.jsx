@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { useScroll, useSpring, useTransform } from 'framer-motion';
 import useIsMobile from '../utils/useIsMobile';
+import { createFrameSequence } from '../utils/frameSequence';
 import { FiArrowRight, FiDownload } from 'react-icons/fi';
 import { TextShimmer } from './ui/text-shimmer';
 
@@ -83,14 +84,17 @@ function Reveal({ progress, range, className, children, y = 30 }) {
 function DesktopHero() {
   const sectionRef = useRef(null);
   const canvasRef = useRef(null);
-  const imagesRef = useRef([]);
+  const sequenceRef = useRef(null);
+  const renderRef = useRef(null);
   const bgWrapRef = useRef(null);
   const canvasFadeRef = useRef(null);
   const brandRef = useRef(null);
   const titleRef = useRef(null);
   const uiRef = useRef(null);
   const hintRef = useRef(null);
-  const [loaded, setLoaded] = useState(false);
+  // `ready` flips on the FIRST decoded frame (not the last), so the hero
+  // paints immediately and the rest of the clip streams in behind it.
+  const [ready, setReady] = useState(false);
   const [loadingProgress, setLoadingProgress] = useState(0);
 
   // --- ONE scroll source of truth for the whole section ---
@@ -131,11 +135,18 @@ function DesktopHero() {
     const sync = () => {
       if (bgWrapRef.current) {
         bgWrapRef.current.style.transform = `scale(${bgScale.get().toFixed(4)})`;
-        bgWrapRef.current.style.filter = `brightness(${bgBrightness.get().toFixed(4)})`;
+        // Only attach a filter when it actually changes the pixels — an
+        // identity `brightness(1)` filter still forces a full-screen filter
+        // pass on every scroll frame.
+        const brightness = bgBrightness.get();
+        bgWrapRef.current.style.filter =
+          brightness < 0.999 ? `brightness(${brightness.toFixed(4)})` : '';
       }
       if (canvasFadeRef.current) {
         canvasFadeRef.current.style.opacity = canvasOpacity.get().toFixed(3);
-        canvasFadeRef.current.style.filter = canvasBlur.get();
+        const blurValue = canvasBlur.get();
+        canvasFadeRef.current.style.filter =
+          blurValue === 'blur(0px)' ? '' : blurValue;
       }
       if (brandRef.current) brandRef.current.style.transform = `translateY(${brandY.get().toFixed(2)}px)`;
       if (titleRef.current) titleRef.current.style.transform = `translateY(${titleY.get().toFixed(2)}px)`;
@@ -166,45 +177,41 @@ function DesktopHero() {
     hintOpacity,
   ]);
 
-  // Preload every frame before painting anything
+  // Stream the frames in: frame 0 first at high priority, the rest through a
+  // 6-connection pool. Painting starts on the first decoded frame.
   useEffect(() => {
-    let cancelled = false;
-    let loadedCount = 0;
-    imagesRef.current = [];
-
-    for (let i = 0; i < FRAME_COUNT; i++) {
-      const img = new Image();
-      img.src = frameUrl(i);
-      const done = () => {
-        if (cancelled) return;
-        loadedCount++;
-        setLoadingProgress(Math.floor((loadedCount / FRAME_COUNT) * 100));
-        if (loadedCount === FRAME_COUNT) setLoaded(true);
-      };
-      img.onload = done;
-      img.onerror = done; // count failures too — never hang on the loader
-      imagesRef.current.push(img);
-    }
-
+    const sequence = createFrameSequence({
+      count: FRAME_COUNT,
+      urlFor: frameUrl,
+      concurrency: 6,
+      onFirstFrame: () => setReady(true),
+      onProgress: (settled, total) => {
+        setLoadingProgress(Math.floor((settled / total) * 100));
+        if (renderRef.current) renderRef.current();
+      },
+    });
+    sequenceRef.current = sequence;
     return () => {
-      cancelled = true;
+      sequence.cancel();
+      if (sequenceRef.current === sequence) sequenceRef.current = null;
     };
   }, []);
 
   // Draw frames onto the canvas whenever the scroll-driven frame changes
   useEffect(() => {
-    if (!loaded) return;
+    if (!ready) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
 
     const render = () => {
-      if (!canvasRef.current || !imagesRef.current.length) return;
+      if (!canvasRef.current || !sequenceRef.current) return;
       const index = Math.max(
         0,
         Math.min(FRAME_COUNT - 1, Math.round(frame.get()))
       );
-      const img = imagesRef.current[index];
+      // Nearest decoded frame — scrubbing never stalls on an in-flight one.
+      const img = sequenceRef.current.get(index);
       if (!img || !img.complete || img.naturalHeight === 0) return;
 
       const { clientWidth: cw, clientHeight: ch } = canvasRef.current;
@@ -241,16 +248,18 @@ function DesktopHero() {
       ctx.drawImage(img, x, y, dw, dh);
     };
 
+    renderRef.current = render;
     const onResize = () => render();
     render();
 
     const unsubscribe = frame.on('change', render);
     window.addEventListener('resize', onResize);
     return () => {
+      renderRef.current = null;
       unsubscribe();
       window.removeEventListener('resize', onResize);
     };
-  }, [loaded, frame]);
+  }, [ready, frame]);
 
   return (
     <section
@@ -265,8 +274,9 @@ function DesktopHero() {
           viewport heights of scrolling, with a light spring smoothing the
           scrub so the frames still glide rather than snap. */}
       <div className="sticky top-0 h-screen w-full overflow-hidden">
-        {/* Loading state (frames are decoding) */}
-        {!loaded && (
+        {/* Loading state — only until the FIRST frame decodes; the rest of the
+            clip streams in behind the already-visible hero. */}
+        {!ready && (
           <div className="absolute inset-0 z-[70] flex flex-col items-center justify-center bg-black">
             <div className="text-[#E8DFD8]/70 font-mono text-xs uppercase tracking-[0.3em] mb-4">
               &gt; INITIALIZING_CORE_SYSTEM
@@ -274,7 +284,7 @@ function DesktopHero() {
             <div className="w-64 h-[1px] bg-[#cbb59d]/10 overflow-hidden">
               <div
                 className="h-full bg-[#cbb59d] transition-all duration-300 ease-out"
-                style={{ width: `${loadingProgress}%` }}
+                style={{ width: `${Math.max(8, loadingProgress)}%` }}
               />
             </div>
           </div>
@@ -294,7 +304,7 @@ function DesktopHero() {
         <div
           ref={bgWrapRef}
           className="absolute inset-0 z-10 will-change-transform"
-          style={{ transform: 'scale(1)', filter: 'brightness(1)' }}
+          style={{ transform: 'scale(1)' }}
         >
           <div
             ref={canvasFadeRef}

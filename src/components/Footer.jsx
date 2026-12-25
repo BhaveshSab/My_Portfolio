@@ -132,7 +132,7 @@ const Footer = () => {
           >
             <h4 className="text-sm font-mono font-bold text-[#D4AF37] tracking-[0.35em] uppercase">Neural_Network</h4>
             <div className="flex flex-wrap gap-2">
-              {['Vite', 'React', 'GSAP', 'Framer', 'Three.js'].map((tech) => (
+              {['React 19', 'Vite', 'Tailwind', 'Framer Motion', 'GSAP'].map((tech) => (
                 <span key={tech} className="px-4 py-1.5 bg-[#cbb59d]/10 border border-[#cbb59d]/30 rounded-full text-xs text-[#E8DFD8] tracking-widest hover:border-[#D4AF37] hover:text-[#D4AF37] hover:shadow-[0_0_12px_rgba(212,175,55,0.25)] transition-all cursor-default">
                   {tech.toUpperCase()}
                 </span>
@@ -141,11 +141,11 @@ const Footer = () => {
             <div className="pt-4 space-y-3">
               <div className="flex items-center space-x-2.5 text-[11px] text-[#cbb59d] tracking-widest uppercase">
                 <FiShield className="text-[#D4AF37] text-sm" />
-                <span>Encrypted Transaction</span>
+                <span>HTTPS · Let's Encrypt TLS</span>
               </div>
               <div className="flex items-center space-x-2.5 text-[11px] text-[#cbb59d] tracking-widest uppercase">
                 <FiActivity className="text-[#D4AF37] text-sm" />
-                <span>Uptime: 99.98%</span>
+                <span>p95 35.4 ms @ 25 VUs</span>
               </div>
             </div>
           </motion.div>

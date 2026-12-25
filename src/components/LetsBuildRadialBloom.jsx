@@ -12,10 +12,9 @@ import {
   SiDocker,
   SiPrometheus,
   SiGrafana,
-  SiEspressif,
-  SiMqtt,
+  SiOpenai,
 } from 'react-icons/si';
-import { FiCloud, FiTerminal } from 'react-icons/fi';
+import { FiCloud, FiCpu, FiTerminal } from 'react-icons/fi';
 
 /**
  * LET'S BUILD — a clean, self-contained showcase.
@@ -86,12 +85,12 @@ const TILES = [
     ],
   },
   {
-    id: 'iot',
-    name: 'IOT TELEMETRY',
-    sub: 'ESP32 & MQTT',
+    id: 'ai',
+    name: 'MCP & RAG',
+    sub: 'AI Agents',
     logos: [
-      { Icon: SiEspressif, name: 'ESP32', color: '#E7352C' },
-      { Icon: SiMqtt, name: 'MQTT', color: '#B07BB0' },
+      { Icon: FiCpu, name: 'MCP', color: '#D4AF37' },
+      { Icon: SiOpenai, name: 'LLM', color: '#E8DFD8' },
     ],
   },
   {
