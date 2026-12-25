@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import useIsMobile from '../utils/useIsMobile';
 import { createFrameSequence } from '../utils/frameSequence';
 import { FiArrowRight, FiDownload } from 'react-icons/fi';

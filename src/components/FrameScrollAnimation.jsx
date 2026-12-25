@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useScroll, useTransform, useSpring } from "framer-motion";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import useIsMobile from '../utils/useIsMobile';
 import { createFrameSequence } from '../utils/frameSequence';
 
