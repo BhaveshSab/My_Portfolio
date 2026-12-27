@@ -257,13 +257,27 @@ function SkillDock({ skills, className = '', replayKey, animateIn = true }) {
   );
 }
 
-// Orbit stage design size (before responsive scaling)
-const BASE_W = 1240; // 2 * RADIUS_X + card width
-const BASE_H = 780; // 2 * RADIUS_Y + card height
-const RADIUS_X = 460;
-const RADIUS_Y = 180;
+// Card design size (before the card scale and the responsive orbit scale)
 const CARD_W = 320; // w-80
 const CARD_H = 420; // h-[420px]
+// Cards render at 85% of their design size. The smaller footprint leaves
+// clear space between cards on the ring and keeps the ring visible.
+const CARD_SCALE = 0.85;
+const CARD_DISPLAY_W = Math.round(CARD_W * CARD_SCALE); // 272
+const CARD_DISPLAY_H = Math.round(CARD_H * CARD_SCALE); // 357
+// Desktop orbit geometry: the full-width ellipse.
+const DESKTOP_RADIUS_X = 460;
+const DESKTOP_RADIUS_Y = 180;
+const DESKTOP_BASE_W = 2 * DESKTOP_RADIUS_X + CARD_DISPLAY_W; // 1192
+const DESKTOP_BASE_H = 2 * DESKTOP_RADIUS_Y + CARD_DISPLAY_H; // 717
+// Compact orbit geometry for tablets and narrow desktops: a tighter ellipse
+// keeps the cards readable on small screens. Adjacent cards stay clear.
+const COMPACT_RADIUS_X = 350;
+const COMPACT_RADIUS_Y = 175;
+const COMPACT_BASE_W = 2 * COMPACT_RADIUS_X + CARD_DISPLAY_W; // 972
+const COMPACT_BASE_H = 2 * COMPACT_RADIUS_Y + CARD_DISPLAY_H; // 707
+// Room under the scaled orbit for the pause/resume button.
+const CONTROL_SPACE = 64;
 
 const prefersReducedMotion =
   typeof window !== 'undefined' &&
@@ -273,7 +287,11 @@ function DesktopTechStackOrbit() {
   const [isPaused, setIsPaused] = useState(prefersReducedMotion);
   const [hoveredId, setHoveredId] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState(null);
-  const [scale, setScale] = useState(1);
+  // `compact` switches to the tighter ellipse when the stage is narrower than
+  // the desktop orbit (tablets and narrow windows); `scale` fits that orbit
+  // to the stage width.
+  const [layout, setLayout] = useState({ compact: false, scale: 1 });
+  const { compact, scale } = layout;
   const [frontIndex, setFrontIndex] = useState(0);
   const stageRef = useRef(null);
   // Card DOM nodes, comet-trail nodes and the smoothed hover scale per card.
@@ -323,6 +341,8 @@ function DesktopTechStackOrbit() {
   useLayoutEffect(() => {
     const totalCards = SECTION_CARDS.length;
     const angleStep = (2 * Math.PI) / totalCards;
+    const radiusX = compact ? COMPACT_RADIUS_X : DESKTOP_RADIUS_X;
+    const radiusY = compact ? COMPACT_RADIUS_Y : DESKTOP_RADIUS_Y;
 
     const apply = () => {
       const rotation = rotationRef.current;
@@ -331,8 +351,8 @@ function DesktopTechStackOrbit() {
 
       SECTION_CARDS.forEach((category, index) => {
         const angle = angleStep * index + rotation;
-        const x = Math.cos(angle) * RADIUS_X;
-        const y = Math.sin(angle) * RADIUS_Y;
+        const x = Math.cos(angle) * radiusX;
+        const y = Math.sin(angle) * radiusY;
         const sinValue = Math.sin(angle);
         const depthScale = 0.82 + 0.28 * ((sinValue + 1) / 2);
         const depthOpacity = 0.45 + 0.55 * depthScale;
@@ -357,8 +377,8 @@ function DesktopTechStackOrbit() {
         const trails = trailRefs.current[index];
         if (trails) {
           const travelAngle = Math.atan2(
-            -RADIUS_Y * Math.cos(angle),
-            RADIUS_X * Math.sin(angle)
+            -radiusY * Math.cos(angle),
+            radiusX * Math.sin(angle)
           );
           const trailOpacity = hovered
             ? Math.min(1, 0.3 + 0.5 * depthScale + 0.25)
@@ -407,13 +427,24 @@ function DesktopTechStackOrbit() {
     };
     rafId = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(rafId);
-  }, [isPaused, hoveredId, selectedCategory]);
+  }, [isPaused, hoveredId, selectedCategory, compact]);
 
-  // Responsive scaling so the full orbit fits any viewport
+  // Pick the orbit geometry and scale from the stage width so the orbit fits
+  // any viewport without leaving a fixed-height empty stage.
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
-    const update = () => setScale(Math.min(1, el.clientWidth / BASE_W));
+    const update = () => {
+      const width = el.clientWidth;
+      const useCompact = width < DESKTOP_BASE_W;
+      const baseWidth = useCompact ? COMPACT_BASE_W : DESKTOP_BASE_W;
+      const nextScale = Math.min(1, width / baseWidth);
+      setLayout((prev) =>
+        prev.compact === useCompact && prev.scale === nextScale
+          ? prev
+          : { compact: useCompact, scale: nextScale }
+      );
+    };
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
@@ -446,10 +477,20 @@ function DesktopTechStackOrbit() {
     }
   }, [frontIndex]);
 
+  const radiusX = compact ? COMPACT_RADIUS_X : DESKTOP_RADIUS_X;
+  const radiusY = compact ? COMPACT_RADIUS_Y : DESKTOP_RADIUS_Y;
+  const baseWidth = compact ? COMPACT_BASE_W : DESKTOP_BASE_W;
+  const baseHeight = compact ? COMPACT_BASE_H : DESKTOP_BASE_H;
+  // Trail lengths start at the card centre. Shorten them by the part now
+  // hidden under the smaller card so the visible tail stays the same.
+  const trailCut = (CARD_W - CARD_DISPLAY_W) / 2;
+  const trailLong = (compact ? 170 : 220) - trailCut;
+  const trailThin = (compact ? 150 : 200) - trailCut;
+
   return (
     <section
       id="skills"
-      className="relative w-full min-h-screen bg-black text-[#E8DFD8] flex flex-col items-center justify-center overflow-hidden py-20 px-6 md:px-12 font-sans tracking-wide select-none scroll-mt-24"
+      className="relative w-full min-h-screen bg-black text-[#E8DFD8] flex flex-col items-center justify-center overflow-hidden py-20 px-6 lg:px-12 font-sans tracking-wide select-none scroll-mt-24"
     >
       {/* Ambient Center Glow */}
       <div className="absolute z-0 w-[650px] h-[650px] bg-[#D4AF37]/5 rounded-full blur-[160px] pointer-events-none" />
@@ -494,7 +535,14 @@ function DesktopTechStackOrbit() {
       {/* Orbit Canvas Container */}
       <div
         ref={stageRef}
-        className="relative w-full max-w-[1280px] h-[580px] md:h-[810px] z-10"
+        className="relative w-full max-w-[1280px] z-10"
+        style={{
+          height: Math.round(baseHeight * scale) + CONTROL_SPACE,
+          // Keep the reveal fade/slide from .reveal, but never animate the
+          // stage height or width, so a window resize lands at once.
+          transition:
+            'opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1)',
+        }}
         onMouseLeave={() => setHoveredId(null)}
       >
         {/* Stage reveal + scaled stage */}
@@ -506,20 +554,32 @@ function DesktopTechStackOrbit() {
           className="absolute inset-0"
         >
           <div
-            className="absolute left-1/2 top-1/2"
-            style={{ width: BASE_W, height: BASE_H, transform: 'translate(-50%, -50%)' }}
+            className="absolute left-1/2"
+            style={{
+              top: compact ? 0 : '50%',
+              width: baseWidth * scale,
+              height: baseHeight * scale,
+              transform: compact ? 'translateX(-50%)' : 'translate(-50%, -50%)',
+            }}
           >
-            <div className="w-full h-full" style={{ transform: `scale(${scale})` }}>
+            <div
+              style={{
+                width: baseWidth,
+                height: baseHeight,
+                transform: `scale(${scale})`,
+                transformOrigin: 'top left',
+              }}
+            >
               {/* Orbit Ring Guideline */}
               <div
                 className="absolute rounded-full border border-[#605448]/25 pointer-events-none"
                 style={{
-                  width: RADIUS_X * 2,
-                  height: RADIUS_Y * 2,
+                  width: radiusX * 2,
+                  height: radiusY * 2,
                   left: '50%',
                   top: '50%',
-                  marginLeft: -RADIUS_X,
-                  marginTop: -RADIUS_Y,
+                  marginLeft: -radiusX,
+                  marginTop: -radiusY,
                 }}
               />
 
@@ -554,8 +614,10 @@ function DesktopTechStackOrbit() {
                     style={{
                       left: '50%',
                       top: '50%',
-                      marginLeft: -CARD_W / 2,
-                      marginTop: -CARD_H / 2,
+                      width: CARD_DISPLAY_W,
+                      height: CARD_DISPLAY_H,
+                      marginLeft: -CARD_DISPLAY_W / 2,
+                      marginTop: -CARD_DISPLAY_H / 2,
                     }}
                     onClick={() => setSelectedCategory(category)}
                     onKeyDown={(e) => {
@@ -579,9 +641,9 @@ function DesktopTechStackOrbit() {
                       style={{
                         left: '50%',
                         top: '50%',
-                        width: 220,
+                        width: trailLong,
                         height: 14,
-                        marginLeft: -220,
+                        marginLeft: -trailLong,
                         marginTop: -7,
                         transformOrigin: '100% 50%',
                       }}
@@ -603,9 +665,9 @@ function DesktopTechStackOrbit() {
                       style={{
                         left: '50%',
                         top: '50%',
-                        width: 200,
+                        width: trailThin,
                         height: 3,
-                        marginLeft: -200,
+                        marginLeft: -trailThin,
                         marginTop: -1.5,
                         transformOrigin: '100% 50%',
                       }}
@@ -618,6 +680,16 @@ function DesktopTechStackOrbit() {
                       />
                     </div>
 
+                    {/* Scale wrapper: lays out the card at its design size
+                        and renders it at CARD_SCALE of that size */}
+                    <div
+                      className="absolute left-1/2 top-1/2"
+                      style={{
+                        width: CARD_W,
+                        height: CARD_H,
+                        transform: `translate(-50%, -50%) scale(${CARD_SCALE})`,
+                      }}
+                    >
                     <div
                       className={`group relative w-80 h-[420px] rounded-2xl transition-all duration-300 ${
                         isHovered
@@ -747,6 +819,7 @@ function DesktopTechStackOrbit() {
                         </span>
                       </div>
                       </div>
+                    </div>
                     </div>
                   </div>
                 );
