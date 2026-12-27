@@ -2,6 +2,29 @@ import React, { useState, useEffect } from 'react';
 import { motion, useMotionValue, useSpring, AnimatePresence } from 'framer-motion';
 import { FiGithub, FiLinkedin, FiInstagram, FiCpu, FiShield, FiActivity, FiArrowUpRight } from 'react-icons/fi';
 
+const CHANGELOG = [
+  {
+    when: 'Dec 2026',
+    text: 'Phone project cards, filter row, compare view, command menu and keyboard navigation.',
+  },
+  {
+    when: 'Dec 2026',
+    text: 'Cleaned intro video frames and added a skip-intro link with a chapter bar.',
+  },
+  {
+    when: 'Nov 2026',
+    text: 'New welcome section, gold seam transitions and the sticky project stack.',
+  },
+];
+
+// The build date is stamped in at build time (see vite.config.js).
+const BUILD_DATE = new Date(import.meta.env.VITE_BUILD_DATE || Date.now());
+const LAST_UPDATED = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+}).format(BUILD_DATE);
+
 const Footer = () => {
   const [systemTime, setSystemTime] = useState('');
   const [isHovered, setIsHovered] = useState(false);
@@ -174,7 +197,7 @@ const Footer = () => {
                   {social.icon}
                   
                   {/* Tooltip */}
-                  <span className="absolute -top-10 left-1/2 -translate-x-1/2 bg-[#cbb59d] text-[#E8DFD8] text-[8px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none tracking-widest font-bold">
+                  <span className="absolute -top-10 left-1/2 -translate-x-1/2 bg-[#cbb59d] text-black text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none tracking-widest font-bold">
                     {social.label}
                   </span>
                 </motion.a>
@@ -192,6 +215,40 @@ const Footer = () => {
             </motion.a>
           </motion.div>
         </div>
+
+        {/* --- LAST UPDATED + CHANGELOG --- */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-16 grid grid-cols-1 gap-6 border-t border-[#cbb59d]/10 pt-8 md:grid-cols-[220px_1fr] md:gap-10"
+        >
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[#D4AF37]">
+              Last updated
+            </p>
+            <p className="mt-2 font-mono text-sm text-[#E8DFD8]">{LAST_UPDATED}</p>
+          </div>
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[#D4AF37]">
+              Changelog
+            </p>
+            <ul className="mt-3 space-y-2.5">
+              {CHANGELOG.map((entry) => (
+                <li
+                  key={entry.text}
+                  className="flex flex-col gap-0.5 text-[13px] leading-relaxed text-[#E8DFD8]/85 sm:flex-row sm:gap-3"
+                >
+                  <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.16em] text-[#CBB59D] sm:pt-0.5">
+                    {entry.when}
+                  </span>
+                  <span>{entry.text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </motion.div>
 
         {/* --- BOTTOM SECTION --- */}
         <motion.div

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { motion, useScroll, useTransform, useSpring, useReducedMotion } from "framer-motion";
 import useIsMobile from '../utils/useIsMobile';
 import { createFrameSequence } from '../utils/frameSequence';
 
@@ -32,10 +32,17 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
   const headingRef = useRef(null);
   const sequenceRef = useRef(null);
   const renderRef = useRef(null);
-  // `ready` flips on the first decoded frame; the remaining 239 stream in
+  // `ready` flips on the first decoded frame; the remaining frames stream in
   // behind the already-painted canvas instead of blocking a full-screen loader.
   const [ready, setReady] = useState(false);
   const [loadingProgress, setLoadingProgress] = useState(0);
+  // The loader only appears when loading takes more than one second.
+  const [showLoader, setShowLoader] = useState(false);
+  const [chapter, setChapter] = useState('Welcome');
+  // "Play intro" auto-scroll state (click the laptop to play, any input stops it).
+  const [playing, setPlaying] = useState(false);
+  const playRaf = useRef(0);
+  const reduceMotion = useReducedMotion();
 
   // 1. Scroll tracking, scoped to this section
   const { scrollYProgress } = useScroll({
@@ -94,8 +101,16 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
     const unsubs = [opacity, blur, headingOpacity, headingY].map((mv) =>
       mv.on("change", sync)
     );
-    return () => unsubs.forEach((un) => un());
-  }, [opacity, blur, headingOpacity, headingY]);
+    // Chapter bar: Welcome while the laptop plays, About as it hands off.
+    const unsubChapter = smoothProgress.on("change", (v) => {
+      const next = v >= 0.85 ? 'About' : 'Welcome';
+      setChapter((current) => (current === next ? current : next));
+    });
+    return () => {
+      unsubs.forEach((un) => un());
+      unsubChapter();
+    };
+  }, [opacity, blur, headingOpacity, headingY, smoothProgress]);
 
   // Near-viewport flag: this cinematic sits ~300vh down the page (after the
   // hero's scroll track), so preloading its 240 frames at page load wastes
@@ -126,15 +141,26 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
     };
   }, []);
 
+  // Show the loader only if the first frame has not arrived after one second.
+  useEffect(() => {
+    if (!nearViewport || ready) {
+      setShowLoader(false);
+      return;
+    }
+    const timer = setTimeout(() => setShowLoader(true), 1000);
+    return () => clearTimeout(timer);
+  }, [nearViewport, ready]);
+
   // Streaming preload — starts only when the section approaches, paints on the
-  // first decoded frame, then fetches the rest in scroll order through a small
-  // pool so the browser is not hit with 240 simultaneous requests.
+  // first decoded frame, then fetches the rest through a small pool. Only the
+  // first 20 frames load up front; the rest load as the scroll moves (prefetch).
   useEffect(() => {
     if (!nearViewport) return;
     const sequence = createFrameSequence({
       count: frameCount,
       urlFor: frameUrl,
       concurrency: 6,
+      eagerCount: 20,
       onFirstFrame: () => setReady(true),
       onProgress: (settled, total) => {
         setLoadingProgress(Math.floor((settled / total) * 100));
@@ -160,6 +186,8 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
         0,
         Math.min(frameCount - 1, Math.round(frameIndex.get()))
       );
+      // Queue the frames just ahead of the scroll position.
+      sequenceRef.current?.prefetch(index, 28);
       // Nearest decoded frame — scrubbing never stalls on an in-flight one.
       const img = sequenceRef.current?.get(index);
       if (!img || !img.complete || img.naturalHeight === 0) return;
@@ -207,6 +235,84 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
     };
   }, [ready, frameIndex, frameCount]);
 
+  const sectionEndY = () => {
+    const el = containerRef.current;
+    if (!el) return 0;
+    return el.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+  };
+
+  const stopPlay = () => {
+    if (playRaf.current) {
+      cancelAnimationFrame(playRaf.current);
+      playRaf.current = 0;
+    }
+    setPlaying(false);
+  };
+
+  // Click the laptop: auto-scroll through the whole intro at a steady pace.
+  const playIntro = () => {
+    if (playing) {
+      stopPlay();
+      return;
+    }
+    if (reduceMotion) {
+      window.scrollTo({ top: sectionEndY(), behavior: 'smooth' });
+      return;
+    }
+    const from = window.scrollY;
+    const distance = sectionEndY() - from;
+    if (distance <= 4) return;
+    setPlaying(true);
+    const duration = Math.max(1800, (distance / 950) * 1000); // ~950 px per second
+    const startedAt = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - startedAt) / duration);
+      window.scrollTo({ top: from + distance * t, behavior: 'instant' });
+      if (t < 1) {
+        playRaf.current = requestAnimationFrame(tick);
+      } else {
+        playRaf.current = 0;
+        setPlaying(false);
+      }
+    };
+    playRaf.current = requestAnimationFrame(tick);
+  };
+
+  // Any manual input stops the auto-scroll.
+  useEffect(() => {
+    if (!playing) return;
+    const cancel = () => stopPlay();
+    window.addEventListener('wheel', cancel, { passive: true });
+    window.addEventListener('touchstart', cancel, { passive: true });
+    window.addEventListener('keydown', cancel);
+    window.addEventListener('mousedown', cancel);
+    return () => {
+      window.removeEventListener('wheel', cancel);
+      window.removeEventListener('touchstart', cancel);
+      window.removeEventListener('keydown', cancel);
+      window.removeEventListener('mousedown', cancel);
+    };
+  }, [playing]);
+
+  useEffect(() => () => cancelAnimationFrame(playRaf.current), []);
+
+  // "Skip intro" jumps past the cinematic to the About section.
+  const skipIntro = () => {
+    stopPlay();
+    const about = document.getElementById('about');
+    if (about) {
+      const top = about.getBoundingClientRect().top + window.scrollY - 84;
+      window.scrollTo({
+        top,
+        behavior: reduceMotion ? 'auto' : 'smooth',
+      });
+    } else {
+      window.scrollTo({ top: sectionEndY(), behavior: 'smooth' });
+    }
+  };
+
+  const activeChapter = chapter;
+
   return (
     <section
       ref={containerRef}
@@ -217,7 +323,7 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
       <div className="sticky top-0 left-0 w-full h-screen overflow-hidden flex items-center justify-center perspective-2000">
         {/* Loading overlay — only until the FIRST frame decodes; the rest of
             the sequence streams in behind the already-painted canvas. */}
-        {!ready && (
+        {!ready && showLoader && (
           <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-black">
             <div className="text-[#cbb59d] font-mono text-[10px] uppercase tracking-[0.5em] mb-4">
               Syncing Core Frames... {loadingProgress}%
@@ -234,6 +340,16 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
         {/* The laptop frames, drifting in 3D while they scrub */}
         <motion.div
           ref={canvasWrapRef}
+          role="button"
+          tabIndex={0}
+          aria-label={playing ? 'Stop the welcome intro' : 'Play the welcome intro'}
+          onClick={playIntro}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              playIntro();
+            }
+          }}
           style={{
             y,
             rotateX,
@@ -241,8 +357,9 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
             scale,
             z,
             transformStyle: "preserve-3d",
+            cursor: playing ? 'default' : 'pointer',
           }}
-          className="relative w-full h-full overflow-hidden will-change-transform"
+          className="relative w-full h-full overflow-hidden will-change-transform focus-visible:outline-none"
         >
           <canvas ref={canvasRef} className="w-full h-full object-cover" />
         </motion.div>
@@ -265,6 +382,73 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
             Core System Interface
           </p>
         </div>
+
+        {/* Chapter bar — shows the visitor where this long scroll is going */}
+        <nav
+          aria-label="Intro chapters"
+          className="absolute bottom-6 left-1/2 z-40 -translate-x-1/2 rounded-full border border-[#605448]/50 bg-black/65 px-2 py-1.5 backdrop-blur-md"
+        >
+          <ol className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.18em] sm:text-[11px]">
+            {[
+              { label: 'Welcome', href: null },
+              { label: 'About', href: '#about' },
+              { label: 'Work', href: '#projects' },
+            ].map((chapter, i) => {
+              const active = activeChapter === chapter.label;
+              const cls = `rounded-full px-3 py-1.5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] ${
+                active
+                  ? 'bg-[#D4AF37] text-black'
+                  : 'text-[#CBB59D] hover:text-[#F3EDE2]'
+              }`;
+              return (
+                <li key={chapter.label} className="flex items-center gap-1">
+                  {i > 0 && (
+                    <span aria-hidden className="px-0.5 text-[#605448]">
+                      ·
+                    </span>
+                  )}
+                  {chapter.href ? (
+                    <a
+                      href={chapter.href}
+                      aria-current={active ? 'step' : undefined}
+                      className={cls}
+                    >
+                      {chapter.label}
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      aria-current={active ? 'step' : undefined}
+                      onClick={() => {
+                        stopPlay();
+                        const el = containerRef.current;
+                        if (el) {
+                          const top = el.getBoundingClientRect().top + window.scrollY;
+                          window.scrollTo({
+                            top,
+                            behavior: reduceMotion ? 'auto' : 'smooth',
+                          });
+                        }
+                      }}
+                      className={cls}
+                    >
+                      {chapter.label}
+                    </button>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
+
+        {/* Skip intro — straight to About for visitors in a hurry */}
+        <button
+          type="button"
+          onClick={skipIntro}
+          className="absolute bottom-6 right-4 z-40 rounded-full border border-[#605448]/60 bg-black/65 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#E8DFD8] backdrop-blur-md transition-colors duration-200 hover:border-[#D4AF37]/80 hover:text-[#F5D27A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] sm:right-6 sm:text-[11px]"
+        >
+          Skip intro ↓
+        </button>
       </div>
     </section>
   );
@@ -275,5 +459,11 @@ export default function FrameScrollAnimation(props) {
   // flows Hero → About without a heavy section — desktop keeps the full
   // 240-frame laptop sequence exactly as built.
   const isMobile = useIsMobile();
-  return isMobile ? null : <DesktopFrame {...props} />;
+  // Save-Data users and 2G / slow-2G connections also skip the 240 frames,
+  // so the page stays fast on slow networks.
+  const conn = typeof navigator !== 'undefined' ? navigator.connection : null;
+  const slowNetwork = Boolean(
+    conn && (conn.saveData || conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g')
+  );
+  return isMobile || slowNetwork ? null : <DesktopFrame {...props} />;
 }

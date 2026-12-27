@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TextShimmer } from './ui/text-shimmer';
 import useIsMobile from '../utils/useIsMobile';
@@ -270,17 +270,22 @@ const prefersReducedMotion =
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function DesktopTechStackOrbit() {
-  const [rotation, setRotation] = useState(0);
   const [isPaused, setIsPaused] = useState(prefersReducedMotion);
   const [hoveredId, setHoveredId] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [scale, setScale] = useState(1);
+  const [frontIndex, setFrontIndex] = useState(0);
   const stageRef = useRef(null);
-  // Timer-driven rotation (mirrors LetsBuildRadialBloom's motion loop): a
-  // setInterval keeps advancing the orbit even where browsers throttle
-  // requestAnimationFrame (background tabs, heavy pages, embedded webviews).
-  // The step is derived from real elapsed time, so the angular velocity stays
-  // constant whether ticks fire every 16ms or coalesce after a stall.
+  // Card DOM nodes, comet-trail nodes and the smoothed hover scale per card.
+  // The orbit positions are written straight to these nodes every animation
+  // frame, so the 60fps motion never re-renders React (which was the source
+  // of the stutter: a full re-render per 16ms tick could not keep up).
+  const cardRefs = useRef([]);
+  const trailRefs = useRef([]);
+  const displayScaleRef = useRef([]);
+  const frontRef = useRef(0);
+  // Time-based rotation clock, driven by requestAnimationFrame so the motion
+  // is locked to the screen refresh (60Hz, 120Hz, ...) with no jitter.
   const rotationRef = useRef(0);
   const lastTickRef = useRef(0);
   const RAD_PER_MS = 0.00012; // 0.12 rad/s — matches the old ~0.002 rad/frame @ 60fps
@@ -311,30 +316,97 @@ function DesktopTechStackOrbit() {
   // Smooth continuous rotation loop (linear easing — constant-rate motion).
   // Keeps revolving at all times EXCEPT while the cursor is resting on a card
   // (hoveredId set), a modal is open, the user paused it manually, or the
-  // orbit is off screen.
-  useEffect(() => {
+  // orbit is off screen. Position, scale, opacity and z-index are written
+  // directly to the card nodes inside requestAnimationFrame, so the motion is
+  // synced to the display refresh and React only re-renders when the front
+  // card changes (about once every 10 seconds).
+  useLayoutEffect(() => {
+    const totalCards = SECTION_CARDS.length;
+    const angleStep = (2 * Math.PI) / totalCards;
+
+    const apply = () => {
+      const rotation = rotationRef.current;
+      let topIndex = 0;
+      let maxSin = -Infinity;
+
+      SECTION_CARDS.forEach((category, index) => {
+        const angle = angleStep * index + rotation;
+        const x = Math.cos(angle) * RADIUS_X;
+        const y = Math.sin(angle) * RADIUS_Y;
+        const sinValue = Math.sin(angle);
+        const depthScale = 0.82 + 0.28 * ((sinValue + 1) / 2);
+        const depthOpacity = 0.45 + 0.55 * depthScale;
+        const zIndex = Math.round((sinValue + 1) * 100);
+        const hovered = hoveredId === category.id;
+
+        // Ease the card scale toward its target (hover grows to 1.12).
+        const targetScale = hovered ? 1.12 : depthScale;
+        const previous = displayScaleRef.current[index];
+        const currentScale =
+          previous === undefined ? targetScale : previous + (targetScale - previous) * 0.22;
+        displayScaleRef.current[index] = currentScale;
+
+        const el = cardRefs.current[index];
+        if (el) {
+          el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${currentScale.toFixed(4)})`;
+          el.style.opacity = depthOpacity.toFixed(3);
+          el.style.zIndex = String(hovered ? 999 : zIndex);
+        }
+
+        // Comet trail: direction opposite to the direction of travel along the ellipse
+        const trails = trailRefs.current[index];
+        if (trails) {
+          const travelAngle = Math.atan2(
+            -RADIUS_Y * Math.cos(angle),
+            RADIUS_X * Math.sin(angle)
+          );
+          const trailOpacity = hovered
+            ? Math.min(1, 0.3 + 0.5 * depthScale + 0.25)
+            : 0.3 + 0.5 * depthScale;
+          trails.forEach((trail, which) => {
+            if (!trail) return;
+            trail.style.transform = `rotate(${travelAngle}rad)`;
+            trail.style.opacity = String(trailOpacity * (which === 0 ? 0.55 : 1));
+          });
+        }
+
+        if (sinValue > maxSin) {
+          maxSin = sinValue;
+          topIndex = index;
+        }
+      });
+
+      if (topIndex !== frontRef.current) {
+        frontRef.current = topIndex;
+        setFrontIndex(topIndex);
+      }
+    };
+
     lastTickRef.current = performance.now();
-    const tick = () => {
+    apply();
+
+    let rafId = 0;
+    const frame = (now) => {
+      rafId = requestAnimationFrame(frame);
       if (!stageVisibleRef.current) {
-        // Off screen: keep the clock current so resuming never jumps, but do
-        // not re-render.
-        lastTickRef.current = performance.now();
+        // Off screen: keep the clock current so resuming never jumps.
+        lastTickRef.current = now;
         return;
       }
       if (!isPaused && !hoveredId && !selectedCategory) {
-        const now = performance.now();
         const dt = Math.max(0, Math.min(now - lastTickRef.current, 250));
         lastTickRef.current = now;
         rotationRef.current =
           (rotationRef.current + dt * RAD_PER_MS) % (2 * Math.PI);
-        setRotation(rotationRef.current);
       } else {
         // While gated, keep the clock current so resuming never jumps.
-        lastTickRef.current = performance.now();
+        lastTickRef.current = now;
       }
+      // Also runs while gated so the hover scale eases in and out smoothly.
+      apply();
     };
-    const intervalId = setInterval(tick, 16);
-    return () => clearInterval(intervalId);
+    rafId = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(rafId);
   }, [isPaused, hoveredId, selectedCategory]);
 
   // Responsive scaling so the full orbit fits any viewport
@@ -361,19 +433,6 @@ function DesktopTechStackOrbit() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [selectedCategory]);
-
-  // The card closest to the viewer (front of the elliptical orbit) is the "active" category
-  const totalCards = SECTION_CARDS.length;
-  const angleStep = (2 * Math.PI) / totalCards;
-  let frontIndex = 0;
-  let maxSin = -Infinity;
-  SECTION_CARDS.forEach((_, i) => {
-    const s = Math.sin(angleStep * i + rotation);
-    if (s > maxSin) {
-      maxSin = s;
-      frontIndex = i;
-    }
-  });
 
   // Bump the epoch whenever leadership changes so the new front card's dock
   // replays its staggered rise (remounting the dock for every card, snapping
@@ -476,52 +535,27 @@ function DesktopTechStackOrbit() {
 
               {/* Orbiting Section Cards */}
               {SECTION_CARDS.map((category, index) => {
-                const totalCards = SECTION_CARDS.length;
-                const angleStep = (2 * Math.PI) / totalCards;
-                const currentAngle = angleStep * index + rotation;
-
-                // Parametric orbital placement
-                const x = Math.cos(currentAngle) * RADIUS_X;
-                const y = Math.sin(currentAngle) * RADIUS_Y;
-
-                // 3D Depth Mechanics
-                const sinValue = Math.sin(currentAngle);
-                const depthScale = 0.82 + 0.28 * ((sinValue + 1) / 2);
-                const depthOpacity = 0.45 + 0.55 * depthScale;
-                const zIndex = Math.round((sinValue + 1) * 100);
-
                 const isHovered = hoveredId === category.id;
                 // Front-of-orbit marker: glows until the user engages another card
                 const isLeading = index === frontIndex;
                 const isFrontGlow = isLeading && !hoveredId;
                 const CategoryIcon = category.categoryIcon;
 
-                // Comet trail: direction opposite to the direction of travel along the ellipse
-                const travelAngle = Math.atan2(
-                  -RADIUS_Y * Math.cos(currentAngle),
-                  RADIUS_X * Math.sin(currentAngle)
-                );
-                const trailOpacity = isHovered
-                  ? Math.min(1, 0.3 + 0.5 * depthScale + 0.25)
-                  : 0.3 + 0.5 * depthScale;
-
                 return (
-                  <motion.div
+                  <div
                     key={category.id}
+                    ref={(el) => {
+                      cardRefs.current[index] = el;
+                    }}
                     role="button"
                     tabIndex={0}
                     aria-label={`Open ${category.title} details`}
-                    className="absolute cursor-pointer"
+                    className="absolute cursor-pointer will-change-transform"
                     style={{
                       left: '50%',
                       top: '50%',
                       marginLeft: -CARD_W / 2,
                       marginTop: -CARD_H / 2,
-                      x,
-                      y,
-                      scale: isHovered ? 1.12 : depthScale,
-                      opacity: depthOpacity,
-                      zIndex: isHovered ? 999 : zIndex,
                     }}
                     onClick={() => setSelectedCategory(category)}
                     onKeyDown={(e) => {
@@ -534,17 +568,14 @@ function DesktopTechStackOrbit() {
                     onMouseLeave={() => setHoveredId(null)}
                     onFocus={() => setHoveredId(category.id)}
                     onBlur={() => setHoveredId(null)}
-                    whileTap={{ scale: 0.97 }}
-                    transition={{
-                      scale: { type: 'spring', stiffness: 260, damping: 22 },
-                      x: { duration: 0 },
-                      y: { duration: 0 },
-                      opacity: { duration: 0 },
-                    }}
                   >
                     {/* Glowing gold comet trail (behind the card, pointing opposite to motion) */}
                     <div
-                      className="pointer-events-none absolute"
+                      ref={(el) => {
+                        if (!trailRefs.current[index]) trailRefs.current[index] = [];
+                        trailRefs.current[index][0] = el;
+                      }}
+                      className="pointer-events-none absolute will-change-transform"
                       style={{
                         left: '50%',
                         top: '50%',
@@ -553,8 +584,6 @@ function DesktopTechStackOrbit() {
                         marginLeft: -220,
                         marginTop: -7,
                         transformOrigin: '100% 50%',
-                        transform: `rotate(${travelAngle}rad)`,
-                        opacity: trailOpacity * 0.55,
                       }}
                     >
                       <div
@@ -566,7 +595,11 @@ function DesktopTechStackOrbit() {
                       />
                     </div>
                     <div
-                      className="pointer-events-none absolute"
+                      ref={(el) => {
+                        if (!trailRefs.current[index]) trailRefs.current[index] = [];
+                        trailRefs.current[index][1] = el;
+                      }}
+                      className="pointer-events-none absolute will-change-transform"
                       style={{
                         left: '50%',
                         top: '50%',
@@ -575,8 +608,6 @@ function DesktopTechStackOrbit() {
                         marginLeft: -200,
                         marginTop: -1.5,
                         transformOrigin: '100% 50%',
-                        transform: `rotate(${travelAngle}rad)`,
-                        opacity: trailOpacity,
                       }}
                     >
                       <div
@@ -717,7 +748,7 @@ function DesktopTechStackOrbit() {
                       </div>
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>

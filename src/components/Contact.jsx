@@ -9,6 +9,8 @@ import {
   FiGithub,
   FiLinkedin,
   FiInstagram,
+  FiCopy,
+  FiCheck,
 } from 'react-icons/fi';
 import LetsBuildRadialBloom from './LetsBuildRadialBloom';
 
@@ -29,7 +31,7 @@ const EMAIL = 'bhavesh.sabnani2005@gmail.com';
 const PHONE = '+91 96643 20613';
 
 const FIELD_CLASS =
-  'w-full rounded-lg border border-[#CBB59D]/25 bg-white/[0.03] px-4 py-3 text-[15px] text-[#F3EDE2] outline-none transition-all duration-300 placeholder:text-[#CBB59D]/50 focus:border-[#D4AF37] focus:bg-[#D4AF37]/[0.04] focus:shadow-[0_0_0_3px_rgba(212,175,55,0.12)]';
+  'w-full rounded-lg border border-[#CBB59D]/25 bg-white/[0.03] px-4 py-3 text-[15px] text-[#F3EDE2] outline-none transition-all duration-300 placeholder:text-[#B8976B] focus:border-[#D4AF37] focus:bg-[#D4AF37]/[0.04] focus:shadow-[0_0_0_3px_rgba(212,175,55,0.12)]';
 
 const LABEL_CLASS =
   'mb-2 block font-mono text-[10px] uppercase tracking-[0.25em] text-[#CBB59D]';
@@ -50,6 +52,30 @@ const Contact = () => {
   const [message, setMessage] = useState('');
   const [isSending, setIsSending] = useState(false);
   const [status, setStatus] = useState({ type: 'idle', message: '' });
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(EMAIL);
+      } else {
+        // Fallback for browsers without the async clipboard API.
+        const ta = document.createElement('textarea');
+        ta.value = EMAIL;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast.error('Could not copy the email address');
+    }
+  };
 
   const sendEmail = async (e) => {
     e.preventDefault();
@@ -145,7 +171,7 @@ const Contact = () => {
                 <dt className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#CBB59D]">
                   Email
                 </dt>
-                <dd className="mt-2">
+                <dd className="mt-2 flex flex-wrap items-center gap-3">
                   <a
                     href={`mailto:${EMAIL}`}
                     className="group inline-flex items-center gap-2 text-[15px] text-[#F3EDE2] transition-colors hover:text-[#D4AF37]"
@@ -156,6 +182,18 @@ const Contact = () => {
                       className="shrink-0 text-[#D4AF37] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                     />
                   </a>
+                  <button
+                    type="button"
+                    onClick={copyEmail}
+                    aria-label={copied ? 'Email address copied' : 'Copy email address'}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#CBB59D]/40 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#CBB59D] transition-colors duration-300 hover:border-[#D4AF37] hover:text-[#D4AF37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                  >
+                    {copied ? <FiCheck aria-hidden /> : <FiCopy aria-hidden />}
+                    {copied ? 'Copied' : 'Copy'}
+                  </button>
+                  <span role="status" aria-live="polite" className="sr-only">
+                    {copied ? 'Email address copied to clipboard' : ''}
+                  </span>
                 </dd>
               </div>
 

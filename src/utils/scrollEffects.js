@@ -17,9 +17,12 @@ export const initScrollEffects = () => {
         });
     };
 
+    // threshold 0 (not 0.1): a tall section container can be taller than a
+    // phone screen, so a percentage threshold could never be met and the
+    // element would stay at opacity 0 forever.
     const revealObserver = new IntersectionObserver(revealCallback, {
         root: null,
-        threshold: 0.1,
+        threshold: 0,
         rootMargin: '0px 0px -50px 0px'
     });
 

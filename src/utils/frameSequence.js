@@ -1,14 +1,11 @@
 /**
  * Progressive frame loader for scroll-scrubbed canvas sequences.
  *
- * The previous approach created every Image at once and only painted after the
- * LAST frame arrived, so a 117- or 240-frame clip kept a full-screen loader up
- * for seconds and queued hundreds of simultaneous requests. This loader:
- *
  *  - fetches frame 0 first at high priority, so the canvas can paint at once;
- *  - streams the remaining frames in scroll order through a small concurrency
- *    pool (default 6, the per-origin connection budget) so the frames the user
- *    is about to scroll to arrive first instead of competing with all the rest;
+ *  - loads only the first `eagerCount` frames up front (default 20);
+ *  - `prefetch(index, ahead)` queues the frames the user is about to scroll to,
+ *    nearest to the scrubbed frame first, so the rest of the clip streams in
+ *    as the scroll moves instead of loading 240 images at once;
  *  - exposes `get(index)`, which falls back to the nearest decoded frame, so
  *    scrubbing never stalls on a frame that is still in flight;
  *  - throttles progress callbacks (~10/s) instead of firing one React state
@@ -18,11 +15,16 @@ export function createFrameSequence({
   count,
   urlFor,
   concurrency = 6,
+  eagerCount = count,
   onFirstFrame,
   onProgress,
 }) {
   const images = new Array(count).fill(null);
-  let next = 0;
+  const started = new Array(count).fill(false);
+  const pending = new Set(); // requested by prefetch, not started yet
+  const eagerLimit = Math.max(1, Math.min(eagerCount, count));
+  let eagerNext = 0;
+  let focus = 0;
   let settled = 0;
   let active = 0;
   let cancelled = false;
@@ -40,11 +42,34 @@ export function createFrameSequence({
     onProgress(settled, count);
   };
 
+  const pickNext = () => {
+    // Eager frames load first, in order.
+    if (eagerNext < eagerLimit) {
+      const index = eagerNext;
+      eagerNext += 1;
+      return index;
+    }
+    if (pending.size === 0) return -1;
+    // Then the queued frame nearest to where the scroll currently is.
+    let best = -1;
+    let bestDistance = Infinity;
+    for (const index of pending) {
+      const distance = Math.abs(index - focus);
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        best = index;
+      }
+    }
+    pending.delete(best);
+    return best;
+  };
+
   const pump = () => {
     if (cancelled) return;
-    while (active < concurrency && next < count) {
-      const index = next;
-      next += 1;
+    while (active < concurrency) {
+      const index = pickNext();
+      if (index < 0) break;
+      started[index] = true;
       active += 1;
 
       const img = new Image();
@@ -86,6 +111,20 @@ export function createFrameSequence({
         if (after < count && images[after]) return images[after];
       }
       return null;
+    },
+    /** Ask the loader for the frames around `index` (up to `ahead` past it). */
+    prefetch(index, ahead = 28) {
+      if (cancelled) return;
+      focus = Math.max(0, Math.min(count - 1, index));
+      const target = Math.min(count - 1, focus + ahead);
+      let added = false;
+      for (let i = eagerLimit; i <= target; i += 1) {
+        if (!started[i] && !pending.has(i)) {
+          pending.add(i);
+          added = true;
+        }
+      }
+      if (added) pump();
     },
     get settled() {
       return settled;

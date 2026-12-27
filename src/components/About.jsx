@@ -163,26 +163,40 @@ export default function About() {
     };
   }, []);
 
+  const HOW_I_WORK = [
+    { step: '01', title: 'Understand the problem', text: 'edge cases first.' },
+    { step: '02', title: 'Shape the data first', text: 'schema before endpoints.' },
+    { step: '03', title: 'Build the thin slice', text: 'one path, end to end.' },
+    { step: '04', title: 'Prove it, then deploy', text: 'tests, CI, rollback.' },
+  ];
+
+  const LEARNING = [
+    'Rust services',
+    'Raft consensus',
+    'Kubernetes + Helm',
+    'LLM evals & guardrails',
+  ];
+
   const Aboutdata = [
     {
-      icon: <FiCode size={28} />,
+      icon: <FiCode size={22} />,
       title: 'Languages',
-      desc: 'C++, JavaScript, TypeScript, Python, SQL',
+      desc: 'C++, TypeScript, Python, SQL',
     },
     {
-      icon: <FiBookOpen size={28} />,
+      icon: <FiBookOpen size={22} />,
       title: 'Education',
-      desc: 'B.Tech Electrical Engg. — PEC, Chandigarh · GPA 7.69/10',
+      desc: 'B.Tech EE, PEC Chandigarh · GPA 7.69',
     },
     {
-      icon: <FiLayers size={28} />,
+      icon: <FiLayers size={22} />,
       title: 'Projects',
-      desc: 'VendorBridge ERP · AssetFlow ERP · AuditLens · Cuebolt',
+      desc: 'VendorBridge · AssetFlow · AuditLens · Cuebolt',
     },
     {
-      icon: <FiAward size={28} />,
+      icon: <FiAward size={22} />,
       title: 'Achievements',
-      desc: 'Redis Associate Developer (92%) · Oracle Agentic AI Foundations · NPTEL C++ Elite (Top 5% of 26,183) · 250+ LeetCode solved',
+      desc: 'Redis dev (92%) · NPTEL C++ Elite (Top 5%) · 250+ LeetCode',
     },
   ];
 
@@ -211,12 +225,12 @@ export default function About() {
           portrait, header, bio, stat cards and CTA rise on their own beat) --- */}
       <div
         ref={contentRef}
-        className="relative z-[50] w-full lg:w-[92%] flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-16"
+        className="relative z-[50] w-full lg:w-[92%] flex flex-col md:flex-row items-center justify-between gap-10 md:gap-8 lg:gap-16"
       >
         {/* --- PORTRAIT CARD (larger, gold corner brackets, double-frame look) --- */}
         <div
           ref={portraitRef}
-          className="relative w-72 sm:w-80 md:w-96 lg:w-[440px] xl:w-[540px] shrink-0 aspect-[3/4] will-change-transform"
+          className="relative w-64 sm:w-80 md:w-60 lg:w-[420px] xl:w-[500px] shrink-0 aspect-[3/4] will-change-transform"
         >
           {/* Entrance — portrait tilts upright and rises in as it scrolls into
               view (outer div is owned by the scroll parallax; this inner
@@ -263,7 +277,7 @@ export default function About() {
         </div>
 
         {/* Main Content Pane */}
-        <div className="w-full lg:w-[56%] flex flex-col space-y-10 pointer-events-auto bg-black/40 backdrop-blur-sm p-8 md:p-12 border border-[#8C6D4F]/5 rounded-2xl">
+        <div className="w-full flex-1 min-w-0 flex flex-col space-y-6 pointer-events-auto bg-black/40 backdrop-blur-sm p-6 sm:p-7 lg:p-10 border border-[#8C6D4F]/5 rounded-2xl lg:flex-none lg:w-[56%]">
           {/* Header — label, per-letter heading, self-drawing underline */}
           <motion.div
             ref={headerBox}
@@ -279,7 +293,7 @@ export default function About() {
             <motion.h2
               ref={headingRef}
               aria-label="About Me."
-              className="text-3xl md:text-4xl lg:text-6xl font-black tracking-tighter uppercase"
+              className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter uppercase"
             >
               <TextShimmer
                 className="[--base-gradient-color:#FFFDF4]"
@@ -310,61 +324,83 @@ export default function About() {
             />
           </motion.div>
 
-          {/* Bio Paragraphs — each rises as it scrolls in */}
-          <Rise as="p" delay={0.05} className="text-[#E8DFD8] text-sm md:text-base lg:text-lg xl:text-xl leading-relaxed max-w-2xl">
-            I&rsquo;m a results-driven <span className="text-[#D4AF37] font-semibold">Software Engineer</span>{' '}
-            who{' '}
-            <span className="text-[#D4AF37] font-semibold">
-              engineers scalable backends and accessible interfaces
-            </span>{' '}
-            — high-concurrency Node.js and NestJS services, modern React front ends, and
-            evidence-grounded LLM pipelines. I build with{' '}
-            <span className="text-[#cbb59d] font-medium">React</span>,{' '}
-            <span className="text-[#cbb59d] font-medium">TypeScript</span>,{' '}
-            <span className="text-[#cbb59d] font-medium">NestJS</span> and{' '}
-            <span className="text-[#cbb59d] font-medium">PostgreSQL</span>, ship on{' '}
-            <span className="text-[#cbb59d] font-medium">AWS</span> with Docker, Nginx and Prometheus,
-            and keep systems correct under concurrency with row locks, triggers and role-based access
-            control.
+          {/* Bio Paragraphs — short and scannable, each rises as it scrolls in */}
+          <Rise as="p" delay={0.05} className="text-[#E8DFD8] text-sm md:text-[15px] lg:text-base leading-relaxed max-w-2xl">
+            I build <span className="text-[#D4AF37] font-semibold">scalable backends and accessible interfaces</span>{' '}
+            — Node.js and NestJS services, React front ends, and evidence-grounded LLM pipelines,
+            shipped on <span className="text-[#cbb59d] font-medium">AWS</span>.
           </Rise>
-          <Rise as="p" delay={0.1} className="text-[#E8DFD8] text-sm md:text-base lg:text-lg xl:text-xl leading-relaxed max-w-2xl">
-            The numbers I can stand behind:{' '}
-            <span className="text-[#D4AF37] font-semibold">692 automated checks</span> across 8 suites
-            on VendorBridge, <span className="text-[#D4AF37] font-semibold">451</span> on AssetFlow,{' '}
-            <span className="text-[#D4AF37] font-semibold">p95 35.4 ms at 25 VUs</span> under k6 load,
-            and <span className="text-[#D4AF37] font-semibold">88.2% single-agent accuracy</span> on
-            AuditLens&rsquo; 62-case synthetic harness. Most recently a{' '}
-            <span className="text-[#D4AF37] font-semibold">Full Stack Developer Intern at Kagnus</span>{' '}
-            Engineering Network (remote), where I built the VendorBridge procurement ERP. Currently
-            pursuing my B.Tech in Electrical Engineering at Punjab Engineering College, Chandigarh (GPA
-            7.69/10), admitted with a JEE Mains score in the 98.04 percentile.
+          <Rise as="p" delay={0.1} className="text-[#E8DFD8] text-sm md:text-[15px] lg:text-base leading-relaxed max-w-2xl">
+            Proof: <span className="text-[#D4AF37] font-semibold">692</span> automated checks on
+            VendorBridge, <span className="text-[#D4AF37] font-semibold">451</span> on AssetFlow,{' '}
+            <span className="text-[#D4AF37] font-semibold">p95 35.4 ms</span> at 25 VUs, and{' '}
+            <span className="text-[#D4AF37] font-semibold">88.2%</span> single-agent accuracy on AuditLens.
+            Full Stack Intern at Kagnus; B.Tech at PEC, Chandigarh (GPA 7.69).
           </Rise>
 
           {/* Cards Grid — each card springs up the moment it scrolls in */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {Aboutdata.map((item, idx) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {Aboutdata.map((item) => (
               <Rise
                 key={item.title}
                 delay={0.08}
                 y={40}
-                className="group p-7 bg-[#cbb59d]/5 border border-[#8C6D4F]/10 hover:border-[#cbb59d]/40 hover:-translate-y-1.5 hover:bg-[#cbb59d]/[0.08] hover:shadow-[0_14px_36px_rgba(0,0,0,0.5),0_0_22px_rgba(203,181,157,0.08)] transition-all duration-300 rounded-xl"
+                className="group p-5 bg-[#cbb59d]/5 border border-[#8C6D4F]/10 hover:border-[#cbb59d]/40 hover:-translate-y-1.5 hover:bg-[#cbb59d]/[0.08] hover:shadow-[0_14px_36px_rgba(0,0,0,0.5),0_0_22px_rgba(203,181,157,0.08)] transition-all duration-300 rounded-xl"
               >
-                <div className="text-[#cbb59d] mb-4 opacity-80 group-hover:opacity-100 transition-all duration-300 group-hover:scale-110 group-hover:text-[#D4AF37]">
+                <div className="text-[#cbb59d] mb-3 opacity-80 group-hover:opacity-100 transition-all duration-300 group-hover:scale-110 group-hover:text-[#D4AF37]">
                   {item.icon}
                 </div>
-                <h4 className="text-[#E8DFD8] text-sm md:text-base font-bold uppercase tracking-widest mb-2">
+                <h4 className="text-[#E8DFD8] text-sm font-bold uppercase tracking-widest mb-1.5">
                   {item.title}
                 </h4>
-                <p className="text-[#C0A68A] text-xs md:text-sm leading-relaxed">{item.desc}</p>
+                <p className="text-[#C0A68A] text-xs leading-relaxed md:text-[13px]">{item.desc}</p>
               </Rise>
             ))}
           </div>
 
+          {/* How I work — four short steps from idea to deploy */}
+          <Rise delay={0.05} className="rounded-xl border border-[#8C6D4F]/20 bg-[#cbb59d]/[0.03] p-5">
+            <p className="font-mono text-[10px] md:text-[11px] uppercase tracking-[0.3em] text-[#D4AF37]">
+              How I work
+            </p>
+            <ol className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
+              {HOW_I_WORK.map((item) => (
+                <li key={item.step} className="flex items-baseline gap-2 text-xs md:text-[13px]">
+                  <span className="font-mono text-[10px] text-[#D4AF37]">{item.step}</span>
+                  <span>
+                    <span className="font-semibold text-[#E8DFD8]">{item.title}</span>
+                    <span className="text-[#C0A68A]"> — {item.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </Rise>
+
+          {/* Currently learning — keeps the page current */}
+          <Rise
+            delay={0.05}
+            className="rounded-xl border border-[#8C6D4F]/20 bg-[#cbb59d]/[0.03] p-5"
+          >
+            <p className="font-mono text-[10px] md:text-[11px] uppercase tracking-[0.3em] text-[#D4AF37]">
+              Currently learning
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {LEARNING.map((item) => (
+                <span
+                  key={item}
+                  className="rounded-md border border-[#cbb59d]/25 bg-black/40 px-2.5 py-1 font-mono text-[10px] text-[#E8DFD8] md:text-[11px]"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </Rise>
+
           {/* CTA */}
-          <Rise delay={0.05} className="pt-6">
+          <Rise delay={0.05} className="pt-1">
             <a
               href="/resume.pdf"
-              className="group relative inline-flex items-center gap-3.5 overflow-hidden px-10 py-4 rounded-md border-2 border-[#D4AF37]/80 bg-black/40 text-[#D4AF37] font-mono text-xs md:text-sm font-bold uppercase tracking-[0.3em] backdrop-blur-sm transition-all duration-300 hover:bg-[#D4AF37] hover:text-black hover:border-[#D4AF37] shadow-[0_0_24px_rgba(212,175,55,0.12)] hover:shadow-[0_0_44px_rgba(212,175,55,0.45)]"
+              className="group relative inline-flex items-center gap-3.5 overflow-hidden px-8 py-3 rounded-md border-2 border-[#D4AF37]/80 bg-black/40 text-[#D4AF37] font-mono text-xs md:text-sm font-bold uppercase tracking-[0.3em] backdrop-blur-sm transition-all duration-300 hover:bg-[#D4AF37] hover:text-black hover:border-[#D4AF37] shadow-[0_0_24px_rgba(212,175,55,0.12)] hover:shadow-[0_0_44px_rgba(212,175,55,0.45)]"
             >
               {/* gold sheen sweep on hover, matching the site's CTAs */}
               <span

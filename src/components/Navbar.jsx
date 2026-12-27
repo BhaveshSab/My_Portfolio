@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { FiMenu, FiX, FiArrowUpRight } from 'react-icons/fi';
+import CommandMenu from './CommandMenu';
 
 const navLinks = [
   { name: 'ABOUT', href: '#about' },
@@ -13,6 +14,8 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeLink, setActiveLink] = useState('ABOUT');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const progressRef = useRef(null);
 
   useEffect(() => {
     // Page order of the sections the nav links to (id → link name)
@@ -25,6 +28,14 @@ export default function Navbar() {
     ];
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
+      // Thin reading-progress line at the very top of the page.
+      const bar = progressRef.current;
+      if (bar) {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        bar.style.transform = `scaleX(${p})`;
+        bar.style.opacity = window.scrollY > 10 ? '1' : '0';
+      }
       // Scroll-spy: highlight whichever section currently occupies the upper
       // viewport, so the nav tracks the site's between-section transitions.
       const vh = window.innerHeight || 1;
@@ -38,18 +49,60 @@ export default function Navbar() {
       setActiveLink(current || 'ABOUT');
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll);
     // Interval fallback: some environments (embedded webviews, throttled
     // tabs) deliver scroll events sparsely — the timer keeps the nav in sync.
     const spyTimer = setInterval(handleScroll, 800);
     handleScroll();
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
       clearInterval(spyTimer);
     };
   }, []);
 
+  // Ctrl+K / Cmd+K opens and closes the command menu.
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setMenuOpen((open) => !open);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  // Clicking the progress line jumps to that part of the page.
+  const handleProgressClick = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({
+      top: ratio * Math.max(0, max),
+      behavior: reduce ? 'auto' : 'smooth',
+    });
+  };
+
   return (
     <>
+      {/* Reading progress — a hairline gold bar. Click it to jump along the page. */}
+      <button
+        type="button"
+        onClick={handleProgressClick}
+        aria-label="Page progress bar — click to jump to that part of the page"
+        title="Click to jump to this part of the page"
+        className="group fixed left-0 top-0 z-[210] h-2 w-full cursor-pointer bg-transparent focus-visible:outline-none"
+      >
+        <span
+          ref={progressRef}
+          aria-hidden="true"
+          style={{ transform: 'scaleX(0)', opacity: 0 }}
+          className="block h-[2px] w-full origin-left bg-gradient-to-r from-[#cbb59d] via-[#D4AF37] to-[#cbb59d] transition-[opacity,height] duration-300 group-hover:h-[4px] group-focus-visible:h-[4px]"
+        />
+      </button>
+
       <nav
         className={`fixed top-0 left-0 w-full z-[200] transition-all duration-500 ease-in-out border-b ${
           isScrolled
@@ -76,6 +129,7 @@ export default function Navbar() {
                   <a
                     href={link.href}
                     onClick={() => setActiveLink(link.name)}
+                    aria-current={activeLink === link.name ? 'page' : undefined}
                     className={`relative text-sm font-semibold uppercase tracking-[0.2em] transition-all duration-300 pb-1 group ${
                       activeLink === link.name
                         ? 'text-[#E8DFD8]'
@@ -95,10 +149,22 @@ export default function Navbar() {
               ))}
             </ul>
 
+            {/* Command menu hint */}
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              className="ml-8 inline-flex items-center gap-2 rounded-md border border-[#605448]/60 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#CBB59D] transition-colors duration-200 hover:border-[#D4AF37]/70 hover:text-[#F5D27A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+            >
+              Jump
+              <kbd className="rounded border border-[#605448]/60 px-1 py-0.5 text-[10px] text-[#E8DFD8]">
+                Ctrl K
+              </kbd>
+            </button>
+
             {/* LET'S TALK button — far right */}
             <a
               href="#contactme"
-              className="ml-12 group inline-flex items-center gap-2.5 px-7 py-3 bg-[#cbb59d] text-black text-xs font-semibold uppercase tracking-[0.2em] hover:bg-[#E8DFD8] transition-all duration-300 rounded-sm"
+              className="ml-8 group inline-flex items-center gap-2.5 px-7 py-3 bg-[#cbb59d] text-black text-xs font-semibold uppercase tracking-[0.2em] hover:bg-[#E8DFD8] transition-all duration-300 rounded-sm"
             >
               Let&rsquo;s Talk
               <FiArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -108,6 +174,7 @@ export default function Navbar() {
           {/* Mobile Menu Button */}
           <button
             className="md:hidden text-[#E8DFD8]/60 hover:text-[#E8DFD8] transition-colors z-[110]"
+            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <FiX size={28} /> : <FiMenu size={28} />}
@@ -117,7 +184,7 @@ export default function Navbar() {
 
       {/* Mobile Menu Overlay */}
       <div
-        className={`fixed inset-0 bg-black z-[90] flex flex-col items-center justify-center transition-all duration-500 ease-in-out md:hidden ${
+        className={`fixed inset-0 bg-black z-[190] flex flex-col items-center justify-center transition-all duration-500 ease-in-out md:hidden ${
           isMobileMenuOpen
             ? 'opacity-100 visible translate-y-0'
             : 'opacity-0 invisible -translate-y-full'
@@ -147,13 +214,21 @@ export default function Navbar() {
                   setActiveLink(link.name);
                   setIsMobileMenuOpen(false);
                 }}
-                className={`text-xl tracking-[0.3em] uppercase font-medium transition-all duration-300 ${
+                aria-current={activeLink === link.name ? 'page' : undefined}
+                className={`relative inline-block text-xl tracking-[0.3em] uppercase font-medium transition-all duration-300 group ${
                   activeLink === link.name
                     ? 'text-[#E8DFD8]'
                     : 'text-[#B8976B] hover:text-[#E8DFD8]'
                 }`}
               >
                 {link.name}
+                <span
+                  className={`absolute left-0 -bottom-1 h-[1px] w-full bg-[#cbb59d] transition-transform duration-300 origin-left ${
+                    activeLink === link.name
+                      ? 'scale-x-100'
+                      : 'scale-x-0 group-hover:scale-x-100'
+                  }`}
+                />
               </a>
             </li>
           ))}
@@ -173,6 +248,8 @@ export default function Navbar() {
           </li>
         </ul>
       </div>
+
+      <CommandMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
     </>
   );
 }

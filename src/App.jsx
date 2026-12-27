@@ -1,6 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import Hero from './components/Hero';
 import Navbar from './components/Navbar';
+import CursorGlow from './components/CursorGlow';
 
 // Lazy load non-critical sections for performance
 const FrameScrollAnimation = lazy(() => import('./components/FrameScrollAnimation'));
@@ -15,6 +16,7 @@ const Footer = lazy(() => import('./components/Footer'));
 function App() {
   return (
     <>
+      <CursorGlow />
       <Navbar />
       <Hero />
       
