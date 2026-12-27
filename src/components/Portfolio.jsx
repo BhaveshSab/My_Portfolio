@@ -360,7 +360,7 @@ function Highlights({ points }) {
   const visiblePoints = collapsible && !open ? points.slice(0, 1) : points;
 
   return (
-    <div className="mb-5 max-w-[52ch]">
+    <div className="mb-5 w-full">
       <ul className="space-y-2.5">
         {visiblePoints.map((point) => (
           <li
@@ -1232,7 +1232,7 @@ const Portfolio = () => {
                       </p>
 
                       {/* Problem the project solves — one line for quick reading */}
-                      <p className="mb-3 max-w-[56ch] text-xs sm:text-[13px] leading-relaxed text-[#F1E9DE]">
+                      <p className="mb-3 w-full text-xs sm:text-[13px] leading-relaxed text-[#F1E9DE]">
                         <span className="mr-1.5 inline-block rounded border border-[#D4AF37]/40 px-1 py-0.5 align-middle font-mono text-[9px] uppercase tracking-[0.16em] text-[#D4AF37]">
                           Problem
                         </span>
@@ -1243,7 +1243,7 @@ const Portfolio = () => {
                       <Highlights points={project.highlights} />
 
                       {/* What I would change next */}
-                      <div className="mb-5 max-w-[56ch] rounded-lg border border-[#605448]/30 bg-black/40 p-3">
+                      <div className="mb-5 w-full rounded-lg border border-[#605448]/30 bg-black/40 p-3">
                         <span className="mb-1 block font-mono text-[9px] uppercase tracking-[0.18em] text-[#D4AF37]">
                           What I would change next
                         </span>
