@@ -459,7 +459,7 @@ const Portfolio = () => {
             <div
               key={project.id}
               ref={(el) => (cardRefs.current[index] = el)}
-              className="sticky transition-all duration-300"
+              className="lg:sticky transition-all duration-300"
               style={{ top: `${stickyTopOffset}px`, zIndex: 10 + index }}
             >
               <motion.div

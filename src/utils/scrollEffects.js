@@ -2,8 +2,11 @@
 export const initScrollEffects = () => {
     // 1. Reveal on Scroll (Intersection Observer)
     // Skip the hero — its copy is driven by the Framer Motion scroll sequence
+    // Skip the hero and the projects section — both drive their own reveals.
+    // The projects sticky container is taller than a phone viewport, so a 10%
+    // visibility threshold can never be met and `.reveal` would hide it forever.
     const overlayElements = [...document.querySelectorAll('h1, h2, h3, p, .card, section > div, .animate-reveal')]
-        .filter(el => !el.closest('[data-hero]'));
+        .filter(el => !el.closest('[data-hero]') && !el.closest('#projects'));
     
     const revealCallback = (entries, observer) => {
         entries.forEach(entry => {
