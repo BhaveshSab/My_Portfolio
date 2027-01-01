@@ -11,14 +11,14 @@ import { FiArrowUpRight } from 'react-icons/fi';
  * As the page scrolls the big year, the date range and the counter follow the
  * block currently crossing the reading line.
  *
- * Colours and type stay in this site's language — black canvas, #F3EDE2
- * headings, #CBB59D secondary, gold accent — rather than the reference's cream.
+ * Colours and type stay in this site's language — black canvas, #e6eeff
+ * headings, #a6b6d4 secondary, gold accent — rather than the reference's cream.
  * To flip the block to that light system, swap:
- *   bg-black            -> bg-[#e8e4e0]
- *   text-[#F3EDE2]      -> text-[#1a1818]
- *   text-[#CBB59D]      -> text-[#6f6966]
- *   border-[#CBB59D]/20 -> border-[#e5e7eb]
- *   bg-[#D4AF37]        -> bg-[#1a1818]
+ *   bg-[#050914]            -> bg-[#dfe8f8]
+ *   text-[#e6eeff]      -> text-[#15223d]
+ *   text-[#a6b6d4]      -> text-[#8296ba]
+ *   border-[#a6b6d4]/20 -> border-[#e5e7eb]
+ *   bg-[#6ca6ff]        -> bg-[#15223d]
  */
 
 const ITEMS = [
@@ -140,25 +140,25 @@ function TimelineItem({ item, index, isActive, registerRef }) {
         aria-hidden
         className={`absolute left-0 top-[7px] h-[7px] w-[7px] transition-all duration-300 ${
           isActive
-            ? 'scale-125 bg-[#D4AF37] shadow-[0_0_12px_rgba(212,175,55,0.9)]'
-            : 'bg-[#D4AF37]/60 group-hover:scale-125 group-hover:bg-[#D4AF37]'
+            ? 'scale-125 bg-[#6ca6ff] shadow-[0_0_12px_rgba(108,166,255,0.9)]'
+            : 'bg-[#6ca6ff]/60 group-hover:scale-125 group-hover:bg-[#6ca6ff]'
         }`}
       />
 
-      <p className="font-mono text-[12px] uppercase tracking-widest text-[#CBB59D]">{item.date}</p>
+      <p className="font-mono text-[12px] uppercase tracking-widest text-[#a6b6d4]">{item.date}</p>
 
-      <h3 className="mt-2 text-[24px] font-semibold leading-tight tracking-tight text-[#F3EDE2] sm:text-[28px] md:text-[34px]">
+      <h3 className="mt-2 text-[24px] font-semibold leading-tight tracking-tight text-[#e6eeff] sm:text-[28px] md:text-[34px]">
         {item.title}
       </h3>
 
-      <p className="mb-4 mt-1 font-mono text-[12px] uppercase tracking-widest text-[#CBB59D]">
+      <p className="mb-4 mt-1 font-mono text-[12px] uppercase tracking-widest text-[#a6b6d4]">
         {item.org}
       </p>
 
       <ul className="max-w-2xl space-y-2">
         {item.points.map((point) => (
-          <li key={point} className="flex gap-2.5 text-[16px] leading-relaxed text-[#CBB59D]">
-            <span aria-hidden className="text-[#D4AF37]/70">
+          <li key={point} className="flex gap-2.5 text-[16px] leading-relaxed text-[#a6b6d4]">
+            <span aria-hidden className="text-[#6ca6ff]/70">
               –
             </span>
             <span>{point}</span>
@@ -174,7 +174,7 @@ function TimelineItem({ item, index, isActive, registerRef }) {
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-mono text-[12px] font-medium uppercase tracking-widest text-[#F3EDE2] transition-opacity duration-300 hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-4 focus-visible:ring-offset-black"
+              className="inline-flex items-center gap-1.5 font-mono text-[12px] font-medium uppercase tracking-widest text-[#e6eeff] transition-opacity duration-300 hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050914]"
             >
               {link.label}
               <FiArrowUpRight aria-hidden />
@@ -227,12 +227,12 @@ export default function EducationMilestonesTimeline() {
   return (
     <section
       id="experience"
-      className="relative w-full bg-black px-6 py-24 font-sans text-[#E8DFD8] scroll-mt-28 md:px-16 md:py-32"
+      className="relative w-full bg-[#050914] px-6 py-24 font-sans text-[#eef4ff] scroll-mt-28 md:px-16 md:py-32"
     >
       {/* ambient gold — clipped on its own layer so the sticky rail still works */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-40 -top-48 h-[620px] w-[620px] rounded-full bg-[#D4AF37]/[0.05] blur-[150px]" />
-        <div className="absolute -right-24 top-1/3 h-[640px] w-[480px] rounded-full bg-[#D4AF37]/[0.03] blur-[170px]" />
+        <div className="absolute -left-40 -top-48 h-[620px] w-[620px] rounded-full bg-[#6ca6ff]/[0.05] blur-[150px]" />
+        <div className="absolute -right-24 top-1/3 h-[640px] w-[480px] rounded-full bg-[#6ca6ff]/[0.03] blur-[170px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1440px]">
@@ -244,18 +244,18 @@ export default function EducationMilestonesTimeline() {
           transition={{ duration: 0.6, ease: 'easeOut' }}
           className="mb-10 max-w-3xl md:mb-14"
         >
-          <p className="mb-4 font-mono text-[12px] uppercase tracking-widest text-[#CBB59D]">
+          <p className="mb-4 font-mono text-[12px] uppercase tracking-widest text-[#a6b6d4]">
             04 / Experience &amp; Education
           </p>
 
-          <h2 className="max-w-[13ch] text-[clamp(2.5rem,6vw,5rem)] font-bold leading-[0.95] tracking-[-1.5px] text-[#F3EDE2] [text-wrap:balance]">
+          <h2 className="max-w-[13ch] text-[clamp(2.5rem,6vw,5rem)] font-bold leading-[0.95] tracking-[-1.5px] text-[#e6eeff] [text-wrap:balance]">
             <span className="block">EXPERIENCE</span>
             <span className="block">
-              &amp; EDUCATION<span className="text-[#D4AF37]">.</span>
+              &amp; EDUCATION<span className="text-[#6ca6ff]">.</span>
             </span>
           </h2>
 
-          <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-[#CBB59D] md:text-[17px]">
+          <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-[#a6b6d4] md:text-[17px]">
             Where I have worked, what I have shipped, and the foundation underneath it.
           </p>
         </motion.header>
@@ -263,12 +263,12 @@ export default function EducationMilestonesTimeline() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-20 xl:gap-24">
           {/* ---------- pinned year rail ---------- */}
           <div className="lg:sticky lg:top-24 lg:flex lg:h-[calc(100vh-9rem)] lg:flex-col lg:justify-center lg:self-start">
-            <p className="mb-4 flex items-center gap-2.5 font-mono text-[12px] uppercase tracking-widest text-[#CBB59D]">
-              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#D4AF37]" />
+            <p className="mb-4 flex items-center gap-2.5 font-mono text-[12px] uppercase tracking-widest text-[#a6b6d4]">
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#6ca6ff]" />
               My story
             </p>
 
-            <h3 className="text-[clamp(1.6rem,2.6vw,2.35rem)] font-bold leading-tight tracking-[-1px] text-[#F3EDE2]">
+            <h3 className="text-[clamp(1.6rem,2.6vw,2.35rem)] font-bold leading-tight tracking-[-1px] text-[#e6eeff]">
               Let&rsquo;s go back in time.
             </h3>
 
@@ -279,23 +279,23 @@ export default function EducationMilestonesTimeline() {
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className="block text-[clamp(5.5rem,14vw,11rem)] font-bold leading-[0.82] tracking-[-0.06em] text-[#F3EDE2]"
+                className="block text-[clamp(5.5rem,14vw,11rem)] font-bold leading-[0.82] tracking-[-0.06em] text-[#e6eeff]"
               >
                 {active.year}
               </motion.span>
             </div>
 
-            <p className="mt-8 font-mono text-[12px] uppercase tracking-[0.2em] text-[#CBB59D]">
+            <p className="mt-8 font-mono text-[12px] uppercase tracking-[0.2em] text-[#a6b6d4]">
               {active.date}
             </p>
 
             <div className="mt-4 flex items-center gap-4">
-              <span className="font-mono text-[11px] tabular-nums tracking-[0.2em] text-[#CBB59D]">
+              <span className="font-mono text-[11px] tabular-nums tracking-[0.2em] text-[#a6b6d4]">
                 {counter}
               </span>
-              <span aria-hidden className="block h-px w-24 bg-[#CBB59D]/25">
+              <span aria-hidden className="block h-px w-24 bg-[#a6b6d4]/25">
                 <span
-                  className="block h-px bg-[#D4AF37] transition-[width] duration-500 ease-out"
+                  className="block h-px bg-[#6ca6ff] transition-[width] duration-500 ease-out"
                   style={{ width: `${progress}%` }}
                 />
               </span>
@@ -307,7 +307,7 @@ export default function EducationMilestonesTimeline() {
             {/* 1px rule; sits closer to the edge on small screens */}
             <div
               aria-hidden
-              className="absolute bottom-0 left-[3px] top-2 w-px bg-gradient-to-b from-[#CBB59D]/40 via-[#CBB59D]/20 to-transparent"
+              className="absolute bottom-0 left-[3px] top-2 w-px bg-gradient-to-b from-[#a6b6d4]/40 via-[#a6b6d4]/20 to-transparent"
             />
 
             <div className="flex flex-col gap-14 md:gap-20">

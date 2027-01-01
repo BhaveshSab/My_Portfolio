@@ -55,20 +55,20 @@ const Footer = () => {
   }, []);
 
   const socialLinks = [
-    { icon: <FiGithub />, label: 'GITHUB', url: 'https://github.com/BhaveshSab', color: 'hover:text-[#cbb59d]' },
-    { icon: <FiLinkedin />, label: 'LINKEDIN', url: 'https://www.linkedin.com/in/bhavesh-sabnani-256946372/', color: 'hover:text-[#cbb59d]' },
-    { icon: <FiInstagram />, label: 'INSTAGRAM', url: 'https://www.instagram.com/bhaveshsab184', color: 'hover:text-[#cbb59d]' },
+    { icon: <FiGithub />, label: 'GITHUB', url: 'https://github.com/BhaveshSab', color: 'hover:text-[#a6b6d4]' },
+    { icon: <FiLinkedin />, label: 'LINKEDIN', url: 'https://www.linkedin.com/in/bhavesh-sabnani-256946372/', color: 'hover:text-[#a6b6d4]' },
+    { icon: <FiInstagram />, label: 'INSTAGRAM', url: 'https://www.instagram.com/bhaveshsab184', color: 'hover:text-[#a6b6d4]' },
   ];
 
   return (
-    <footer className="relative w-full bg-black overflow-hidden pt-16 pb-8 font-sans selection:bg-[#cbb59d]/30">
+    <footer className="relative w-full bg-[#050914] overflow-hidden pt-16 pb-8 font-sans selection:bg-[#a6b6d4]/30">
       
       {/* --- BACKGROUND FX --- */}
       {/* Radial Glow following cursor — gold, matching the site theme */}
       <motion.div
         className="pointer-events-none absolute inset-0 z-0 opacity-50 mix-blend-screen"
         style={{
-          background: `radial-gradient(circle at ${springX}px ${springY}px, rgba(212, 175, 55, 0.12) 0%, transparent 45%)`,
+          background: `radial-gradient(circle at ${springX}px ${springY}px, rgba(108, 166, 255, 0.12) 0%, transparent 45%)`,
         }}
       />
       
@@ -78,15 +78,15 @@ const Footer = () => {
       </div>
 
       {/* Pulsing Light Blobs */}
-      <div className="absolute top-0 left-1/4 w-[400px] h-[400px] bg-[#cbb59d]/5 blur-[120px] rounded-full animate-pulse pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-[#cbb59d]/5 blur-[120px] rounded-full animate-pulse delay-700 pointer-events-none" />
+      <div className="absolute top-0 left-1/4 w-[400px] h-[400px] bg-[#a6b6d4]/5 blur-[120px] rounded-full animate-pulse pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-[#a6b6d4]/5 blur-[120px] rounded-full animate-pulse delay-700 pointer-events-none" />
 
       {/* --- TOP DIVIDER (Animated Beam) --- */}
-      <div className="relative w-full h-[1px] bg-[#cbb59d]/5 mb-20 overflow-hidden">
+      <div className="relative w-full h-[1px] bg-[#a6b6d4]/5 mb-20 overflow-hidden">
         <motion.div 
           animate={{ x: ['-100%', '200%'] }}
           transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-          className="absolute top-0 left-0 w-[200px] h-full bg-gradient-to-r from-transparent via-[#cbb59d] to-transparent shadow-[0_0_15px_rgba(203,181,157,0.5)]"
+          className="absolute top-0 left-0 w-[200px] h-full bg-gradient-to-r from-transparent via-[#a6b6d4] to-transparent shadow-[0_0_15px_rgba(166,182,212,0.5)]"
         />
       </div>
 
@@ -101,19 +101,19 @@ const Footer = () => {
             className="space-y-6"
           >
             <div className="flex items-center space-x-3 group cursor-pointer">
-              <div className="w-10 h-10 bg-[#cbb59d]/10 border border-[#cbb59d]/20 rounded-lg flex items-center justify-center group-hover:bg-[#cbb59d] group-hover:border-[#cbb59d] transition-all duration-500">
-                <FiCpu className="text-[#cbb59d] text-xl group-hover:text-[#E8DFD8] transition-colors" />
+              <div className="w-10 h-10 bg-[#a6b6d4]/10 border border-[#a6b6d4]/20 rounded-lg flex items-center justify-center group-hover:bg-[#a6b6d4] group-hover:border-[#a6b6d4] transition-all duration-500">
+                <FiCpu className="text-[#a6b6d4] text-xl group-hover:text-[#eef4ff] transition-colors" />
               </div>
-              <h3 className="text-3xl font-black text-[#E8DFD8] tracking-tighter uppercase italic">
-                BHAVESH<span className="text-[#D4AF37]">.</span>
+              <h3 className="text-3xl font-black text-[#eef4ff] tracking-tighter uppercase italic">
+                BHAVESH<span className="text-[#6ca6ff]">.</span>
               </h3>
             </div>
-            <p className="text-[#cbb59d]/90 text-sm leading-relaxed uppercase tracking-[0.14em] font-medium">
+            <p className="text-[#a6b6d4]/90 text-sm leading-relaxed uppercase tracking-[0.14em] font-medium">
               Designing the future of digital architecture with precision engineering and creative intelligence.
             </p>
             <div className="flex items-center space-x-2">
-              <span className="w-1.5 h-1.5 bg-[#4ade80] rounded-full shadow-[0_0_8px_rgba(74,222,128,0.9)]"></span>
-              <span className="text-xs text-[#D4AF37] font-mono tracking-widest uppercase">System Status: Online</span>
+              <span className="w-1.5 h-1.5 bg-[#3dd6b5] rounded-full shadow-[0_0_8px_rgba(61,214,181,0.9)]"></span>
+              <span className="text-xs text-[#6ca6ff] font-mono tracking-widest uppercase">System Status: Online</span>
             </div>
           </motion.div>
 
@@ -125,7 +125,7 @@ const Footer = () => {
             transition={{ delay: 0.1 }}
             className="space-y-6"
           >
-            <h4 className="text-sm font-mono font-bold text-[#D4AF37] tracking-[0.35em] uppercase">Control_Center</h4>
+            <h4 className="text-sm font-mono font-bold text-[#6ca6ff] tracking-[0.35em] uppercase">Control_Center</h4>
             <ul className="space-y-4">
               {/* Explicit hrefs so every cross-section jump actually lands:
                   the sections are #about / #projects / #experience / #skills */}
@@ -136,8 +136,8 @@ const Footer = () => {
                 { label: 'Lab', href: '#skills' },
               ].map((item) => (
                 <li key={item.label}>
-                  <a href={item.href} className="group flex items-center text-[15px] text-[#E8DFD8]/90 hover:text-[#D4AF37] transition-all tracking-[0.12em]">
-                    <span className="w-0 group-hover:w-4 h-[1px] bg-[#cbb59d] mr-0 group-hover:mr-3 transition-all duration-300"></span>
+                  <a href={item.href} className="group flex items-center text-[15px] text-[#eef4ff]/90 hover:text-[#6ca6ff] transition-all tracking-[0.12em]">
+                    <span className="w-0 group-hover:w-4 h-[1px] bg-[#a6b6d4] mr-0 group-hover:mr-3 transition-all duration-300"></span>
                     {item.label.toUpperCase()}
                   </a>
                 </li>
@@ -153,21 +153,21 @@ const Footer = () => {
             transition={{ delay: 0.2 }}
             className="space-y-6"
           >
-            <h4 className="text-sm font-mono font-bold text-[#D4AF37] tracking-[0.35em] uppercase">Neural_Network</h4>
+            <h4 className="text-sm font-mono font-bold text-[#6ca6ff] tracking-[0.35em] uppercase">Neural_Network</h4>
             <div className="flex flex-wrap gap-2">
               {['React 19', 'Vite', 'Tailwind', 'Framer Motion', 'GSAP'].map((tech) => (
-                <span key={tech} className="px-4 py-1.5 bg-[#cbb59d]/10 border border-[#cbb59d]/30 rounded-full text-xs text-[#E8DFD8] tracking-widest hover:border-[#D4AF37] hover:text-[#D4AF37] hover:shadow-[0_0_12px_rgba(212,175,55,0.25)] transition-all cursor-default">
+                <span key={tech} className="px-4 py-1.5 bg-[#a6b6d4]/10 border border-[#a6b6d4]/30 rounded-full text-xs text-[#eef4ff] tracking-widest hover:border-[#6ca6ff] hover:text-[#6ca6ff] hover:shadow-[0_0_12px_rgba(108,166,255,0.25)] transition-all cursor-default">
                   {tech.toUpperCase()}
                 </span>
               ))}
             </div>
             <div className="pt-4 space-y-3">
-              <div className="flex items-center space-x-2.5 text-[11px] text-[#cbb59d] tracking-widest uppercase">
-                <FiShield className="text-[#D4AF37] text-sm" />
+              <div className="flex items-center space-x-2.5 text-[11px] text-[#a6b6d4] tracking-widest uppercase">
+                <FiShield className="text-[#6ca6ff] text-sm" />
                 <span>HTTPS · Let's Encrypt TLS</span>
               </div>
-              <div className="flex items-center space-x-2.5 text-[11px] text-[#cbb59d] tracking-widest uppercase">
-                <FiActivity className="text-[#D4AF37] text-sm" />
+              <div className="flex items-center space-x-2.5 text-[11px] text-[#a6b6d4] tracking-widest uppercase">
+                <FiActivity className="text-[#6ca6ff] text-sm" />
                 <span>p95 35.4 ms @ 25 VUs</span>
               </div>
             </div>
@@ -181,7 +181,7 @@ const Footer = () => {
             transition={{ delay: 0.3 }}
             className="space-y-6"
           >
-            <h4 className="text-sm font-mono font-bold text-[#D4AF37] tracking-[0.35em] uppercase">Broadcast_Link</h4>
+            <h4 className="text-sm font-mono font-bold text-[#6ca6ff] tracking-[0.35em] uppercase">Broadcast_Link</h4>
             <div className="flex space-x-4">
               {socialLinks.map((social) => (
                 <motion.a
@@ -190,14 +190,14 @@ const Footer = () => {
                   target={social.url.startsWith('http') ? '_blank' : undefined}
                   rel={social.url.startsWith('http') ? 'noopener noreferrer' : undefined}
                   whileHover={{ y: -5, scale: 1.1 }}
-                  className={`relative w-12 h-12 flex items-center justify-center bg-[#cbb59d]/10 border border-[#cbb59d]/30 rounded-xl text-xl text-[#cbb59d] ${social.color} hover:border-[#D4AF37] hover:text-[#D4AF37] hover:shadow-[0_0_16px_rgba(212,175,55,0.25)] transition-all duration-300 group`}
+                  className={`relative w-12 h-12 flex items-center justify-center bg-[#a6b6d4]/10 border border-[#a6b6d4]/30 rounded-xl text-xl text-[#a6b6d4] ${social.color} hover:border-[#6ca6ff] hover:text-[#6ca6ff] hover:shadow-[0_0_16px_rgba(108,166,255,0.25)] transition-all duration-300 group`}
                 >
-                  <div className="absolute inset-0 bg-[#cbb59d]/0 group-hover:bg-[#cbb59d]/5 blur-xl transition-all" />
-                  <div className="absolute inset-0 border border-[#cbb59d]/0 group-hover:border-[#cbb59d]/40 rounded-xl opacity-0 group-hover:opacity-100 transition-all scale-110 group-hover:scale-100" />
+                  <div className="absolute inset-0 bg-[#a6b6d4]/0 group-hover:bg-[#a6b6d4]/5 blur-xl transition-all" />
+                  <div className="absolute inset-0 border border-[#a6b6d4]/0 group-hover:border-[#a6b6d4]/40 rounded-xl opacity-0 group-hover:opacity-100 transition-all scale-110 group-hover:scale-100" />
                   {social.icon}
                   
                   {/* Tooltip */}
-                  <span className="absolute -top-10 left-1/2 -translate-x-1/2 bg-[#cbb59d] text-black text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none tracking-widest font-bold">
+                  <span className="absolute -top-10 left-1/2 -translate-x-1/2 bg-[#a6b6d4] text-[#080d1a] text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none tracking-widest font-bold">
                     {social.label}
                   </span>
                 </motion.a>
@@ -207,9 +207,9 @@ const Footer = () => {
               href="#contactme"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="block w-full py-4 bg-[#D4AF37] text-black font-black text-xs uppercase tracking-[0.35em] rounded-lg shadow-[0_0_24px_rgba(212,175,55,0.25)] hover:shadow-[0_0_44px_rgba(212,175,55,0.5)] transition-all flex items-center justify-center space-x-3 group overflow-hidden relative"
+              className="block w-full py-4 bg-[#6ca6ff] text-[#080d1a] font-black text-xs uppercase tracking-[0.35em] rounded-lg shadow-[0_0_24px_rgba(108,166,255,0.25)] hover:shadow-[0_0_44px_rgba(108,166,255,0.5)] transition-all flex items-center justify-center space-x-3 group overflow-hidden relative"
             >
-              <div className="absolute top-0 -left-[100%] w-full h-full bg-gradient-to-r from-transparent via-[#cbb59d]/20 to-transparent group-hover:left-[100%] transition-all duration-1000" />
+              <div className="absolute top-0 -left-[100%] w-full h-full bg-gradient-to-r from-transparent via-[#a6b6d4]/20 to-transparent group-hover:left-[100%] transition-all duration-1000" />
               <span>Initiate Transmission</span>
               <FiArrowUpRight className="text-lg group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
             </motion.a>
@@ -222,25 +222,25 @@ const Footer = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-16 grid grid-cols-1 gap-6 border-t border-[#cbb59d]/10 pt-8 md:grid-cols-[220px_1fr] md:gap-10"
+          className="mt-16 grid grid-cols-1 gap-6 border-t border-[#a6b6d4]/10 pt-8 md:grid-cols-[220px_1fr] md:gap-10"
         >
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[#D4AF37]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[#6ca6ff]">
               Last updated
             </p>
-            <p className="mt-2 font-mono text-sm text-[#E8DFD8]">{LAST_UPDATED}</p>
+            <p className="mt-2 font-mono text-sm text-[#eef4ff]">{LAST_UPDATED}</p>
           </div>
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[#D4AF37]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[#6ca6ff]">
               Changelog
             </p>
             <ul className="mt-3 space-y-2.5">
               {CHANGELOG.map((entry) => (
                 <li
                   key={entry.text}
-                  className="flex flex-col gap-0.5 text-[13px] leading-relaxed text-[#E8DFD8]/85 sm:flex-row sm:gap-3"
+                  className="flex flex-col gap-0.5 text-[13px] leading-relaxed text-[#eef4ff]/85 sm:flex-row sm:gap-3"
                 >
-                  <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.16em] text-[#CBB59D] sm:pt-0.5">
+                  <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.16em] text-[#a6b6d4] sm:pt-0.5">
                     {entry.when}
                   </span>
                   <span>{entry.text}</span>
@@ -256,25 +256,25 @@ const Footer = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-16 pt-6 border-t border-[#cbb59d]/10 flex flex-col items-center md:flex-row md:justify-between gap-5 md:gap-4"
+          className="mt-16 pt-6 border-t border-[#a6b6d4]/10 flex flex-col items-center md:flex-row md:justify-between gap-5 md:gap-4"
         >
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-            <div className="text-xs text-[#cbb59d] tracking-[0.2em] font-mono flex items-center">
-              <span className="w-1.5 h-1.5 bg-[#D4AF37] rounded-full mr-2 shadow-[0_0_6px_rgba(212,175,55,0.8)]"></span>
+            <div className="text-xs text-[#a6b6d4] tracking-[0.2em] font-mono flex items-center">
+              <span className="w-1.5 h-1.5 bg-[#6ca6ff] rounded-full mr-2 shadow-[0_0_6px_rgba(108,166,255,0.8)]"></span>
               POWERED BY AI SYSTEMS v3.4.1
             </div>
-            <span className="hidden sm:inline w-[3px] h-[3px] rounded-full bg-[#cbb59d]/40"></span>
-            <div className="text-xs text-[#cbb59d] tracking-[0.2em] font-mono uppercase">
+            <span className="hidden sm:inline w-[3px] h-[3px] rounded-full bg-[#a6b6d4]/40"></span>
+            <div className="text-xs text-[#a6b6d4] tracking-[0.2em] font-mono uppercase">
               Est. 2024 // Archive_001
             </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-             <div className="text-xs text-[#cbb59d] tracking-[0.25em] font-mono uppercase">
+             <div className="text-xs text-[#a6b6d4] tracking-[0.25em] font-mono uppercase">
                 Local_Time: {systemTime}
              </div>
-             <span className="hidden sm:inline w-[3px] h-[3px] rounded-full bg-[#cbb59d]/40"></span>
-             <p className="text-xs text-[#cbb59d]/85 tracking-[0.15em] font-mono uppercase">
+             <span className="hidden sm:inline w-[3px] h-[3px] rounded-full bg-[#a6b6d4]/40"></span>
+             <p className="text-xs text-[#a6b6d4]/85 tracking-[0.15em] font-mono uppercase">
                 &copy; BHAVESH PORTFOLIO. ALL RIGHTS RESERVED.
              </p>
           </div>

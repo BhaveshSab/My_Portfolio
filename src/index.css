@@ -2,14 +2,58 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================
+   Midnight-navy rooftop design tokens (single source of truth)
+   ============================================================ */
+:root {
+  /* Backgrounds & surfaces (deep midnight navy sky -> slate cards) */
+  --bg-void: #050914;
+  --bg-canvas: #080d1a;
+  --bg-surface: #0e172a;
+  --bg-surface-glass: rgba(14, 23, 42, 0.72);
+  --bg-surface-elevated: #15223d;
+
+  /* Borders & dot grid */
+  --border-subtle: rgba(143, 193, 255, 0.14);
+  --border-strong: rgba(108, 166, 255, 0.34);
+  --border-accent-hover: rgba(123, 109, 255, 0.52);
+  --dot-grid: rgba(143, 193, 255, 0.08);
+
+  /* Typography (WCAG AA+ on #080d1a and #0e172a) */
+  --text-primary: #eef4ff;      /* moonlight white */
+  --text-secondary: #a6b6d4;    /* cool silver-blue */
+  --text-muted: #8296ba;        /* metadata, dates, eyebrows */
+
+  /* Accents pulled directly from the rooftop scene */
+  --accent-primary: #6ca6ff;        /* electric periwinkle (moon rim / shooting star) */
+  --accent-primary-hover: #8fbeff;
+  --accent-primary-soft: rgba(108, 166, 255, 0.12);
+  --accent-ice: #cfe3ff;            /* luminous moon highlight */
+  --accent-secondary: #7b6dff;      /* indigo-violet (borders/fills) */
+  --accent-secondary-text: #9c92ff; /* AA-safe violet for small text/labels on dark cards */
+  --accent-secondary-soft: rgba(123, 109, 255, 0.14);
+
+  /* Sparse tertiary accents (distant city/highway lights & status dot) */
+  --accent-amber: #f0b36a;
+  --accent-amber-soft: rgba(240, 179, 106, 0.10);
+  --status-available: #3dd6b5;
+  --status-error: #f06e85;
+
+  /* Gradients & glows */
+  --gradient-signature: linear-gradient(90deg, #6ca6ff 0%, #7b6dff 62%, #cfe3ff 100%);
+  --gradient-bar: linear-gradient(90deg, #cfe3ff 0%, #6ca6ff 45%, #7b6dff 100%);
+  --glow-blue: 0 0 28px rgba(108, 166, 255, 0.22);
+  --glow-violet: 0 0 28px rgba(123, 109, 255, 0.20);
+}
+
 :root {
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
   color-scheme: dark;
-  color: #E8DFD8;
-  background-color: #000;
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -21,7 +65,11 @@ body {
   margin: 0;
   min-height: 100vh;
   overflow-x: hidden;
-  background-color: #000;
+  background-color: var(--bg-canvas);
+  /* Continuous faint dot grid so there are zero hard seams between sections
+     that sit on the canvas background. */
+  background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 /* Soft scroll "stopper": only the About section is a snap point, so a scroll
@@ -45,9 +93,38 @@ html {
   }
 }
 
+/* Selection — moonlit ice text on periwinkle */
 ::selection {
-  background: #cbb59d;
-  color: #000;
+  background: rgba(108, 166, 255, 0.30);
+  color: #eef4ff;
+}
+
+/* Custom scrollbar — deep midnight track, periwinkle thumb */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #050914;
+}
+::-webkit-scrollbar-thumb {
+  background: #1d2d4e;
+  border-radius: 6px;
+  border: 2px solid #050914;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6ca6ff;
+}
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1d2d4e #050914;
+}
+
+/* Focus rings — accessible periwinkle outline everywhere */
+:focus-visible {
+  outline: 2px solid #6ca6ff;
+  outline-offset: 2px;
 }
 
 /* 3D Core Utilities */
@@ -60,23 +137,23 @@ html {
 }
 
 .bg-radial-vignette {
-  background: radial-gradient(circle, transparent 20%, rgba(0,0,0,1) 100%);
+  background: radial-gradient(circle, transparent 20%, rgba(5,9,20,1) 100%);
 }
 
 @keyframes pulseShadow {
-  0% { box-shadow: 0 0 0 0 rgba(203, 181, 157, 0.4); }
-  70% { box-shadow: 0 0 0 10px rgba(203, 181, 157, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(203, 181, 157, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(108, 166, 255, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(108, 166, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(108, 166, 255, 0); }
 }
 
 .animate-pulseShadow {
   animation: pulseShadow 2s infinite;
 }
 
-/* Slow breathing glow for the portrait's gold corner brackets */
+/* Slow breathing glow for the portrait's corner brackets */
 @keyframes bracketBreath {
-  0%, 100% { box-shadow: 0 0 8px 0 rgba(212, 175, 55, 0.15); }
-  50% { box-shadow: 0 0 24px 4px rgba(212, 175, 55, 0.55); }
+  0%, 100% { box-shadow: 0 0 8px 0 rgba(108, 166, 255, 0.15); }
+  50% { box-shadow: 0 0 24px 4px rgba(123, 109, 255, 0.55); }
 }
 
 .animate-bracketBreath {
@@ -86,9 +163,86 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .animate-bracketBreath {
     animation: none;
-    box-shadow: 0 0 14px rgba(212, 175, 55, 0.45);
+    box-shadow: 0 0 14px rgba(108, 166, 255, 0.45);
   }
 }
+
+/* ============================================================
+   Hero sky accents — shooting stars + twinkling stars (CSS only)
+   ============================================================ */
+.hero-stars {
+  z-index: 2;
+}
+
+.shooting-star {
+  position: absolute;
+  width: 130px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(207, 227, 255, 0) 0%, rgba(207, 227, 255, 0.9) 60%, #6ca6ff 100%);
+  filter: drop-shadow(0 0 6px rgba(108, 166, 255, 0.8));
+  opacity: 0;
+  transform: rotate(-24deg);
+}
+
+.shooting-star-a {
+  top: 18%;
+  left: -160px;
+  animation: shootAcross 9s ease-in infinite 2.5s;
+}
+
+.shooting-star-b {
+  top: 8%;
+  left: -160px;
+  animation: shootAcross 12s ease-in infinite 7s;
+}
+
+@keyframes shootAcross {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-24deg); }
+  3% { opacity: 1; }
+  9% { opacity: 0; transform: translate3d(62vw, 26vh, 0) rotate(-24deg); }
+  100% { opacity: 0; transform: translate3d(62vw, 26vh, 0) rotate(-24deg); }
+}
+
+.twinkle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: #cfe3ff;
+  box-shadow: 0 0 6px rgba(207, 227, 255, 0.9);
+  animation: twinkleDot 4s ease-in-out infinite;
+}
+
+.twinkle-a { top: 12%; left: 22%; animation-delay: 0.3s; }
+.twinkle-b { top: 26%; left: 8%;  animation-delay: 1.6s; }
+.twinkle-c { top: 7%;  left: 48%; animation-delay: 2.7s; }
+.twinkle-d { top: 34%; left: 64%; animation-delay: 0.9s; width: 2px; height: 2px; }
+.twinkle-e { top: 18%; left: 82%; animation-delay: 3.4s; width: 2px; height: 2px; }
+
+@keyframes twinkleDot {
+  0%, 100% { opacity: 0.15; transform: scale(0.8); }
+  50% { opacity: 0.95; transform: scale(1.25); }
+}
+
+/* Scroll hint — gentle breathing pulse */
+@keyframes heroHintPulse {
+  0%, 100% { opacity: 0.45; transform: translate(-50%, 0); }
+  50% { opacity: 1; transform: translate(-50%, 4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shooting-star,
+  .twinkle {
+    animation: none;
+    opacity: 0.35;
+    transform: none;
+  }
+}
+
+/* ============================================================
+   Shared animation utilities
+   ============================================================ */
 
 /* PARALLAX CSS */
 .reveal {
@@ -118,4 +272,3 @@ html {
     transform: translateY(20px);
   }
 }
-

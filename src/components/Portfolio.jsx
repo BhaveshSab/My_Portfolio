@@ -46,20 +46,20 @@ const TECH_LOGOS = {
   PostgreSQL: { icon: SiPostgresql, color: "#699ECA" },
   pgvector: { icon: SiPostgresql, color: "#699ECA" },
   "Prisma ORM": { icon: SiPrisma, color: "#5A67D8" },
-  JWT: { icon: FiShield, color: "#D4AF37" },
+  JWT: { icon: FiShield, color: "#6ca6ff" },
   React: { icon: FaReact, color: "#61DAFB" },
   "React 18": { icon: FaReact, color: "#61DAFB" },
   "React 19": { icon: FaReact, color: "#61DAFB" },
   "Tailwind CSS": { icon: SiTailwindcss, color: "#38BDF8" },
   "Node.js": { icon: FaNodeJs, color: "#83CD29" },
-  "Express.js": { icon: SiExpress, color: "#E8DFD8" },
-  Express: { icon: SiExpress, color: "#E8DFD8" },
+  "Express.js": { icon: SiExpress, color: "#eef4ff" },
+  Express: { icon: SiExpress, color: "#eef4ff" },
   "Framer Motion": { icon: SiFramer, color: "#B84FF5" },
   Docker: { icon: FaDocker, color: "#2496ED" },
-  Webhooks: { icon: FiZap, color: "#D4AF37" },
-  "LLM Integration": { icon: FiMessageSquare, color: "#B8976B" },
+  Webhooks: { icon: FiZap, color: "#6ca6ff" },
+  "LLM Integration": { icon: FiMessageSquare, color: "#8296ba" },
   Redis: { icon: SiRedis, color: "#FF4438" },
-  "REST APIs": { icon: FiServer, color: "#D4AF37" },
+  "REST APIs": { icon: FiServer, color: "#6ca6ff" },
   AWS: { icon: FiCloud, color: "#FF9900" },
   Nginx: { icon: SiNginx, color: "#009639" },
   Prometheus: { icon: SiPrometheus, color: "#E6522C" },
@@ -68,20 +68,20 @@ const TECH_LOGOS = {
   Linux: { icon: SiLinux, color: "#FCC624" },
   "C++": { icon: SiCplusplus, color: "#00599C" },
   Python: { icon: SiPython, color: "#3776AB" },
-  "CI/CD": { icon: FiGitBranch, color: "#D4AF37" },
+  "CI/CD": { icon: FiGitBranch, color: "#6ca6ff" },
   Stripe: { icon: SiStripe, color: "#635BFF" },
   Zod: { icon: SiZod, color: "#3E67B1" },
-  BullMQ: { icon: FiGitBranch, color: "#D4AF37" },
+  BullMQ: { icon: FiGitBranch, color: "#6ca6ff" },
   Vite: { icon: SiVite, color: "#646CFF" },
   Terraform: { icon: SiTerraform, color: "#7B42BC" },
   "GitHub Actions": { icon: SiGithubactions, color: "#2088FF" },
-  MCP: { icon: FiServer, color: "#D4AF37" },
-  WebRTC: { icon: FiZap, color: "#D4AF37" },
+  MCP: { icon: FiServer, color: "#6ca6ff" },
+  WebRTC: { icon: FiZap, color: "#6ca6ff" },
   DeepSeek: { icon: FiMessageSquare, color: "#4D6BFE" },
   Deepgram: { icon: FiMessageSquare, color: "#13EF93" },
   ".NET 8": { icon: SiDotnet, color: "#9B7BF7" },
 };
-const DEFAULT_TECH = { icon: FiCode, color: "#D4AF37" };
+const DEFAULT_TECH = { icon: FiCode, color: "#6ca6ff" };
 const techLogo = (name) => TECH_LOGOS[name] || DEFAULT_TECH;
 
 /* A real snippet from the VendorBridge repo (server/workflow.js, lines 22-25). */
@@ -119,7 +119,7 @@ function ProjectVisual({ project }) {
         type="button"
         onClick={() => setZoom(true)}
         aria-label={`Open a larger view of the ${project.title} screenshot`}
-        className="group/shot relative block w-full overflow-hidden rounded-xl border border-[#605448]/30 bg-black/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+        className="group/shot relative block w-full overflow-hidden rounded-xl border border-[#64789c]/30 bg-black/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050914]"
       >
         <img
           src={project.image}
@@ -129,7 +129,7 @@ function ProjectVisual({ project }) {
           onError={() => setFailed(true)}
           className="h-[120px] w-full object-cover object-top transition-transform duration-500 group-hover/shot:scale-[1.02]"
         />
-        <span className="pointer-events-none absolute right-2 top-2 rounded-md border border-[#605448]/60 bg-black/70 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#E8DFD8] opacity-0 transition-opacity duration-200 group-hover/shot:opacity-100 group-focus-visible/shot:opacity-100">
+        <span className="pointer-events-none absolute right-2 top-2 rounded-md border border-[#64789c]/60 bg-black/70 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#eef4ff] opacity-0 transition-opacity duration-200 group-hover/shot:opacity-100 group-focus-visible/shot:opacity-100">
           Zoom
         </span>
       </button>
@@ -146,21 +146,21 @@ function ProjectVisual({ project }) {
             onClick={() => setZoom(false)}
             aria-hidden="true"
           />
-          <figure className="relative max-h-[90vh] w-full max-w-6xl overflow-hidden rounded-xl border border-[#8C6D4F]/40 bg-black">
+          <figure className="relative max-h-[90vh] w-full max-w-6xl overflow-hidden rounded-xl border border-[#8fb2d8]/40 bg-[#050914]">
             <img
               src={project.image}
               alt={project.imageAlt}
               className="max-h-[80vh] w-full object-contain"
             />
-            <figcaption className="flex items-center justify-between gap-4 border-t border-[#605448]/30 px-4 py-3">
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#CBB59D]">
+            <figcaption className="flex items-center justify-between gap-4 border-t border-[#64789c]/30 px-4 py-3">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#a6b6d4]">
                 {project.title}
               </span>
               <button
                 type="button"
                 onClick={() => setZoom(false)}
                 autoFocus
-                className="rounded-full border border-[#605448]/60 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#E8DFD8] transition-colors duration-200 hover:border-[#D4AF37]/70 hover:text-[#F5D27A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+                className="rounded-full border border-[#64789c]/60 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#eef4ff] transition-colors duration-200 hover:border-[#6ca6ff]/70 hover:text-[#8fbeff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff]"
               >
                 Close ✕
               </button>
@@ -175,18 +175,18 @@ function ProjectVisual({ project }) {
 /* Compact data-flow strip used on cards that have no product screenshot. */
 function ArchDiagram({ flow = [] }) {
   return (
-    <div className="rounded-lg border border-[#605448]/30 bg-black/40 p-3">
-      <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.18em] text-[#CBB59D]">
+    <div className="rounded-lg border border-[#64789c]/30 bg-black/40 p-3">
+      <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.18em] text-[#a6b6d4]">
         Data flow
       </span>
       <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1.5">
         {flow.map((node, i) => (
           <React.Fragment key={node}>
-            <span className="rounded border border-[#D4AF37]/30 bg-[#D4AF37]/[0.06] px-1.5 py-1 font-mono text-[9px] sm:text-[10px] uppercase tracking-wide text-[#E8DFD8]">
+            <span className="rounded border border-[#6ca6ff]/30 bg-[#6ca6ff]/[0.06] px-1.5 py-1 font-mono text-[9px] sm:text-[10px] uppercase tracking-wide text-[#eef4ff]">
               {node}
             </span>
             {i < flow.length - 1 && (
-              <span aria-hidden className="font-mono text-[10px] text-[#D4AF37]">
+              <span aria-hidden className="font-mono text-[10px] text-[#6ca6ff]">
                 →
               </span>
             )}
@@ -199,10 +199,10 @@ function ArchDiagram({ flow = [] }) {
 
 /* Hand-drawn architecture picture for AuditLens (drawn as SVG, not a screenshot). */
 function AuditLensDiagram() {
-  const boxCls = "fill-[#D4AF37]/[0.06] stroke-[#D4AF37]/40";
+  const boxCls = "fill-[#6ca6ff]/[0.06] stroke-[#6ca6ff]/40";
   return (
-    <div className="rounded-lg border border-[#605448]/30 bg-black/40 p-3">
-      <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.18em] text-[#CBB59D]">
+    <div className="rounded-lg border border-[#64789c]/30 bg-black/40 p-3">
+      <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.18em] text-[#a6b6d4]">
         Architecture · AuditLens
       </span>
       <svg
@@ -221,39 +221,39 @@ function AuditLensDiagram() {
             markerHeight="6"
             orient="auto-start-reverse"
           >
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#D4AF37" />
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#6ca6ff" />
           </marker>
         </defs>
 
         <rect x="6" y="72" width="118" height="46" rx="8" className={boxCls} />
-        <text x="65" y="90" textAnchor="middle" className="fill-[#E8DFD8] text-[10px]">
+        <text x="65" y="90" textAnchor="middle" className="fill-[#eef4ff] text-[10px]">
           React review
         </text>
-        <text x="65" y="104" textAnchor="middle" className="fill-[#E8DFD8] text-[10px]">
+        <text x="65" y="104" textAnchor="middle" className="fill-[#eef4ff] text-[10px]">
           workspace
         </text>
 
         <rect x="150" y="66" width="128" height="58" rx="8" className={boxCls} />
-        <text x="214" y="88" textAnchor="middle" className="fill-[#E8DFD8] text-[10px]">
+        <text x="214" y="88" textAnchor="middle" className="fill-[#eef4ff] text-[10px]">
           Python API
         </text>
-        <text x="214" y="102" textAnchor="middle" className="fill-[#CBB59D] text-[9px]">
+        <text x="214" y="102" textAnchor="middle" className="fill-[#a6b6d4] text-[9px]">
           MCP server · 6 tools
         </text>
 
         <rect x="310" y="16" width="196" height="46" rx="8" className={boxCls} />
-        <text x="408" y="34" textAnchor="middle" className="fill-[#E8DFD8] text-[10px]">
+        <text x="408" y="34" textAnchor="middle" className="fill-[#eef4ff] text-[10px]">
           PostgreSQL + pgvector
         </text>
-        <text x="408" y="48" textAnchor="middle" className="fill-[#CBB59D] text-[9px]">
+        <text x="408" y="48" textAnchor="middle" className="fill-[#a6b6d4] text-[9px]">
           full-text + vector, RRF
         </text>
 
         <rect x="310" y="124" width="196" height="50" rx="8" className={boxCls} />
-        <text x="408" y="143" textAnchor="middle" className="fill-[#E8DFD8] text-[10px]">
+        <text x="408" y="143" textAnchor="middle" className="fill-[#eef4ff] text-[10px]">
           Evidence · policy · adjudicator
         </text>
-        <text x="408" y="157" textAnchor="middle" className="fill-[#CBB59D] text-[9px]">
+        <text x="408" y="157" textAnchor="middle" className="fill-[#a6b6d4] text-[9px]">
           agents + LLM, strict JSON
         </text>
 
@@ -262,25 +262,25 @@ function AuditLensDiagram() {
           y1="95"
           x2="146"
           y2="95"
-          stroke="#D4AF37"
+          stroke="#6ca6ff"
           strokeWidth="1.2"
           markerEnd="url(#al-arrow)"
         />
         <path
           d="M 278 86 C 294 76, 296 52, 308 42"
           fill="none"
-          stroke="#D4AF37"
+          stroke="#6ca6ff"
           strokeWidth="1.2"
           markerEnd="url(#al-arrow)"
         />
         <path
           d="M 278 104 C 294 116, 296 138, 308 146"
           fill="none"
-          stroke="#D4AF37"
+          stroke="#6ca6ff"
           strokeWidth="1.2"
           markerEnd="url(#al-arrow)"
         />
-        <text x="260" y="184" textAnchor="middle" className="fill-[#CBB59D] text-[9px]">
+        <text x="260" y="184" textAnchor="middle" className="fill-[#a6b6d4] text-[9px]">
           refusal gate · claim-level citations · human approve or reject
         </text>
       </svg>
@@ -292,14 +292,14 @@ function AuditLensDiagram() {
 function CodePanel({ snippet }) {
   return (
     <div>
-      <pre className="overflow-x-auto rounded-lg border border-[#605448]/30 bg-black/60 p-3 font-mono text-[10px] leading-relaxed text-[#E8DFD8]">
+      <pre className="overflow-x-auto rounded-lg border border-[#64789c]/30 bg-black/60 p-3 font-mono text-[10px] leading-relaxed text-[#eef4ff]">
         <code>{snippet.code}</code>
       </pre>
       <a
         href={snippet.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-1.5 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#D4AF37] underline decoration-[#D4AF37]/50 underline-offset-2 transition-colors duration-200 hover:text-[#F5D27A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded-sm"
+        className="mt-1.5 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#6ca6ff] underline decoration-[#6ca6ff]/50 underline-offset-2 transition-colors duration-200 hover:text-[#8fbeff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff] rounded-sm"
       >
         {snippet.file} on GitHub ↗
       </a>
@@ -323,10 +323,10 @@ function VisualPanel({ project }) {
     ...(hasCode ? [{ id: "code", label: "Code" }] : []),
   ];
   const tabCls = (active) =>
-    `rounded-full border px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-black ${
+    `rounded-full border px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050914] ${
       active
-        ? "border-[#D4AF37] bg-[#D4AF37] text-black"
-        : "border-[#605448]/60 text-[#CBB59D] hover:border-[#D4AF37]/70 hover:text-[#F3EDE2]"
+        ? "border-[#6ca6ff] bg-[#6ca6ff] text-[#080d1a]"
+        : "border-[#64789c]/60 text-[#a6b6d4] hover:border-[#6ca6ff]/70 hover:text-[#e6eeff]"
     }`;
 
   return (
@@ -365,11 +365,11 @@ function Highlights({ points }) {
         {visiblePoints.map((point) => (
           <li
             key={point}
-            className="flex gap-2 text-xs sm:text-[13px] font-normal leading-relaxed text-[#F1E9DE]"
+            className="flex gap-2 text-xs sm:text-[13px] font-normal leading-relaxed text-[#dfe8f8]"
           >
             <span
               aria-hidden
-              className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#D4AF37]"
+              className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#6ca6ff]"
             />
             <span>{point}</span>
           </li>
@@ -380,7 +380,7 @@ function Highlights({ points }) {
           type="button"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
-          className="mt-3 inline-flex items-center gap-1 rounded-full border border-[#605448]/60 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#E8DFD8] transition-colors duration-200 hover:border-[#D4AF37]/70 hover:text-[#F5D27A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+          className="mt-3 inline-flex items-center gap-1 rounded-full border border-[#64789c]/60 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#eef4ff] transition-colors duration-200 hover:border-[#6ca6ff]/70 hover:text-[#8fbeff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050914]"
         >
           {open ? "Show less" : `Show ${points.length - 1} more`}
         </button>
@@ -398,7 +398,7 @@ function TechPill({ name, show, delay }) {
       animate={show ? { opacity: 1, y: 0, scale: 1 } : {}}
       transition={{ duration: 0.45, ease: EASE, delay }}
       whileHover={{ y: -3 }}
-      className="inline-flex w-full items-center justify-center gap-1 text-[9px] sm:text-[10px] font-mono text-[#EDE4D6] bg-black/50 border border-[#605448]/60 rounded-md px-1.5 py-1 text-center transition-colors duration-200 hover:border-[#D4AF37]/80 hover:bg-black/70 hover:shadow-[0_0_16px_rgba(212,175,55,0.25)]"
+      className="inline-flex w-full items-center justify-center gap-1 text-[9px] sm:text-[10px] font-mono text-[#dfe8f8] bg-black/50 border border-[#64789c]/60 rounded-md px-1.5 py-1 text-center transition-colors duration-200 hover:border-[#6ca6ff]/80 hover:bg-black/70 hover:shadow-[0_0_16px_rgba(108,166,255,0.25)]"
     >
       <Logo className="shrink-0" style={{ color, fontSize: "1.45em" }} aria-hidden />
       {name}
@@ -577,36 +577,36 @@ function ComparePanel({ open, onClose, leftId, rightId, setLeftId, setRightId })
   const right = PROJECTS.find((p) => p.id === rightId) || PROJECTS[1];
 
   const selectCls =
-    "w-full rounded-lg border border-[#605448]/60 bg-black/60 px-3 py-2.5 text-sm text-[#E8DFD8] outline-none transition-colors focus:border-[#D4AF37] focus-visible:ring-2 focus-visible:ring-[#D4AF37]";
+    "w-full rounded-lg border border-[#64789c]/60 bg-black/60 px-3 py-2.5 text-sm text-[#eef4ff] outline-none transition-colors focus:border-[#6ca6ff] focus-visible:ring-2 focus-visible:ring-[#6ca6ff]";
   const labelCls =
-    "mb-2 block font-mono text-[10px] uppercase tracking-[0.22em] text-[#CBB59D]";
+    "mb-2 block font-mono text-[10px] uppercase tracking-[0.22em] text-[#a6b6d4]";
 
   const Column = ({ project, side }) => (
-    <div className="rounded-xl border border-[#605448]/30 bg-black/40 p-4">
-      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#D4AF37]">
+    <div className="rounded-xl border border-[#64789c]/30 bg-black/40 p-4">
+      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#6ca6ff]">
         {side} · {GROUP_LABEL[project.group]}
       </p>
       <h3 className="mt-1.5 text-lg font-bold text-white">{project.title}</h3>
-      <p className="mt-1 font-mono text-[11px] text-[#CBB59D]">{project.tagline}</p>
+      <p className="mt-1 font-mono text-[11px] text-[#a6b6d4]">{project.tagline}</p>
       <dl className="mt-4 space-y-2.5">
         {project.metrics.map((metric) => (
           <div
             key={metric.label}
-            className="flex items-baseline justify-between gap-3 border-b border-[#605448]/20 pb-2"
+            className="flex items-baseline justify-between gap-3 border-b border-[#64789c]/20 pb-2"
           >
-            <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#CBB59D]">
+            <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#a6b6d4]">
               {metric.label}
             </dt>
-            <dd className="font-mono text-[15px] font-bold text-[#F5D27A]">
+            <dd className="font-mono text-[15px] font-bold text-[#8fbeff]">
               {metric.value}
             </dd>
           </div>
         ))}
         <div className="flex items-baseline justify-between gap-3">
-          <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#CBB59D]">
+          <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#a6b6d4]">
             Technologies
           </dt>
-          <dd className="font-mono text-[15px] font-bold text-[#F5D27A]">
+          <dd className="font-mono text-[15px] font-bold text-[#8fbeff]">
             {project.techStack.length}
           </dd>
         </div>
@@ -625,11 +625,11 @@ function ComparePanel({ open, onClose, leftId, rightId, setLeftId, setRightId })
         role="dialog"
         aria-modal="true"
         aria-label="Compare projects"
-        className="relative w-full max-w-4xl rounded-2xl border border-[#8C6D4F]/40 bg-[#0d0d0d] p-5 shadow-[0_30px_80px_rgba(0,0,0,0.85)] sm:p-8"
+        className="relative w-full max-w-4xl rounded-2xl border border-[#8fb2d8]/40 bg-[#080d1a] p-5 shadow-[0_30px_80px_rgba(0,0,0,0.85)] sm:p-8"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#D4AF37]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#6ca6ff]">
               Side by side
             </p>
             <h2 className="mt-1 text-2xl font-bold text-white">Compare projects</h2>
@@ -639,7 +639,7 @@ function ComparePanel({ open, onClose, leftId, rightId, setLeftId, setRightId })
             onClick={onClose}
             autoFocus
             aria-label="Close compare view"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#605448]/60 text-[#CBB59D] transition-colors duration-200 hover:border-[#D4AF37]/70 hover:text-[#F5D27A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#64789c]/60 text-[#a6b6d4] transition-colors duration-200 hover:border-[#6ca6ff]/70 hover:text-[#8fbeff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff]"
           >
             <FiX aria-hidden />
           </button>
@@ -657,7 +657,7 @@ function ComparePanel({ open, onClose, leftId, rightId, setLeftId, setRightId })
               className={selectCls}
             >
               {PROJECTS.map((p) => (
-                <option key={p.id} value={p.id} className="bg-[#0d0d0d]">
+                <option key={p.id} value={p.id} className="bg-[#080d1a]">
                   {p.title}
                 </option>
               ))}
@@ -674,7 +674,7 @@ function ComparePanel({ open, onClose, leftId, rightId, setLeftId, setRightId })
               className={selectCls}
             >
               {PROJECTS.map((p) => (
-                <option key={p.id} value={p.id} className="bg-[#0d0d0d]">
+                <option key={p.id} value={p.id} className="bg-[#080d1a]">
                   {p.title}
                 </option>
               ))}
@@ -1015,7 +1015,7 @@ const Portfolio = () => {
     <section
       id="projects"
       ref={sectionRef}
-      className="relative bg-black pt-16 pb-20 px-4 sm:px-8 md:px-16 selection:bg-[#D4AF37]/30 selection:text-white"
+      className="relative bg-[#050914] pt-16 pb-20 px-4 sm:px-8 md:px-16 selection:bg-[#6ca6ff]/30 selection:text-white"
     >
       {/* Very faint gold grid behind the section */}
       <div
@@ -1023,7 +1023,7 @@ const Portfolio = () => {
         className="pointer-events-none absolute inset-0 z-0"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(212,175,55,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,0.05) 1px, transparent 1px)",
+            "linear-gradient(rgba(108,166,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(108,166,255,0.05) 1px, transparent 1px)",
           backgroundSize: "64px 64px",
           maskImage:
             "radial-gradient(ellipse 85% 70% at 50% 35%, #000 0%, transparent 100%)",
@@ -1040,14 +1040,14 @@ const Portfolio = () => {
           transition={{ duration: 0.6, ease: EASE }}
           className="flex items-center gap-3 mb-3"
         >
-          <span className="text-xs font-mono tracking-widest text-[#D4AF37] uppercase">
+          <span className="text-xs font-mono tracking-widest text-[#6ca6ff] uppercase">
             03 / FEATURED WORK
           </span>
           <motion.span
             initial={{ scaleX: 0 }}
             animate={headerLive ? { scaleX: 1 } : {}}
             transition={{ duration: 0.7, ease: "easeOut", delay: 0.25 }}
-            className="h-[1px] w-14 origin-left bg-gradient-to-r from-[#D4AF37]/80 to-[#D4AF37]/10"
+            className="h-[1px] w-14 origin-left bg-gradient-to-r from-[#6ca6ff]/80 to-[#6ca6ff]/10"
           />
         </motion.div>
         <motion.h2
@@ -1057,8 +1057,8 @@ const Portfolio = () => {
           className="text-4xl sm:text-6xl font-extrabold tracking-tight uppercase"
         >
           <TextShimmer
-            className="[--base-gradient-color:#FFF6E0]"
-            baseGradient="linear-gradient(to right, #ffffff 0%, #ffffff 34%, #E8DFD8 46%, #cbb59d 72%, #D4AF37 100%)"
+            className="[--base-gradient-color:#cfe3ff]"
+            baseGradient="linear-gradient(to right, #ffffff 0%, #ffffff 34%, #eef4ff 46%, #a6b6d4 72%, #6ca6ff 100%)"
           >
             Project Portfolio.
           </TextShimmer>
@@ -1067,7 +1067,7 @@ const Portfolio = () => {
           initial={{ opacity: 0, y: 22 }}
           animate={headerLive ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, ease: EASE, delay: 0.18 }}
-          className="text-sm sm:text-base text-[#B8976B] mt-3 max-w-2xl leading-relaxed"
+          className="text-sm sm:text-base text-[#8296ba] mt-3 max-w-2xl leading-relaxed"
         >
           Procurement and asset-management ERPs, self-hosted AWS infrastructure, and evidence-grounded AI agents —
           built for concurrency, evaluation and type safety.
@@ -1094,10 +1094,10 @@ const Portfolio = () => {
                 type="button"
                 onClick={() => setFilter(f.id)}
                 aria-pressed={active}
-                className={`rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-black ${
+                className={`rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050914] ${
                   active
-                    ? "border-[#D4AF37] bg-[#D4AF37] text-black"
-                    : "border-[#605448]/60 text-[#CBB59D] hover:border-[#D4AF37]/70 hover:text-[#F3EDE2]"
+                    ? "border-[#6ca6ff] bg-[#6ca6ff] text-[#080d1a]"
+                    : "border-[#64789c]/60 text-[#a6b6d4] hover:border-[#6ca6ff]/70 hover:text-[#e6eeff]"
                 }`}
               >
                 {f.label} ({count})
@@ -1107,7 +1107,7 @@ const Portfolio = () => {
           <button
             type="button"
             onClick={() => setCompareOpen(true)}
-            className="rounded-full border border-[#605448]/60 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#CBB59D] transition-colors duration-200 hover:border-[#D4AF37]/70 hover:text-[#F5D27A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+            className="rounded-full border border-[#64789c]/60 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#a6b6d4] transition-colors duration-200 hover:border-[#6ca6ff]/70 hover:text-[#8fbeff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050914]"
           >
             Compare
           </button>
@@ -1116,19 +1116,19 @@ const Portfolio = () => {
             onClick={() => setAutoPlay((v) => !v)}
             aria-pressed={autoPlay}
             title="Step to the next project card when the mouse rests (desktop)"
-            className="hidden rounded-full border border-[#605448]/60 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#CBB59D] transition-colors duration-200 hover:border-[#D4AF37]/70 hover:text-[#F5D27A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-black lg:inline-flex"
+            className="hidden rounded-full border border-[#64789c]/60 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#a6b6d4] transition-colors duration-200 hover:border-[#6ca6ff]/70 hover:text-[#8fbeff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050914] lg:inline-flex"
           >
             Auto-play: {autoPlay ? "On" : "Off"}
           </button>
           <span
             aria-live="polite"
-            className="ml-1 font-mono text-[11px] tracking-[0.14em] text-[#CBB59D]"
+            className="ml-1 font-mono text-[11px] tracking-[0.14em] text-[#a6b6d4]"
           >
             {visible.length} {visible.length === 1 ? "project" : "projects"}
           </span>
         </motion.div>
 
-        <p className="mt-3 hidden font-mono text-[10px] uppercase tracking-[0.16em] text-[#B8976B] lg:block">
+        <p className="mt-3 hidden font-mono text-[10px] uppercase tracking-[0.16em] text-[#8296ba] lg:block">
           Tip: press J / K or ↑ / ↓ over this section to move between cards
         </p>
       </div>
@@ -1169,11 +1169,11 @@ const Portfolio = () => {
                   tiltX.set(0);
                   tiltY.set(0);
                 }}
-                className="group relative w-full bg-[#0d0d0d]/95 lg:backdrop-blur-xl border border-[#8C6D4F]/40 rounded-2xl p-4 sm:p-5 lg:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.8)] transition-[border-color,box-shadow,background-color] duration-500 hover:border-[#D4AF37]/70 hover:bg-[#101010]/95 hover:shadow-[0_30px_80px_rgba(0,0,0,0.85),0_0_50px_rgba(212,175,55,0.15)]"
+                className="group relative w-full bg-[#080d1a]/95 lg:backdrop-blur-xl border border-[#8fb2d8]/40 rounded-2xl p-4 sm:p-5 lg:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.8)] transition-[border-color,box-shadow,background-color] duration-500 hover:border-[#6ca6ff]/70 hover:bg-[#080d1a]/95 hover:shadow-[0_30px_80px_rgba(0,0,0,0.85),0_0_50px_rgba(108,166,255,0.15)]"
               >
                 {/* Gold sheen that sweeps across the card on hover */}
                 <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl" aria-hidden>
-                  <div className="absolute inset-y-0 -left-[35%] w-[35%] -skew-x-12 bg-gradient-to-r from-transparent via-[#D4AF37]/[0.12] to-transparent -translate-x-full opacity-0 transition-all duration-700 ease-out group-hover:translate-x-[400%] group-hover:opacity-100" />
+                  <div className="absolute inset-y-0 -left-[35%] w-[35%] -skew-x-12 bg-gradient-to-r from-transparent via-[#6ca6ff]/[0.12] to-transparent -translate-x-full opacity-0 transition-all duration-700 ease-out group-hover:translate-x-[400%] group-hover:opacity-100" />
                 </div>
                 {/* 12-Column Grid Layout */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-start">
@@ -1192,7 +1192,7 @@ const Portfolio = () => {
                           start={0.2}
                           step={0.03}
                           show={show}
-                          className="text-[10px] font-mono text-[#D4AF37] tracking-widest uppercase"
+                          className="text-[10px] font-mono text-[#6ca6ff] tracking-widest uppercase"
                         />
                         <div className="flex items-center gap-2">
                           <button
@@ -1200,7 +1200,7 @@ const Portfolio = () => {
                             onClick={() => scrollToCard(index - 1)}
                             disabled={index === 0}
                             aria-label="Previous project"
-                            className="flex h-6 w-6 items-center justify-center rounded-full border border-[#605448]/50 font-mono text-[11px] text-[#CBB59D] transition-colors duration-200 hover:border-[#D4AF37]/70 hover:text-[#F3EDE2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:pointer-events-none disabled:opacity-30"
+                            className="flex h-6 w-6 items-center justify-center rounded-full border border-[#64789c]/50 font-mono text-[11px] text-[#a6b6d4] transition-colors duration-200 hover:border-[#6ca6ff]/70 hover:text-[#e6eeff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050914] disabled:pointer-events-none disabled:opacity-30"
                           >
                             ←
                           </button>
@@ -1209,14 +1209,14 @@ const Portfolio = () => {
                             start={0.06}
                             step={0.05}
                             show={show}
-                            className="text-[10px] font-mono tabular-nums text-[#CBB59D]"
+                            className="text-[10px] font-mono tabular-nums text-[#a6b6d4]"
                           />
                           <button
                             type="button"
                             onClick={() => scrollToCard(index + 1)}
                             disabled={index === visible.length - 1}
                             aria-label="Next project"
-                            className="flex h-6 w-6 items-center justify-center rounded-full border border-[#605448]/50 font-mono text-[11px] text-[#CBB59D] transition-colors duration-200 hover:border-[#D4AF37]/70 hover:text-[#F3EDE2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:pointer-events-none disabled:opacity-30"
+                            className="flex h-6 w-6 items-center justify-center rounded-full border border-[#64789c]/50 font-mono text-[11px] text-[#a6b6d4] transition-colors duration-200 hover:border-[#6ca6ff]/70 hover:text-[#e6eeff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050914] disabled:pointer-events-none disabled:opacity-30"
                           >
                             →
                           </button>
@@ -1224,16 +1224,16 @@ const Portfolio = () => {
                       </div>
 
                       {/* Title — masked word-by-word rise */}
-                      <h3 className="text-lg sm:text-2xl font-bold text-white tracking-tight transition-colors duration-200 group-hover:text-[#cbb59d]">
+                      <h3 className="text-lg sm:text-2xl font-bold text-white tracking-tight transition-colors duration-200 group-hover:text-[#a6b6d4]">
                         <WordReveal text={project.title} start={0.3} step={0.09} show={show} />
                       </h3>
-                      <p className="text-[11px] sm:text-xs font-mono text-[#cbb59d] mt-1 mb-3">
+                      <p className="text-[11px] sm:text-xs font-mono text-[#a6b6d4] mt-1 mb-3">
                         {project.tagline}
                       </p>
 
                       {/* Problem the project solves — one line for quick reading */}
-                      <p className="mb-3 w-full text-xs sm:text-[13px] leading-relaxed text-[#F1E9DE]">
-                        <span className="mr-1.5 inline-block rounded border border-[#D4AF37]/40 px-1 py-0.5 align-middle font-mono text-[9px] uppercase tracking-[0.16em] text-[#D4AF37]">
+                      <p className="mb-3 w-full text-xs sm:text-[13px] leading-relaxed text-[#dfe8f8]">
+                        <span className="mr-1.5 inline-block rounded border border-[#6ca6ff]/40 px-1 py-0.5 align-middle font-mono text-[9px] uppercase tracking-[0.16em] text-[#6ca6ff]">
                           Problem
                         </span>
                         {project.problem}
@@ -1243,11 +1243,11 @@ const Portfolio = () => {
                       <Highlights points={project.highlights} />
 
                       {/* What I would change next */}
-                      <div className="mb-5 w-full rounded-lg border border-[#605448]/30 bg-black/40 p-3">
-                        <span className="mb-1 block font-mono text-[9px] uppercase tracking-[0.18em] text-[#D4AF37]">
+                      <div className="mb-5 w-full rounded-lg border border-[#64789c]/30 bg-black/40 p-3">
+                        <span className="mb-1 block font-mono text-[9px] uppercase tracking-[0.18em] text-[#6ca6ff]">
                           What I would change next
                         </span>
-                        <p className="text-[11px] sm:text-xs leading-relaxed text-[#E1D5C4]">
+                        <p className="text-[11px] sm:text-xs leading-relaxed text-[#c3d1e8]">
                           {project.nextStep}
                         </p>
                       </div>
@@ -1259,7 +1259,7 @@ const Portfolio = () => {
                       animate={show ? { opacity: 1, y: 0 } : {}}
                       transition={{ duration: 0.55, ease: EASE, delay: 0.28 }}
                     >
-                      <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#D8C9B4] block mb-2.5">
+                      <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#c3d1e8] block mb-2.5">
                         Technologies & Frameworks
                       </span>
                       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -1275,11 +1275,11 @@ const Portfolio = () => {
                     initial={{ opacity: 0, y: 34 }}
                     animate={show ? { opacity: 1, y: 0 } : {}}
                     transition={{ duration: 0.55, ease: EASE, delay: 0.2 }}
-                    className="lg:col-span-5 flex flex-col border-t lg:border-t-0 lg:border-l border-[#605448]/30 pt-5 lg:pt-0 lg:pl-5"
+                    className="lg:col-span-5 flex flex-col border-t lg:border-t-0 lg:border-l border-[#64789c]/30 pt-5 lg:pt-0 lg:pl-5"
                   >
                     {/* Metrics — value first, label underneath, 2 × 2 */}
                     <div>
-                      <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#D4AF37] block mb-2.5">
+                      <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#6ca6ff] block mb-2.5">
                         Key Architecture Highlights
                       </span>
                       <div className="grid grid-cols-2 gap-2.5">
@@ -1289,7 +1289,7 @@ const Portfolio = () => {
                             initial={{ opacity: 0, y: 16 }}
                             animate={show ? { opacity: 1, y: 0 } : {}}
                             transition={{ duration: 0.5, ease: EASE, delay: 0.3 + idx * 0.08 }}
-                            className="bg-black/60 border border-[#605448]/30 rounded-lg p-3 transition-colors duration-300 hover:border-[#D4AF37]/50"
+                            className="bg-black/60 border border-[#64789c]/30 rounded-lg p-3 transition-colors duration-300 hover:border-[#6ca6ff]/50"
                           >
                             {metric.href ? (
                               <a
@@ -1297,7 +1297,7 @@ const Portfolio = () => {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={`${metric.value} ${metric.label}. Open the automated checks on GitHub`}
-                                className="inline-block font-mono text-[15px] sm:text-[17px] font-bold leading-[1.1] tracking-tight text-[#F5D27A] underline decoration-[#D4AF37]/40 underline-offset-4 transition-colors duration-200 hover:decoration-[#F5D27A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded-sm"
+                                className="inline-block font-mono text-[15px] sm:text-[17px] font-bold leading-[1.1] tracking-tight text-[#8fbeff] underline decoration-[#6ca6ff]/40 underline-offset-4 transition-colors duration-200 hover:decoration-[#8fbeff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff] rounded-sm"
                               >
                                 {metric.value}
                                 <span aria-hidden className="ml-0.5 align-middle text-[10px]">
@@ -1305,11 +1305,11 @@ const Portfolio = () => {
                                 </span>
                               </a>
                             ) : (
-                              <div className="font-mono text-[15px] sm:text-[17px] font-bold leading-[1.1] tracking-tight text-[#F5D27A]">
+                              <div className="font-mono text-[15px] sm:text-[17px] font-bold leading-[1.1] tracking-tight text-[#8fbeff]">
                                 {metric.value}
                               </div>
                             )}
-                            <div className="mt-0.5 font-mono text-[8px] sm:text-[9px] uppercase leading-snug tracking-[0.1em] text-[#CBB59D]">
+                            <div className="mt-0.5 font-mono text-[8px] sm:text-[9px] uppercase leading-snug tracking-[0.1em] text-[#a6b6d4]">
                               {metric.label}
                             </div>
                           </motion.div>
@@ -1339,7 +1339,7 @@ const Portfolio = () => {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-1 text-center py-2 px-3 rounded-md bg-transparent border border-[#D4AF37]/60 text-[#D4AF37] text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-wider hover:bg-[#D4AF37] hover:text-black transition-all duration-300 shadow-[0_0_15px_rgba(212,175,55,0.1)] hover:shadow-[0_0_26px_rgba(212,175,55,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                          className="flex-1 text-center py-2 px-3 rounded-md bg-transparent border border-[#6ca6ff]/60 text-[#6ca6ff] text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-wider hover:bg-[#6ca6ff] hover:text-[#080d1a] transition-all duration-300 shadow-[0_0_15px_rgba(108,166,255,0.1)] hover:shadow-[0_0_26px_rgba(108,166,255,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050914]"
                         >
                           Source Code ↗
                         </a>
@@ -1349,7 +1349,7 @@ const Portfolio = () => {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-1 text-center py-2 px-3 rounded-md bg-[#D4AF37] text-black text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider hover:bg-white transition-all duration-300 shadow-[0_0_18px_rgba(212,175,55,0.25)] hover:shadow-[0_0_30px_rgba(212,175,55,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5D27A] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                          className="flex-1 text-center py-2 px-3 rounded-md bg-[#6ca6ff] text-[#080d1a] text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider hover:bg-white transition-all duration-300 shadow-[0_0_18px_rgba(108,166,255,0.25)] hover:shadow-[0_0_30px_rgba(108,166,255,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8fbeff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050914]"
                         >
                           Live Preview ➔
                         </a>

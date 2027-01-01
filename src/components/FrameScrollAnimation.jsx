@@ -317,20 +317,20 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
     <section
       ref={containerRef}
       aria-label="Welcome to my portfolio — laptop cinematic"
-      className="relative h-[450vh] bg-black"
+      className="relative h-[450vh] bg-[#050914]"
     >
       {/* Sticky full-screen viewport: canvas pinned while the track scrolls */}
       <div className="sticky top-0 left-0 w-full h-screen overflow-hidden flex items-center justify-center perspective-2000">
         {/* Loading overlay — only until the FIRST frame decodes; the rest of
             the sequence streams in behind the already-painted canvas. */}
         {!ready && showLoader && (
-          <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-black">
-            <div className="text-[#cbb59d] font-mono text-[10px] uppercase tracking-[0.5em] mb-4">
+          <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#050914]">
+            <div className="text-[#a6b6d4] font-mono text-[10px] uppercase tracking-[0.5em] mb-4">
               Syncing Core Frames... {loadingProgress}%
             </div>
-            <div className="w-1/4 h-[1px] bg-[#cbb59d]/10 overflow-hidden">
+            <div className="w-1/4 h-[1px] bg-[#a6b6d4]/10 overflow-hidden">
               <div
-                className="h-full bg-[#cbb59d] transition-all duration-300 ease-out"
+                className="h-full bg-[#a6b6d4] transition-all duration-300 ease-out"
                 style={{ width: `${Math.max(6, loadingProgress)}%` }}
               />
             </div>
@@ -375,10 +375,10 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
           style={{ opacity: 0 }}
           className="absolute inset-x-0 top-[46%] -translate-y-1/2 z-30 flex flex-col items-center justify-center text-center pointer-events-none px-6"
         >
-          <h3 className="text-[#E8DFD8] text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter leading-[0.95] drop-shadow-[0_4px_22px_rgba(0,0,0,0.9)]">
-            Welcome to my <span className="text-[#cbb59d]">Portfolio</span>
+          <h3 className="text-[#eef4ff] text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter leading-[0.95] drop-shadow-[0_4px_22px_rgba(0,0,0,0.9)]">
+            Welcome to my <span className="text-[#a6b6d4]">Portfolio</span>
           </h3>
-          <p className="mt-5 md:mt-7 text-[#cbb59d] font-mono text-[10px] md:text-xs uppercase tracking-[0.6em] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+          <p className="mt-5 md:mt-7 text-[#a6b6d4] font-mono text-[10px] md:text-xs uppercase tracking-[0.6em] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
             Core System Interface
           </p>
         </div>
@@ -386,7 +386,7 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
         {/* Chapter bar — shows the visitor where this long scroll is going */}
         <nav
           aria-label="Intro chapters"
-          className="absolute bottom-6 left-1/2 z-40 -translate-x-1/2 rounded-full border border-[#605448]/50 bg-black/65 px-2 py-1.5 backdrop-blur-md"
+          className="absolute bottom-6 left-1/2 z-40 -translate-x-1/2 rounded-full border border-[#64789c]/50 bg-black/65 px-2 py-1.5 backdrop-blur-md"
         >
           <ol className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.18em] sm:text-[11px]">
             {[
@@ -395,15 +395,15 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
               { label: 'Work', href: '#projects' },
             ].map((chapter, i) => {
               const active = activeChapter === chapter.label;
-              const cls = `rounded-full px-3 py-1.5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] ${
+              const cls = `rounded-full px-3 py-1.5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff] ${
                 active
-                  ? 'bg-[#D4AF37] text-black'
-                  : 'text-[#CBB59D] hover:text-[#F3EDE2]'
+                  ? 'bg-[#6ca6ff] text-[#080d1a]'
+                  : 'text-[#a6b6d4] hover:text-[#e6eeff]'
               }`;
               return (
                 <li key={chapter.label} className="flex items-center gap-1">
                   {i > 0 && (
-                    <span aria-hidden className="px-0.5 text-[#605448]">
+                    <span aria-hidden className="px-0.5 text-[#64789c]">
                       ·
                     </span>
                   )}
@@ -445,7 +445,7 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
         <button
           type="button"
           onClick={skipIntro}
-          className="absolute bottom-6 right-4 z-40 rounded-full border border-[#605448]/60 bg-black/65 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#E8DFD8] backdrop-blur-md transition-colors duration-200 hover:border-[#D4AF37]/80 hover:text-[#F5D27A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] sm:right-6 sm:text-[11px]"
+          className="absolute bottom-6 right-4 z-40 rounded-full border border-[#64789c]/60 bg-black/65 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#eef4ff] backdrop-blur-md transition-colors duration-200 hover:border-[#6ca6ff]/80 hover:text-[#8fbeff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff] sm:right-6 sm:text-[11px]"
         >
           Skip intro ↓
         </button>

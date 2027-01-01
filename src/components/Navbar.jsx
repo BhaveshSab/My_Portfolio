@@ -99,14 +99,14 @@ export default function Navbar() {
           ref={progressRef}
           aria-hidden="true"
           style={{ transform: 'scaleX(0)', opacity: 0 }}
-          className="block h-[2px] w-full origin-left bg-gradient-to-r from-[#cbb59d] via-[#D4AF37] to-[#cbb59d] transition-[opacity,height] duration-300 group-hover:h-[4px] group-focus-visible:h-[4px]"
+          className="block h-[2px] w-full origin-left bg-gradient-to-r from-[#cfe3ff] via-[#6ca6ff] to-[#7b6dff] transition-[opacity,height] duration-300 group-hover:h-[4px] group-focus-visible:h-[4px]"
         />
       </button>
 
       <nav
         className={`fixed top-0 left-0 w-full z-[200] transition-all duration-500 ease-in-out border-b ${
           isScrolled
-            ? 'py-4 bg-black/80 backdrop-blur-lg border-[#8C6D4F]/15'
+            ? 'py-4 bg-[rgba(8,13,26,0.52)] backdrop-blur-md border-[rgba(143,193,255,0.14)]'
             : 'py-6 bg-transparent border-transparent'
         }`}
       >
@@ -116,8 +116,8 @@ export default function Navbar() {
             className="flex items-center cursor-pointer"
             onClick={() => (window.location.href = '#')}
           >
-            <span className="text-[#E8DFD8] text-xl font-bold tracking-[0.25em] uppercase leading-none">
-              Bhavesh<span className="text-[#cbb59d]">.</span>
+            <span className="text-[#eef4ff] text-xl font-bold tracking-[0.25em] uppercase leading-none">
+              Bhavesh<span className="text-[#a6b6d4]">.</span>
             </span>
           </div>
 
@@ -132,13 +132,13 @@ export default function Navbar() {
                     aria-current={activeLink === link.name ? 'page' : undefined}
                     className={`relative text-sm font-semibold uppercase tracking-[0.2em] transition-all duration-300 pb-1 group ${
                       activeLink === link.name
-                        ? 'text-[#E8DFD8]'
-                        : 'text-[#B8976B] hover:text-[#E8DFD8]'
+                        ? 'text-[#eef4ff]'
+                        : 'text-[#8296ba] hover:text-[#eef4ff]'
                     }`}
                   >
                     {link.name}
                     <span
-                      className={`absolute left-0 bottom-0 h-[1px] bg-[#cbb59d] transition-all duration-300 origin-left ${
+                      className={`absolute left-0 bottom-0 h-[1px] bg-[#a6b6d4] transition-all duration-300 origin-left ${
                         activeLink === link.name
                           ? 'w-full scale-x-100 opacity-100'
                           : 'w-full scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100'
@@ -153,10 +153,10 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="ml-8 inline-flex items-center gap-2 rounded-md border border-[#605448]/60 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#CBB59D] transition-colors duration-200 hover:border-[#D4AF37]/70 hover:text-[#F5D27A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              className="ml-8 inline-flex items-center gap-2 rounded-md border border-[#64789c]/60 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#a6b6d4] transition-colors duration-200 hover:border-[#6ca6ff]/70 hover:text-[#8fbeff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050914]"
             >
               Jump
-              <kbd className="rounded border border-[#605448]/60 px-1 py-0.5 text-[10px] text-[#E8DFD8]">
+              <kbd className="rounded border border-[#64789c]/60 px-1 py-0.5 text-[10px] text-[#eef4ff]">
                 Ctrl K
               </kbd>
             </button>
@@ -164,7 +164,7 @@ export default function Navbar() {
             {/* LET'S TALK button — far right */}
             <a
               href="#contactme"
-              className="ml-8 group inline-flex items-center gap-2.5 px-7 py-3 bg-[#cbb59d] text-black text-xs font-semibold uppercase tracking-[0.2em] hover:bg-[#E8DFD8] transition-all duration-300 rounded-sm"
+              className="ml-8 group inline-flex items-center gap-2.5 px-7 py-3 bg-[#6ca6ff] text-[#080d1a] text-xs font-semibold uppercase tracking-[0.2em] hover:bg-[#8fbeff] hover:shadow-[0_0_28px_rgba(108,166,255,0.35)] transition-all duration-300 rounded-sm"
             >
               Let&rsquo;s Talk
               <FiArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -173,7 +173,7 @@ export default function Navbar() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden text-[#E8DFD8]/60 hover:text-[#E8DFD8] transition-colors z-[110]"
+            className="md:hidden text-[#eef4ff]/60 hover:text-[#eef4ff] transition-colors z-[110]"
             aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
@@ -184,7 +184,7 @@ export default function Navbar() {
 
       {/* Mobile Menu Overlay */}
       <div
-        className={`fixed inset-0 bg-black z-[190] flex flex-col items-center justify-center transition-all duration-500 ease-in-out md:hidden ${
+        className={`fixed inset-0 bg-[#050914] z-[190] flex flex-col items-center justify-center transition-all duration-500 ease-in-out md:hidden ${
           isMobileMenuOpen
             ? 'opacity-100 visible translate-y-0'
             : 'opacity-0 invisible -translate-y-full'
@@ -217,13 +217,13 @@ export default function Navbar() {
                 aria-current={activeLink === link.name ? 'page' : undefined}
                 className={`relative inline-block text-xl tracking-[0.3em] uppercase font-medium transition-all duration-300 group ${
                   activeLink === link.name
-                    ? 'text-[#E8DFD8]'
-                    : 'text-[#B8976B] hover:text-[#E8DFD8]'
+                    ? 'text-[#eef4ff]'
+                    : 'text-[#8296ba] hover:text-[#eef4ff]'
                 }`}
               >
                 {link.name}
                 <span
-                  className={`absolute left-0 -bottom-1 h-[1px] w-full bg-[#cbb59d] transition-transform duration-300 origin-left ${
+                  className={`absolute left-0 -bottom-1 h-[1px] w-full bg-[#a6b6d4] transition-transform duration-300 origin-left ${
                     activeLink === link.name
                       ? 'scale-x-100'
                       : 'scale-x-0 group-hover:scale-x-100'
@@ -241,7 +241,7 @@ export default function Navbar() {
             <a
               href="#contactme"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="inline-flex items-center gap-2.5 px-12 py-4 bg-[#cbb59d] text-black text-sm font-semibold uppercase tracking-[0.3em] hover:bg-[#E8DFD8] transition-all rounded-sm"
+              className="inline-flex items-center gap-2.5 px-12 py-4 bg-[#6ca6ff] text-[#080d1a] text-sm font-semibold uppercase tracking-[0.3em] hover:bg-[#8fbeff] hover:shadow-[0_0_28px_rgba(108,166,255,0.35)] transition-all rounded-sm"
             >
               Let&rsquo;s Talk <FiArrowUpRight size={18} />
             </a>

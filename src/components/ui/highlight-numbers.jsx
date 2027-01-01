@@ -21,7 +21,7 @@ export default function HighlightNumbers({ text, className = '' }) {
         index % 2 === 1 ? (
           <span
             key={index}
-            className={`font-semibold tabular-nums text-[#F5D27A] ${className}`.trim()}
+            className={`font-semibold tabular-nums text-[#8fbeff] ${className}`.trim()}
           >
             {part}
           </span>

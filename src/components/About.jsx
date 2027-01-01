@@ -205,7 +205,7 @@ export default function About() {
     <div
       id="about"
       ref={sectionRef}
-      className="snap-stop relative w-full min-h-screen bg-black overflow-hidden flex items-center justify-center font-sans tracking-wide py-20 px-6 md:px-12"
+      className="snap-stop relative w-full min-h-screen bg-[#050914] overflow-hidden flex items-center justify-center font-sans tracking-wide py-20 px-6 md:px-12"
     >
       {/* --- BG EFFECTS --- */}
       <div
@@ -243,26 +243,26 @@ export default function About() {
             className="relative h-full w-full"
           >
             {/* outer double-frame — dimmer gold, offset beyond the corner brackets */}
-            <div className="absolute -inset-5 border-[1.5px] border-[#D4AF37]/25" />
+            <div className="absolute -inset-5 border-[1.5px] border-[#6ca6ff]/25" />
             {/* corner brackets — slow breathing glow, phase-shifted so they pulse independently */}
             <div
-              className="absolute -top-3 -left-3 w-11 h-11 border-t-2 border-l-2 border-[#D4AF37] animate-bracketBreath"
+              className="absolute -top-3 -left-3 w-11 h-11 border-t-2 border-l-2 border-[#6ca6ff] animate-bracketBreath"
               style={{ animationDelay: '-0.4s' }}
             />
             <div
-              className="absolute -top-3 -right-3 w-11 h-11 border-t-2 border-r-2 border-[#D4AF37] animate-bracketBreath"
+              className="absolute -top-3 -right-3 w-11 h-11 border-t-2 border-r-2 border-[#6ca6ff] animate-bracketBreath"
               style={{ animationDelay: '-1.6s' }}
             />
             <div
-              className="absolute -bottom-3 -left-3 w-11 h-11 border-b-2 border-l-2 border-[#D4AF37] animate-bracketBreath"
+              className="absolute -bottom-3 -left-3 w-11 h-11 border-b-2 border-l-2 border-[#6ca6ff] animate-bracketBreath"
               style={{ animationDelay: '-3.1s' }}
             />
             <div
-              className="absolute -bottom-3 -right-3 w-11 h-11 border-b-2 border-r-2 border-[#D4AF37] animate-bracketBreath"
+              className="absolute -bottom-3 -right-3 w-11 h-11 border-b-2 border-r-2 border-[#6ca6ff] animate-bracketBreath"
               style={{ animationDelay: '-2.2s' }}
             />
             {/* subtle full border */}
-            <div className="absolute inset-0 border border-[#D4AF37]/20" />
+            <div className="absolute inset-0 border border-[#6ca6ff]/20" />
             {/* photo */}
             <img
               src="/images/bhavesh-portrait.png"
@@ -270,14 +270,14 @@ export default function About() {
               className="w-full h-full object-cover object-top"
             />
             {/* caption — like the reference's signature watermark */}
-            <div className="absolute bottom-3 right-3 font-mono text-[11px] md:text-xs uppercase tracking-[0.25em] text-[#D4AF37] bg-black/45 px-3 py-1.5 rounded-sm">
+            <div className="absolute bottom-3 right-3 font-mono text-[11px] md:text-xs uppercase tracking-[0.25em] text-[#6ca6ff] bg-black/45 px-3 py-1.5 rounded-sm">
               Bhavesh Sabnani
             </div>
           </motion.div>
         </div>
 
         {/* Main Content Pane */}
-        <div className="w-full flex-1 min-w-0 flex flex-col space-y-6 pointer-events-auto bg-black/40 backdrop-blur-sm p-6 sm:p-7 lg:p-10 border border-[#8C6D4F]/5 rounded-2xl lg:flex-none lg:w-[56%]">
+        <div className="w-full flex-1 min-w-0 flex flex-col space-y-6 pointer-events-auto bg-black/40 backdrop-blur-sm p-6 sm:p-7 lg:p-10 border border-[#8fb2d8]/5 rounded-2xl lg:flex-none lg:w-[56%]">
           {/* Header — label, per-letter heading, self-drawing underline */}
           <motion.div
             ref={headerBox}
@@ -286,7 +286,7 @@ export default function About() {
             transition={{ duration: 0.6, ease: EASE }}
             className="space-y-3"
           >
-            <p className="text-[#cbb59d] font-mono text-[10px] md:text-xs uppercase tracking-[0.5em]">
+            <p className="text-[#a6b6d4] font-mono text-[10px] md:text-xs uppercase tracking-[0.5em]">
               System Info
             </p>
 
@@ -296,9 +296,9 @@ export default function About() {
               className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter uppercase"
             >
               <TextShimmer
-                className="[--base-gradient-color:#FFFDF4]"
+                className="[--base-gradient-color:#f2f7ff]"
                 duration={2.8}
-                baseGradient="linear-gradient(to right, #FFF6DA 0%, #F7DD97 28%, #EFC866 55%, #E0B44E 78%, #D2A03C 100%)"
+                baseGradient="linear-gradient(to right, #cfe3ff 0%, #a9c6ff 28%, #8fbeff 55%, #6ca6ff 78%, #5e93f0 100%)"
               >
                 {HEADING_TEXT.split('').map((ch, i) => (
                   <motion.span
@@ -307,7 +307,7 @@ export default function About() {
                     initial={{ opacity: 0, y: 30, rotate: 6 }}
                     animate={headerShown ? { opacity: 1, y: 0, rotate: 0 } : {}}
                     transition={{ duration: 0.5, ease: EASE, delay: 0.1 + i * 0.045 }}
-                    className={`inline-block ${ch === '.' ? 'text-[#E9C768]' : ''}`}
+                    className={`inline-block ${ch === '.' ? 'text-[#9c92ff]' : ''}`}
                   >
                     {ch === ' ' ? '\u00A0' : ch}
                   </motion.span>
@@ -320,21 +320,21 @@ export default function About() {
               initial={{ scaleX: 0 }}
               animate={headerShown ? { scaleX: 1 } : {}}
               transition={{ duration: 0.8, ease: EASE, delay: 0.5 }}
-              className="h-[3px] w-16 origin-left bg-gradient-to-r from-[#D4AF37] to-transparent"
+              className="h-[3px] w-16 origin-left bg-gradient-to-r from-[#6ca6ff] to-transparent"
             />
           </motion.div>
 
           {/* Bio Paragraphs — short and scannable, each rises as it scrolls in */}
-          <Rise as="p" delay={0.05} className="text-[#E8DFD8] text-sm md:text-[15px] lg:text-base leading-relaxed max-w-2xl">
-            I build <span className="text-[#D4AF37] font-semibold">scalable backends and accessible interfaces</span>{' '}
+          <Rise as="p" delay={0.05} className="text-[#eef4ff] text-sm md:text-[15px] lg:text-base leading-relaxed max-w-2xl">
+            I build <span className="text-[#6ca6ff] font-semibold">scalable backends and accessible interfaces</span>{' '}
             — Node.js and NestJS services, React front ends, and evidence-grounded LLM pipelines,
-            shipped on <span className="text-[#cbb59d] font-medium">AWS</span>.
+            shipped on <span className="text-[#a6b6d4] font-medium">AWS</span>.
           </Rise>
-          <Rise as="p" delay={0.1} className="text-[#E8DFD8] text-sm md:text-[15px] lg:text-base leading-relaxed max-w-2xl">
-            Proof: <span className="text-[#D4AF37] font-semibold">692</span> automated checks on
-            VendorBridge, <span className="text-[#D4AF37] font-semibold">451</span> on AssetFlow,{' '}
-            <span className="text-[#D4AF37] font-semibold">p95 35.4 ms</span> at 25 VUs, and{' '}
-            <span className="text-[#D4AF37] font-semibold">88.2%</span> single-agent accuracy on AuditLens.
+          <Rise as="p" delay={0.1} className="text-[#eef4ff] text-sm md:text-[15px] lg:text-base leading-relaxed max-w-2xl">
+            Proof: <span className="text-[#6ca6ff] font-semibold">692</span> automated checks on
+            VendorBridge, <span className="text-[#6ca6ff] font-semibold">451</span> on AssetFlow,{' '}
+            <span className="text-[#6ca6ff] font-semibold">p95 35.4 ms</span> at 25 VUs, and{' '}
+            <span className="text-[#6ca6ff] font-semibold">88.2%</span> single-agent accuracy on AuditLens.
             Full Stack Intern at Kagnus; B.Tech at PEC, Chandigarh (GPA 7.69).
           </Rise>
 
@@ -345,31 +345,31 @@ export default function About() {
                 key={item.title}
                 delay={0.08}
                 y={40}
-                className="group p-5 bg-[#cbb59d]/5 border border-[#8C6D4F]/10 hover:border-[#cbb59d]/40 hover:-translate-y-1.5 hover:bg-[#cbb59d]/[0.08] hover:shadow-[0_14px_36px_rgba(0,0,0,0.5),0_0_22px_rgba(203,181,157,0.08)] transition-all duration-300 rounded-xl"
+                className="group p-5 bg-[#a6b6d4]/5 border border-[#8fb2d8]/10 hover:border-[#a6b6d4]/40 hover:-translate-y-1.5 hover:bg-[#a6b6d4]/[0.08] hover:shadow-[0_14px_36px_rgba(0,0,0,0.5),0_0_22px_rgba(166,182,212,0.08)] transition-all duration-300 rounded-xl"
               >
-                <div className="text-[#cbb59d] mb-3 opacity-80 group-hover:opacity-100 transition-all duration-300 group-hover:scale-110 group-hover:text-[#D4AF37]">
+                <div className="text-[#a6b6d4] mb-3 opacity-80 group-hover:opacity-100 transition-all duration-300 group-hover:scale-110 group-hover:text-[#6ca6ff]">
                   {item.icon}
                 </div>
-                <h4 className="text-[#E8DFD8] text-sm font-bold uppercase tracking-widest mb-1.5">
+                <h4 className="text-[#eef4ff] text-sm font-bold uppercase tracking-widest mb-1.5">
                   {item.title}
                 </h4>
-                <p className="text-[#C0A68A] text-xs leading-relaxed md:text-[13px]">{item.desc}</p>
+                <p className="text-[#a6b6d4] text-xs leading-relaxed md:text-[13px]">{item.desc}</p>
               </Rise>
             ))}
           </div>
 
           {/* How I work — four short steps from idea to deploy */}
-          <Rise delay={0.05} className="rounded-xl border border-[#8C6D4F]/20 bg-[#cbb59d]/[0.03] p-5">
-            <p className="font-mono text-[10px] md:text-[11px] uppercase tracking-[0.3em] text-[#D4AF37]">
+          <Rise delay={0.05} className="rounded-xl border border-[#8fb2d8]/20 bg-[#a6b6d4]/[0.03] p-5">
+            <p className="font-mono text-[10px] md:text-[11px] uppercase tracking-[0.3em] text-[#6ca6ff]">
               How I work
             </p>
             <ol className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
               {HOW_I_WORK.map((item) => (
                 <li key={item.step} className="flex items-baseline gap-2 text-xs md:text-[13px]">
-                  <span className="font-mono text-[10px] text-[#D4AF37]">{item.step}</span>
+                  <span className="font-mono text-[10px] text-[#6ca6ff]">{item.step}</span>
                   <span>
-                    <span className="font-semibold text-[#E8DFD8]">{item.title}</span>
-                    <span className="text-[#C0A68A]"> — {item.text}</span>
+                    <span className="font-semibold text-[#eef4ff]">{item.title}</span>
+                    <span className="text-[#a6b6d4]"> — {item.text}</span>
                   </span>
                 </li>
               ))}
@@ -379,16 +379,16 @@ export default function About() {
           {/* Currently learning — keeps the page current */}
           <Rise
             delay={0.05}
-            className="rounded-xl border border-[#8C6D4F]/20 bg-[#cbb59d]/[0.03] p-5"
+            className="rounded-xl border border-[#8fb2d8]/20 bg-[#a6b6d4]/[0.03] p-5"
           >
-            <p className="font-mono text-[10px] md:text-[11px] uppercase tracking-[0.3em] text-[#D4AF37]">
+            <p className="font-mono text-[10px] md:text-[11px] uppercase tracking-[0.3em] text-[#6ca6ff]">
               Currently learning
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               {LEARNING.map((item) => (
                 <span
                   key={item}
-                  className="rounded-md border border-[#cbb59d]/25 bg-black/40 px-2.5 py-1 font-mono text-[10px] text-[#E8DFD8] md:text-[11px]"
+                  className="rounded-md border border-[#a6b6d4]/25 bg-black/40 px-2.5 py-1 font-mono text-[10px] text-[#eef4ff] md:text-[11px]"
                 >
                   {item}
                 </span>
@@ -400,7 +400,7 @@ export default function About() {
           <Rise delay={0.05} className="pt-1">
             <a
               href="/resume.pdf"
-              className="group relative inline-flex items-center gap-3.5 overflow-hidden px-8 py-3 rounded-md border-2 border-[#D4AF37]/80 bg-black/40 text-[#D4AF37] font-mono text-xs md:text-sm font-bold uppercase tracking-[0.3em] backdrop-blur-sm transition-all duration-300 hover:bg-[#D4AF37] hover:text-black hover:border-[#D4AF37] shadow-[0_0_24px_rgba(212,175,55,0.12)] hover:shadow-[0_0_44px_rgba(212,175,55,0.45)]"
+              className="group relative inline-flex items-center gap-3.5 overflow-hidden px-8 py-3 rounded-md border-2 border-[#6ca6ff]/80 bg-black/40 text-[#6ca6ff] font-mono text-xs md:text-sm font-bold uppercase tracking-[0.3em] backdrop-blur-sm transition-all duration-300 hover:bg-[#6ca6ff] hover:text-[#080d1a] hover:border-[#6ca6ff] shadow-[0_0_24px_rgba(108,166,255,0.12)] hover:shadow-[0_0_44px_rgba(108,166,255,0.45)]"
             >
               {/* gold sheen sweep on hover, matching the site's CTAs */}
               <span
@@ -422,12 +422,12 @@ export default function About() {
         <div className="hidden lg:block absolute z-[45] pointer-events-none" aria-hidden="true">
           {/* start dot at the portrait corner */}
           <div
-            className="absolute w-2 h-2 rounded-full bg-[#D4AF37]/70 shadow-[0_0_8px_rgba(212,175,55,0.6)]"
+            className="absolute w-2 h-2 rounded-full bg-[#6ca6ff]/70 shadow-[0_0_8px_rgba(108,166,255,0.6)]"
             style={{ left: connector.x1 - 4, top: connector.y1 - 4 }}
           />
           {/* diagonal line */}
           <div
-            className="absolute h-[1.5px] bg-gradient-to-r from-[#D4AF37]/70 via-[#D4AF37]/35 to-transparent"
+            className="absolute h-[1.5px] bg-gradient-to-r from-[#6ca6ff]/70 via-[#6ca6ff]/35 to-transparent"
             style={{
               left: connector.x1,
               top: connector.y1 - 0.75,
@@ -438,7 +438,7 @@ export default function About() {
           />
           {/* diamond endpoint beside the heading */}
           <div
-            className="absolute w-[9px] h-[9px] rotate-45 border border-[#D4AF37]/80 bg-[#D4AF37]/15"
+            className="absolute w-[9px] h-[9px] rotate-45 border border-[#6ca6ff]/80 bg-[#6ca6ff]/15"
             style={{ left: connector.x2 - 4.5, top: connector.y2 - 4.5 }}
           />
         </div>

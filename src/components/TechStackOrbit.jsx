@@ -168,36 +168,36 @@ const BRAND_COLORS = {
   JavaScript: '#F7DF1E',
   TypeScript: '#3178C6',
   'React.js': '#61DAFB',
-  'Next.js': '#E8DFD8',
+  'Next.js': '#eef4ff',
   'Redux Toolkit': '#764ABC',
   'Tailwind CSS': '#06B6D4',
   'Framer Motion': '#0055FF',
-  'shadcn/ui': '#E8DFD8',
+  'shadcn/ui': '#eef4ff',
   'Node.js': '#339933',
-  'Express.js': '#E8DFD8',
-  WebSockets: '#E8DFD8',
-  'JWT Auth': '#E8DFD8',
+  'Express.js': '#eef4ff',
+  WebSockets: '#eef4ff',
+  'JWT Auth': '#eef4ff',
   Redis: '#FF4438',
   PostgreSQL: '#4169E1',
   MongoDB: '#47A248',
-  'Prisma ORM': '#E8DFD8',
+  'Prisma ORM': '#eef4ff',
   'AWS (EC2/S3)': '#FF9900',
   Docker: '#2496ED',
   'Google Antigravity': '#4285F4',
   NestJS: '#E0234E',
-  'Radix UI': '#E8DFD8',
+  'Radix UI': '#eef4ff',
   'Scikit-learn': '#F7931E',
   Streamlit: '#FF4B4B',
   'MQTT / ESP32': '#B07BB0',
   'n8n Workflows': '#EA4B71',
   Postman: '#FF6C37',
   'Git & GitHub': '#F05032',
-  Vercel: '#E8DFD8',
-  SQL: '#E8DFD8',
+  Vercel: '#eef4ff',
+  SQL: '#eef4ff',
   'React Router': '#CA4245',
   Vite: '#646CFF',
-  MCP: '#D4AF37',
-  RAG: '#D4AF37',
+  MCP: '#6ca6ff',
+  RAG: '#6ca6ff',
   pgvector: '#699ECA',
   Terraform: '#7B42BC',
   Nginx: '#009639',
@@ -226,7 +226,7 @@ function SkillDock({ skills, className = '', replayKey, animateIn = true }) {
   const hasReplay = typeof replayKey === 'number';
   return (
     <div
-      className={`inline-flex items-center p-2 rounded-xl border border-[#605448]/25 bg-gradient-to-b from-white/[0.07] to-white/[0.02] backdrop-blur-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.08),inset_0_3px_10px_rgba(0,0,0,0.55),0_2px_6px_rgba(0,0,0,0.45)] ${className}`}
+      className={`inline-flex items-center p-2 rounded-xl border border-[#64789c]/25 bg-gradient-to-b from-white/[0.07] to-white/[0.02] backdrop-blur-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.08),inset_0_3px_10px_rgba(0,0,0,0.55),0_2px_6px_rgba(0,0,0,0.45)] ${className}`}
     >
       <motion.div
         key={hasReplay ? replayKey : 'static'}
@@ -244,11 +244,11 @@ function SkillDock({ skills, className = '', replayKey, animateIn = true }) {
               role="img"
               aria-label={skill}
               variants={dockTileVariants}
-              whileHover={{ scale: 1.1, y: -4, borderColor: 'rgba(212,175,55,0.6)' }}
+              whileHover={{ scale: 1.1, y: -4, borderColor: 'rgba(108,166,255,0.6)' }}
               transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-              className="w-9 h-9 rounded-lg bg-gradient-to-b from-black/40 to-black/80 border border-white/[0.09] flex items-center justify-center cursor-help shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] hover:from-[#181307] hover:to-black"
+              className="w-9 h-9 rounded-lg bg-gradient-to-b from-black/40 to-black/80 border border-white/[0.09] flex items-center justify-center cursor-help shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] hover:from-[#15223d] hover:to-[#050914]"
             >
-              {SkillIcon && <SkillIcon size={19} style={{ color: BRAND_COLORS[skill] || '#cbb59d' }} />}
+              {SkillIcon && <SkillIcon size={19} style={{ color: BRAND_COLORS[skill] || '#a6b6d4' }} />}
             </motion.div>
           );
         })}
@@ -490,10 +490,10 @@ function DesktopTechStackOrbit() {
   return (
     <section
       id="skills"
-      className="relative w-full min-h-screen bg-black text-[#E8DFD8] flex flex-col items-center justify-center overflow-hidden py-20 px-6 lg:px-12 font-sans tracking-wide select-none scroll-mt-24"
+      className="relative w-full min-h-screen bg-[#050914] text-[#eef4ff] flex flex-col items-center justify-center overflow-hidden py-20 px-6 lg:px-12 font-sans tracking-wide select-none scroll-mt-24"
     >
       {/* Ambient Center Glow */}
-      <div className="absolute z-0 w-[650px] h-[650px] bg-[#D4AF37]/5 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute z-0 w-[650px] h-[650px] bg-[#6ca6ff]/5 rounded-full blur-[160px] pointer-events-none" />
 
       {/* Header — staggered rise as the orbit section arrives */}
       <div className="relative z-10 text-center mb-10 md:mb-12">
@@ -502,7 +502,7 @@ function DesktopTechStackOrbit() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="text-[#cbb59d] font-mono text-xs md:text-sm uppercase tracking-[0.5em] mb-3"
+          className="text-[#a6b6d4] font-mono text-xs md:text-sm uppercase tracking-[0.5em] mb-3"
         >
           DOMAINS &amp; CORE COMPETENCIES
         </motion.p>
@@ -514,19 +514,19 @@ function DesktopTechStackOrbit() {
           className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter uppercase"
         >
           <TextShimmer
-            className="[--base-gradient-color:#FFFDF4]"
-            baseGradient="linear-gradient(to right, #FFF2C9 0%, #F5D684 30%, #ECC45E 58%, #DFB149 80%, #CE9B37 100%)"
+            className="[--base-gradient-color:#f2f7ff]"
+            baseGradient="linear-gradient(to right, #cfe3ff 0%, #8fbeff 30%, #7ba3ff 58%, #6ca6ff 80%, #5e93f0 100%)"
           >
             Technical Capabilities
           </TextShimmer>
-          <span className="text-[#F2CD6F]">.</span>
+          <span className="text-[#8fbeff]">.</span>
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.18 }}
-          className="text-[#C0A68A] text-sm md:text-base mt-4 max-w-xl mx-auto"
+          className="text-[#a6b6d4] text-sm md:text-base mt-4 max-w-xl mx-auto"
         >
           Engineering scalable systems &amp; agentic AI — high-concurrency backends, modern frontends, and autonomous LLM orchestration. Click any category for detailed metrics.
         </motion.p>
@@ -572,7 +572,7 @@ function DesktopTechStackOrbit() {
             >
               {/* Orbit Ring Guideline */}
               <div
-                className="absolute rounded-full border border-[#605448]/25 pointer-events-none"
+                className="absolute rounded-full border border-[#64789c]/25 pointer-events-none"
                 style={{
                   width: radiusX * 2,
                   height: radiusY * 2,
@@ -587,10 +587,10 @@ function DesktopTechStackOrbit() {
                   but BELOW the front-most cards so the orbit reads with real
                   depth: a card passing across the middle floats in front of
                   the circle instead of disappearing behind it */}
-              <div className="pointer-events-none absolute left-1/2 top-1/2 z-[30] w-32 h-32 -ml-16 -mt-16 rounded-full bg-[#0a0804] border border-[#D4AF37]/40 flex flex-col items-center justify-center shadow-[0_0_50px_rgba(212,175,55,0.15)] animate-pulseShadow">
-                <span className="text-[#D4AF37] text-[10px] font-mono tracking-widest uppercase">ENGINEER</span>
-                <span className="text-[#E8DFD8] font-bold text-lg tracking-wide">BHAVESH</span>
-                <span className="text-[9px] text-[#D9BE8E] tracking-wide text-center leading-tight px-1">SCALABLE SYSTEMS &amp; AGENTIC AI</span>
+              <div className="pointer-events-none absolute left-1/2 top-1/2 z-[30] w-32 h-32 -ml-16 -mt-16 rounded-full bg-[#050914] border border-[#6ca6ff]/40 flex flex-col items-center justify-center shadow-[0_0_50px_rgba(108,166,255,0.15)] animate-pulseShadow">
+                <span className="text-[#6ca6ff] text-[10px] font-mono tracking-widest uppercase">ENGINEER</span>
+                <span className="text-[#eef4ff] font-bold text-lg tracking-wide">BHAVESH</span>
+                <span className="text-[9px] text-[#a9c6ff] tracking-wide text-center leading-tight px-1">SCALABLE SYSTEMS &amp; AGENTIC AI</span>
               </div>
 
               {/* Orbiting Section Cards */}
@@ -651,7 +651,7 @@ function DesktopTechStackOrbit() {
                       <div
                         className="w-full h-full rounded-full"
                         style={{
-                          background: 'linear-gradient(to left, rgba(212,175,55,0.55), rgba(212,175,55,0))',
+                          background: 'linear-gradient(to left, rgba(108,166,255,0.55), rgba(108,166,255,0))',
                           filter: 'blur(3px)',
                         }}
                       />
@@ -675,7 +675,7 @@ function DesktopTechStackOrbit() {
                       <div
                         className="w-full h-full rounded-full"
                         style={{
-                          background: 'linear-gradient(to left, rgba(212,175,55,0.95), rgba(212,175,55,0))',
+                          background: 'linear-gradient(to left, rgba(108,166,255,0.95), rgba(108,166,255,0))',
                         }}
                       />
                     </div>
@@ -693,7 +693,7 @@ function DesktopTechStackOrbit() {
                     <div
                       className={`group relative w-80 h-[420px] rounded-2xl transition-all duration-300 ${
                         isHovered
-                          ? '-translate-y-1.5 shadow-[0_0_45px_rgba(212,175,55,0.30)]'
+                          ? '-translate-y-1.5 shadow-[0_0_45px_rgba(108,166,255,0.30)]'
                           : 'shadow-2xl'
                       }`}
                     >
@@ -703,7 +703,7 @@ function DesktopTechStackOrbit() {
                         style={{
                           padding: '1.5px',
                           background:
-                            'linear-gradient(135deg, rgba(212,175,55,0.55), rgba(96,84,72,0.18) 32%, rgba(203,181,157,0.28) 58%, rgba(212,175,55,0.45))',
+                            'linear-gradient(135deg, rgba(108,166,255,0.55), rgba(96,84,72,0.18) 32%, rgba(166,182,212,0.28) 58%, rgba(108,166,255,0.45))',
                           WebkitMask:
                             'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
                           WebkitMaskComposite: 'xor',
@@ -717,7 +717,7 @@ function DesktopTechStackOrbit() {
                           padding: '1.5px',
                           opacity: isHovered ? 1 : isLeading ? 0.45 : 0,
                           background:
-                            'linear-gradient(135deg, #F2D06B, rgba(212,175,55,0.3) 30%, rgba(245,214,123,0.9) 58%, #D4AF37)',
+                            'linear-gradient(135deg, #8fbeff, rgba(108,166,255,0.3) 30%, rgba(245,214,123,0.9) 58%, #6ca6ff)',
                           WebkitMask:
                             'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
                           WebkitMaskComposite: 'xor',
@@ -728,7 +728,7 @@ function DesktopTechStackOrbit() {
                           orbiting behind can never bleed through the surface */}
                       <div
                         className={`relative w-full h-full rounded-[14px] p-7 flex flex-col overflow-hidden transition-colors duration-700 ${
-                          isFrontGlow ? 'bg-[#140e06]' : 'bg-[#0d0a05]'
+                          isFrontGlow ? 'bg-[#0e172a]' : 'bg-[#080d1a]'
                         }`}
                       >
                         {/* Inner gold glow for the front card */}
@@ -737,22 +737,22 @@ function DesktopTechStackOrbit() {
                           style={{
                             opacity: isFrontGlow ? 1 : 0,
                             background:
-                              'radial-gradient(130% 90% at 50% 0%, rgba(212,175,55,0.16), rgba(212,175,55,0.04) 45%, transparent 72%)',
-                            boxShadow: 'inset 0 0 70px rgba(212,175,55,0.10)',
+                              'radial-gradient(130% 90% at 50% 0%, rgba(108,166,255,0.16), rgba(108,166,255,0.04) 45%, transparent 72%)',
+                            boxShadow: 'inset 0 0 70px rgba(108,166,255,0.10)',
                           }}
                         />
                       {/* Soft category watermark */}
-                      <div className="absolute -right-8 -bottom-10 text-[170px] leading-none text-[#cbb59d]/[0.05] pointer-events-none">
+                      <div className="absolute -right-8 -bottom-10 text-[170px] leading-none text-[#a6b6d4]/[0.05] pointer-events-none">
                         <CategoryIcon />
                       </div>
 
                       {/* Scan-line sweep on hover */}
-                      <span className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-[#cbb59d]/10 to-transparent transition-transform duration-700 ease-out -translate-x-[200%] group-hover:translate-x-[700%]" />
+                      <span className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-[#a6b6d4]/10 to-transparent transition-transform duration-700 ease-out -translate-x-[200%] group-hover:translate-x-[700%]" />
 
                       {/* Top Bar */}
                       <div className="relative">
                         <div className="flex items-center justify-between mb-3">
-                          <span className="flex items-center gap-2 text-[10px] font-mono text-[#D4AF37] tracking-wider uppercase">
+                          <span className="flex items-center gap-2 text-[10px] font-mono text-[#6ca6ff] tracking-wider uppercase">
                             <CategoryIcon
                               size={16}
                               className="transition-transform duration-300 group-hover:scale-125 group-hover:rotate-6"
@@ -760,19 +760,19 @@ function DesktopTechStackOrbit() {
                             {category.code}
                           </span>
                           {isLeading ? (
-                            <span className="inline-flex items-center gap-1.5 text-[8px] font-mono uppercase tracking-[0.2em] text-[#D4AF37] border border-[#D4AF37]/40 rounded-full px-2 py-0.5 bg-[#D4AF37]/10">
-                              <span className="w-1 h-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
+                            <span className="inline-flex items-center gap-1.5 text-[8px] font-mono uppercase tracking-[0.2em] text-[#6ca6ff] border border-[#6ca6ff]/40 rounded-full px-2 py-0.5 bg-[#6ca6ff]/10">
+                              <span className="w-1 h-1.5 rounded-full bg-[#6ca6ff] animate-pulse" />
                               Active
                             </span>
                           ) : (
-                            <span className="w-2 h-2 rounded-full bg-[#D4AF37]/60 animate-pulse" />
+                            <span className="w-2 h-2 rounded-full bg-[#6ca6ff]/60 animate-pulse" />
                           )}
                         </div>
-                        <h3 className="text-2xl font-bold text-[#E8DFD8] tracking-wide transition-colors duration-300 group-hover:text-white">
+                        <h3 className="text-2xl font-bold text-[#eef4ff] tracking-wide transition-colors duration-300 group-hover:text-white">
                           {category.title}
                         </h3>
-                        <span className="mt-2.5 block h-[2px] w-full origin-left scale-x-[0.25] bg-gradient-to-r from-[#D4AF37] to-[#cbb59d]/40 transition-transform duration-500 group-hover:scale-x-100" />
-                        <p className="text-[13px] text-[#D4B88A] leading-snug mt-2.5">{category.tagline}</p>
+                        <span className="mt-2.5 block h-[2px] w-full origin-left scale-x-[0.25] bg-gradient-to-r from-[#6ca6ff] to-[#a6b6d4]/40 transition-transform duration-500 group-hover:scale-x-100" />
+                        <p className="text-[13px] text-[#a9c6ff] leading-snug mt-2.5">{category.tagline}</p>
 
                         {/* Large brand-logo dock — replays its rise when this card reaches the front */}
                         <SkillDock
@@ -785,14 +785,14 @@ function DesktopTechStackOrbit() {
 
                       {/* Skills Badges Grid */}
                       <div className="relative mt-3 flex-1">
-                        <div className="text-[10px] font-mono text-[#B8976B] uppercase mb-2">Included Skills</div>
+                        <div className="text-[10px] font-mono text-[#8296ba] uppercase mb-2">Included Skills</div>
                         <div className="flex flex-wrap gap-2">
                           {category.skills.map((skill, i) => {
                             const SkillIcon = SKILL_ICONS[skill];
                             return (
                               <span
                                 key={skill}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#111111] border border-[#605448]/40 text-[#E8DFD8] text-[13px] font-medium hover:border-[#D4AF37]/60 transition-all duration-300 group-hover:-translate-y-0.5"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0e172a] border border-[#64789c]/40 text-[#eef4ff] text-[13px] font-medium hover:border-[#6ca6ff]/60 transition-all duration-300 group-hover:-translate-y-0.5"
                                 style={{ transitionDelay: `${i * 30}ms` }}
                               >
                                 {SkillIcon && (
@@ -806,13 +806,13 @@ function DesktopTechStackOrbit() {
                       </div>
 
                       {/* Footer Metric */}
-                      <div className="relative pt-2.5 border-t border-[#605448]/30 flex items-center justify-between">
-                        <span className="text-[10px] font-mono text-[#D4AF37] truncate max-w-[240px]">
+                      <div className="relative pt-2.5 border-t border-[#64789c]/30 flex items-center justify-between">
+                        <span className="text-[10px] font-mono text-[#6ca6ff] truncate max-w-[240px]">
                           {category.metrics}
                         </span>
                         <span
                           className={`text-sm transition-all duration-300 group-hover:translate-x-1 ${
-                            isHovered ? 'text-[#E8DFD8]' : 'text-[#B8976B]'
+                            isHovered ? 'text-[#eef4ff]' : 'text-[#8296ba]'
                           }`}
                         >
                           ➔
@@ -833,7 +833,7 @@ function DesktopTechStackOrbit() {
           <button
             onClick={() => setIsPaused((p) => !p)}
             aria-label={isPaused ? 'Resume orbit rotation' : 'Pause orbit rotation'}
-            className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black/70 border border-[#605448]/50 text-[#B8976B] hover:text-[#E8DFD8] hover:border-[#cbb59d]/60 transition-all duration-300 text-[10px] font-mono uppercase tracking-[0.3em]"
+            className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black/70 border border-[#64789c]/50 text-[#8296ba] hover:text-[#eef4ff] hover:border-[#a6b6d4]/60 transition-all duration-300 text-[10px] font-mono uppercase tracking-[0.3em]"
           >
             {isPaused ? <FiPlay size={12} /> : <FiPause size={12} />}
             {isPaused ? 'Resume' : 'Pause'}
@@ -868,30 +868,30 @@ function DesktopTechStackOrbit() {
               animate="enter"
               exit="exit"
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto bg-black border border-[#D4AF37]/60 rounded-2xl p-6 sm:p-8 shadow-[0_0_50px_rgba(212,175,55,0.2)] text-[#E8DFD8]"
+              className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto bg-[#050914] border border-[#6ca6ff]/60 rounded-2xl p-6 sm:p-8 shadow-[0_0_50px_rgba(108,166,255,0.2)] text-[#eef4ff]"
             >
               {/* Close Button */}
               <button
                 onClick={() => setSelectedCategory(null)}
-                className="absolute top-4 right-4 text-[#B8976B] hover:text-[#E8DFD8] text-xl font-mono p-2 transition-colors"
+                className="absolute top-4 right-4 text-[#8296ba] hover:text-[#eef4ff] text-xl font-mono p-2 transition-colors"
                 aria-label="Close details"
               >
                 ✕
               </button>
 
-              <span className="text-xs font-mono text-[#D4AF37] uppercase">{selectedCategory.code}</span>
-              <h3 className="text-2xl font-bold text-[#E8DFD8] mt-1">{selectedCategory.title}</h3>
-              <p className="text-xs text-[#B8976B] mt-1">{selectedCategory.tagline}</p>
+              <span className="text-xs font-mono text-[#6ca6ff] uppercase">{selectedCategory.code}</span>
+              <h3 className="text-2xl font-bold text-[#eef4ff] mt-1">{selectedCategory.title}</h3>
+              <p className="text-xs text-[#8296ba] mt-1">{selectedCategory.tagline}</p>
 
               <SkillDock skills={selectedCategory.skills} className="my-5" />
 
               <div className="my-6">
-                <h4 className="text-xs font-mono text-[#B8976B] uppercase mb-2">Overview</h4>
-                <p className="text-sm text-[#E8DFD8] leading-relaxed">{selectedCategory.description}</p>
+                <h4 className="text-xs font-mono text-[#8296ba] uppercase mb-2">Overview</h4>
+                <p className="text-sm text-[#eef4ff] leading-relaxed">{selectedCategory.description}</p>
               </div>
 
               <div className="my-6">
-                <h4 className="text-xs font-mono text-[#B8976B] uppercase mb-2">Core Stack &amp; Technologies</h4>
+                <h4 className="text-xs font-mono text-[#8296ba] uppercase mb-2">Core Stack &amp; Technologies</h4>
                 <div className="flex flex-wrap gap-2">
                   {selectedCategory.skills.map((skill, i) => {
                     const SkillIcon = SKILL_ICONS[skill];
@@ -901,7 +901,7 @@ function DesktopTechStackOrbit() {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.06 + i * 0.04, duration: 0.25 }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#111111] border border-[#D4AF37]/40 text-[#E8DFD8] text-xs font-medium"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0e172a] border border-[#6ca6ff]/40 text-[#eef4ff] text-xs font-medium"
                       >
                         {SkillIcon && (
                           <SkillIcon size={14} style={{ color: BRAND_COLORS[skill] }} className="shrink-0" />
@@ -913,11 +913,11 @@ function DesktopTechStackOrbit() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#111111] border border-[#605448]/40">
-                <span className="text-[10px] font-mono text-[#B8976B] uppercase block mb-1">
+              <div className="p-4 rounded-xl bg-[#0e172a] border border-[#64789c]/40">
+                <span className="text-[10px] font-mono text-[#8296ba] uppercase block mb-1">
                   Key Performance Metric
                 </span>
-                <span className="text-sm font-semibold text-[#D4AF37]">{selectedCategory.metrics}</span>
+                <span className="text-sm font-semibold text-[#6ca6ff]">{selectedCategory.metrics}</span>
               </div>
             </motion.div>
           </div>
@@ -946,7 +946,7 @@ function MobileSkillHeader() {
         initial={{ opacity: 0, y: 18 }}
         animate={shown ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.6, ease: mobileEase }}
-        className="text-[#cbb59d] font-mono text-xs md:text-sm uppercase tracking-[0.5em] mb-3"
+        className="text-[#a6b6d4] font-mono text-xs md:text-sm uppercase tracking-[0.5em] mb-3"
       >
         DOMAINS &amp; CORE COMPETENCIES
       </motion.p>
@@ -957,18 +957,18 @@ function MobileSkillHeader() {
         className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter uppercase"
       >
         <TextShimmer
-          className="[--base-gradient-color:#FFFDF4]"
-          baseGradient="linear-gradient(to right, #FFF2C9 0%, #F5D684 30%, #ECC45E 58%, #DFB149 80%, #CE9B37 100%)"
+          className="[--base-gradient-color:#f2f7ff]"
+          baseGradient="linear-gradient(to right, #cfe3ff 0%, #8fbeff 30%, #7ba3ff 58%, #6ca6ff 80%, #5e93f0 100%)"
         >
           Technical Capabilities
         </TextShimmer>
-        <span className="text-[#F2CD6F]">.</span>
+        <span className="text-[#8fbeff]">.</span>
       </motion.h2>
       <motion.p
         initial={{ opacity: 0, y: 20 }}
         animate={shown ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.7, ease: mobileEase, delay: 0.18 }}
-        className="text-[#C0A68A] text-sm md:text-base mt-4 max-w-xl mx-auto"
+        className="text-[#a6b6d4] text-sm md:text-base mt-4 max-w-xl mx-auto"
       >
         Engineering scalable systems &amp; agentic AI — tap any category for detailed metrics.
       </motion.p>
@@ -996,7 +996,7 @@ function MobileSkillCard({ category, index, onOpen }) {
           onOpen(category);
         }
       }}
-      className="group relative w-full rounded-2xl p-6 sm:p-7 bg-[#0d0a05] border border-[#D4AF37]/25 active:scale-[0.99] transition-all duration-300 shadow-[0_10px_30px_rgba(0,0,0,0.6)]"
+      className="group relative w-full rounded-2xl p-6 sm:p-7 bg-[#080d1a] border border-[#6ca6ff]/25 active:scale-[0.99] transition-all duration-300 shadow-[0_10px_30px_rgba(0,0,0,0.6)]"
     >
       {/* Gold gradient ring (resting) */}
       <div
@@ -1004,7 +1004,7 @@ function MobileSkillCard({ category, index, onOpen }) {
         style={{
           padding: '1.5px',
           background:
-            'linear-gradient(135deg, rgba(212,175,55,0.55), rgba(96,84,72,0.18) 32%, rgba(203,181,157,0.28) 58%, rgba(212,175,55,0.45))',
+            'linear-gradient(135deg, rgba(108,166,255,0.55), rgba(96,84,72,0.18) 32%, rgba(166,182,212,0.28) 58%, rgba(108,166,255,0.45))',
           WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
           WebkitMaskComposite: 'xor',
           maskComposite: 'exclude',
@@ -1013,19 +1013,19 @@ function MobileSkillCard({ category, index, onOpen }) {
 
       {/* Top bar — category code + open arrow */}
       <div className="relative flex items-center justify-between mb-3">
-        <span className="flex items-center gap-2 text-[10px] font-mono text-[#D4AF37] tracking-wider uppercase">
+        <span className="flex items-center gap-2 text-[10px] font-mono text-[#6ca6ff] tracking-wider uppercase">
           <CategoryIcon size={16} />
           {category.code}
         </span>
-        <span className="text-sm text-[#B8976B] group-active:text-[#E8DFD8] transition-colors">
+        <span className="text-sm text-[#8296ba] group-active:text-[#eef4ff] transition-colors">
           ➔
         </span>
       </div>
 
-      <h3 className="relative text-xl sm:text-2xl font-bold text-[#E8DFD8] tracking-wide">
+      <h3 className="relative text-xl sm:text-2xl font-bold text-[#eef4ff] tracking-wide">
         {category.title}
       </h3>
-      <p className="relative mt-1 text-[13px] text-[#D4B88A] leading-snug">
+      <p className="relative mt-1 text-[13px] text-[#a9c6ff] leading-snug">
         {category.tagline}
       </p>
 
@@ -1036,7 +1036,7 @@ function MobileSkillCard({ category, index, onOpen }) {
           return (
             <span
               key={skill}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#111111] border border-[#605448]/40 text-[#E8DFD8] text-xs font-medium"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0e172a] border border-[#64789c]/40 text-[#eef4ff] text-xs font-medium"
             >
               {SkillIcon && (
                 <SkillIcon size={14} style={{ color: BRAND_COLORS[skill] }} className="shrink-0" />
@@ -1048,7 +1048,7 @@ function MobileSkillCard({ category, index, onOpen }) {
       </div>
 
       {/* Footer metric */}
-      <p className="relative mt-4 pt-3 border-t border-[#605448]/30 text-[10px] font-mono text-[#D4AF37]">
+      <p className="relative mt-4 pt-3 border-t border-[#64789c]/30 text-[10px] font-mono text-[#6ca6ff]">
         {category.metrics}
       </p>
     </motion.div>
@@ -1071,10 +1071,10 @@ function MobileTechStackOrbit() {
   return (
     <section
       id="skills"
-      className="relative w-full min-h-screen bg-black text-[#E8DFD8] flex flex-col items-center justify-center overflow-hidden py-20 px-5 md:px-12 font-sans tracking-wide select-none scroll-mt-24"
+      className="relative w-full min-h-screen bg-[#050914] text-[#eef4ff] flex flex-col items-center justify-center overflow-hidden py-20 px-5 md:px-12 font-sans tracking-wide select-none scroll-mt-24"
     >
       {/* Ambient Center Glow */}
-      <div className="absolute z-0 w-[650px] h-[650px] bg-[#D4AF37]/5 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute z-0 w-[650px] h-[650px] bg-[#6ca6ff]/5 rounded-full blur-[160px] pointer-events-none" />
 
       {/* Header — identical to the desktop section header */}
       <MobileSkillHeader />
@@ -1118,30 +1118,30 @@ function MobileTechStackOrbit() {
               animate="enter"
               exit="exit"
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto bg-black border border-[#D4AF37]/60 rounded-2xl p-6 sm:p-8 shadow-[0_0_50px_rgba(212,175,55,0.2)] text-[#E8DFD8]"
+              className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto bg-[#050914] border border-[#6ca6ff]/60 rounded-2xl p-6 sm:p-8 shadow-[0_0_50px_rgba(108,166,255,0.2)] text-[#eef4ff]"
             >
               {/* Close Button */}
               <button
                 onClick={() => setSelectedCategory(null)}
-                className="absolute top-4 right-4 text-[#B8976B] hover:text-[#E8DFD8] text-xl font-mono p-2 transition-colors"
+                className="absolute top-4 right-4 text-[#8296ba] hover:text-[#eef4ff] text-xl font-mono p-2 transition-colors"
                 aria-label="Close details"
               >
                 ✕
               </button>
 
-              <span className="text-xs font-mono text-[#D4AF37] uppercase">{selectedCategory.code}</span>
-              <h3 className="text-2xl font-bold text-[#E8DFD8] mt-1">{selectedCategory.title}</h3>
-              <p className="text-xs text-[#B8976B] mt-1">{selectedCategory.tagline}</p>
+              <span className="text-xs font-mono text-[#6ca6ff] uppercase">{selectedCategory.code}</span>
+              <h3 className="text-2xl font-bold text-[#eef4ff] mt-1">{selectedCategory.title}</h3>
+              <p className="text-xs text-[#8296ba] mt-1">{selectedCategory.tagline}</p>
 
               <SkillDock skills={selectedCategory.skills} className="my-5" />
 
               <div className="my-6">
-                <h4 className="text-xs font-mono text-[#B8976B] uppercase mb-2">Overview</h4>
-                <p className="text-sm text-[#E8DFD8] leading-relaxed">{selectedCategory.description}</p>
+                <h4 className="text-xs font-mono text-[#8296ba] uppercase mb-2">Overview</h4>
+                <p className="text-sm text-[#eef4ff] leading-relaxed">{selectedCategory.description}</p>
               </div>
 
               <div className="my-6">
-                <h4 className="text-xs font-mono text-[#B8976B] uppercase mb-2">Core Stack &amp; Technologies</h4>
+                <h4 className="text-xs font-mono text-[#8296ba] uppercase mb-2">Core Stack &amp; Technologies</h4>
                 <div className="flex flex-wrap gap-2">
                   {selectedCategory.skills.map((skill, i) => {
                     const SkillIcon = SKILL_ICONS[skill];
@@ -1151,7 +1151,7 @@ function MobileTechStackOrbit() {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.06 + i * 0.04, duration: 0.25 }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#111111] border border-[#D4AF37]/40 text-[#E8DFD8] text-xs font-medium"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0e172a] border border-[#6ca6ff]/40 text-[#eef4ff] text-xs font-medium"
                       >
                         {SkillIcon && (
                           <SkillIcon size={14} style={{ color: BRAND_COLORS[skill] }} className="shrink-0" />
@@ -1163,11 +1163,11 @@ function MobileTechStackOrbit() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#111111] border border-[#605448]/40">
-                <span className="text-[10px] font-mono text-[#B8976B] uppercase block mb-1">
+              <div className="p-4 rounded-xl bg-[#0e172a] border border-[#64789c]/40">
+                <span className="text-[10px] font-mono text-[#8296ba] uppercase block mb-1">
                   Key Performance Metric
                 </span>
-                <span className="text-sm font-semibold text-[#D4AF37]">{selectedCategory.metrics}</span>
+                <span className="text-sm font-semibold text-[#6ca6ff]">{selectedCategory.metrics}</span>
               </div>
             </motion.div>
           </div>

@@ -144,10 +144,10 @@ export default function CommandMenu({ open, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label="Command menu"
-        className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-[#8C6D4F]/40 bg-[#0d0d0d] shadow-[0_30px_80px_rgba(0,0,0,0.8)]"
+        className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-[#8fb2d8]/40 bg-[#080d1a] shadow-[0_30px_80px_rgba(0,0,0,0.8)]"
       >
-        <div className="flex items-center gap-3 border-b border-[#605448]/30 px-4 py-3">
-          <FiSearch className="shrink-0 text-[#D4AF37]" aria-hidden />
+        <div className="flex items-center gap-3 border-b border-[#64789c]/30 px-4 py-3">
+          <FiSearch className="shrink-0 text-[#6ca6ff]" aria-hidden />
           <input
             ref={inputRef}
             value={query}
@@ -155,9 +155,9 @@ export default function CommandMenu({ open, onClose }) {
             onKeyDown={onKeyDown}
             placeholder="Jump to a section, project or link…"
             aria-label="Search commands"
-            className="w-full bg-transparent font-mono text-sm text-[#F3EDE2] outline-none placeholder:text-[#B8976B]"
+            className="w-full bg-transparent font-mono text-sm text-[#e6eeff] outline-none placeholder:text-[#8296ba]"
           />
-          <kbd className="rounded border border-[#605448]/60 px-1.5 py-0.5 font-mono text-[10px] text-[#CBB59D]">
+          <kbd className="rounded border border-[#64789c]/60 px-1.5 py-0.5 font-mono text-[10px] text-[#a6b6d4]">
             Esc
           </kbd>
         </div>
@@ -175,28 +175,28 @@ export default function CommandMenu({ open, onClose }) {
                 onClick={() => run(item)}
                 className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left transition-colors duration-150 focus-visible:outline-none ${
                   i === active
-                    ? 'bg-[#D4AF37]/15 text-[#F5D27A]'
-                    : 'text-[#E8DFD8] hover:bg-white/[0.04]'
+                    ? 'bg-[#6ca6ff]/15 text-[#8fbeff]'
+                    : 'text-[#eef4ff] hover:bg-white/[0.04]'
                 }`}
               >
                 <span className="flex min-w-0 flex-col">
                   <span className="truncate text-sm">{item.label}</span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#CBB59D]">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#a6b6d4]">
                     {item.group} · {item.hint}
                   </span>
                 </span>
-                <FiArrowUpRight className="shrink-0 text-[#D4AF37]" aria-hidden />
+                <FiArrowUpRight className="shrink-0 text-[#6ca6ff]" aria-hidden />
               </button>
             </li>
           ))}
           {filtered.length === 0 && (
-            <li className="px-3 py-6 text-center font-mono text-xs text-[#CBB59D]">
+            <li className="px-3 py-6 text-center font-mono text-xs text-[#a6b6d4]">
               No match. Try &quot;projects&quot;, &quot;resume&quot; or &quot;Cuebolt&quot;.
             </li>
           )}
         </ul>
 
-        <div className="flex items-center justify-between border-t border-[#605448]/30 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#CBB59D]">
+        <div className="flex items-center justify-between border-t border-[#64789c]/30 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#a6b6d4]">
           <span>↑↓ to move</span>
           <span className="flex items-center gap-1.5">
             <FiCornerDownLeft aria-hidden /> Enter to open

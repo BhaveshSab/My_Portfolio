@@ -89,15 +89,15 @@ const TILES = [
     name: 'MCP & RAG',
     sub: 'AI Agents',
     logos: [
-      { Icon: FiCpu, name: 'MCP', color: '#D4AF37' },
-      { Icon: SiOpenai, name: 'LLM', color: '#E8DFD8' },
+      { Icon: FiCpu, name: 'MCP', color: '#6ca6ff' },
+      { Icon: SiOpenai, name: 'LLM', color: '#eef4ff' },
     ],
   },
   {
     id: 'dsa',
     name: 'DSA & OOPS',
     sub: '250+ LeetCode',
-    logos: [{ Icon: FiTerminal, name: 'DSA', color: '#E8DFD8' }],
+    logos: [{ Icon: FiTerminal, name: 'DSA', color: '#eef4ff' }],
   },
 ];
 
@@ -387,18 +387,18 @@ export default function LetsBuildRadialBloom() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full min-h-screen text-[#E8DFD8] flex flex-col items-center justify-center overflow-hidden px-4 py-6 select-none"
+      className="relative w-full min-h-screen text-[#eef4ff] flex flex-col items-center justify-center overflow-hidden px-4 py-6 select-none"
     >
       {/* Fully opaque black stage — the bloom is its own clean section; the
           telephone film only starts AFTER it, never behind it */}
       <div aria-hidden className="absolute inset-0 bg-[#000] pointer-events-none" />
       {/* Faint ambient gold bloom behind the ring */}
-      <div className="absolute w-[620px] h-[620px] bg-[#D4AF37]/[0.05] rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute w-[620px] h-[620px] bg-[#6ca6ff]/[0.05] rounded-full blur-[150px] pointer-events-none" />
 
       {/* Eyebrow */}
       <div className="relative z-10 text-center mb-5 md:mb-8">
-        <span className="text-xs md:text-sm font-mono tracking-[0.45em] text-[#D4AF37] uppercase">
-          05&nbsp;//&nbsp;Let&rsquo;s Build
+        <span className="text-xs md:text-sm font-mono tracking-[0.45em] text-[#6ca6ff] uppercase">
+          06&nbsp;//&nbsp;Let&rsquo;s Build
         </span>
       </div>
 
@@ -433,14 +433,14 @@ export default function LetsBuildRadialBloom() {
                   ease: [0.16, 1, 0.3, 1],
                   delay: 0.04,
                 }}
-                className="absolute rounded-full border border-[#D4AF37]"
+                className="absolute rounded-full border border-[#6ca6ff]"
                 style={{
                   width: SHOCK_RING,
                   height: SHOCK_RING,
                   left: -SHOCK_RING / 2,
                   top: -SHOCK_RING / 2,
                   boxShadow:
-                    '0 0 26px rgba(212,175,55,0.45), inset 0 0 20px rgba(212,175,55,0.18)',
+                    '0 0 26px rgba(108,166,255,0.45), inset 0 0 20px rgba(108,166,255,0.18)',
                 }}
               />
               {/* Soft echo ring travelling slightly behind */}
@@ -448,7 +448,7 @@ export default function LetsBuildRadialBloom() {
                 initial={{ scale: 0.1, opacity: 0 }}
                 animate={{ scale: [0.1, 1.09], opacity: [0, 0.4, 0] }}
                 transition={{ duration: 1.5, ease: 'easeOut', delay: 0.1 }}
-                className="absolute rounded-full border border-[#D4AF37]/50"
+                className="absolute rounded-full border border-[#6ca6ff]/50"
                 style={{
                   width: SHOCK_RING,
                   height: SHOCK_RING,
@@ -464,7 +464,7 @@ export default function LetsBuildRadialBloom() {
             initial={{ opacity: 0, scale: 0.7 }}
             animate={entered ? { opacity: 1, scale: 1 } : {}}
             transition={{ duration: 0.9, ease: 'easeOut', delay: 0.55 }}
-            className="absolute rounded-full border border-[#D4AF37]/15 pointer-events-none"
+            className="absolute rounded-full border border-[#6ca6ff]/15 pointer-events-none"
             style={{
               width: (RADIUS + TILE_W / 2 + 14) * 2,
               height: (RADIUS + TILE_W / 2 + 14) * 2,
@@ -519,17 +519,17 @@ export default function LetsBuildRadialBloom() {
                     style={{ width: 0, height: 0, overflow: 'visible' }}
                   >
                     <div
-                      className="flex flex-col items-center justify-center gap-1.5 rounded-2xl bg-[#0b0a08]/95 backdrop-blur-xl border px-2 py-2"
+                      className="flex flex-col items-center justify-center gap-1.5 rounded-2xl bg-[#050914]/95 backdrop-blur-xl border px-2 py-2"
                       style={{
                         width: TILE_W,
                         height: TILE_H,
                         scale: isHovered ? 1.16 : 1,
                         opacity: dimmed ? 0.55 : 1,
                         borderColor: isHovered
-                          ? 'rgba(212,175,55,0.95)'
-                          : 'rgba(212,175,55,0.28)',
+                          ? 'rgba(108,166,255,0.95)'
+                          : 'rgba(108,166,255,0.28)',
                         boxShadow: isHovered
-                          ? '0 0 34px rgba(212,175,55,0.45), inset 0 0 26px rgba(212,175,55,0.07)'
+                          ? '0 0 34px rgba(108,166,255,0.45), inset 0 0 26px rgba(108,166,255,0.07)'
                           : '0 14px 30px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.05)',
                         transition:
                           'scale 280ms cubic-bezier(.22,1,.36,1), opacity 300ms ease, border-color 280ms ease, box-shadow 280ms ease',
@@ -541,7 +541,7 @@ export default function LetsBuildRadialBloom() {
                         {tile.logos.map(({ Icon, name, color }) => (
                           <span
                             key={name}
-                            className="rounded-lg bg-gradient-to-b from-[#161310] to-black border border-[#605448]/40 flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                            className="rounded-lg bg-gradient-to-b from-[#15223d] to-[#050914] border border-[#64789c]/40 flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
                             style={{ width: logoBox, height: logoBox }}
                           >
                             <Icon size={logoIcon} style={{ color }} />
@@ -554,7 +554,7 @@ export default function LetsBuildRadialBloom() {
                           fontSize: 14.5 * labelScale,
                           lineHeight: 1.15,
                           letterSpacing: '0.01em',
-                          color: isHovered ? '#F2D06B' : '#F5F0E9',
+                          color: isHovered ? '#8fbeff' : '#f2f7ff',
                           textShadow: '0 1px 3px rgba(0,0,0,0.9)',
                         }}
                       >
@@ -562,7 +562,7 @@ export default function LetsBuildRadialBloom() {
                       </span>
                       {tile.sub && (
                         <span
-                          className="font-mono font-medium text-[#DCBC80] uppercase text-center"
+                          className="font-mono font-medium text-[#a9c6ff] uppercase text-center"
                           style={{
                             fontSize: 11 * labelScale,
                             lineHeight: 1.2,
@@ -588,7 +588,7 @@ export default function LetsBuildRadialBloom() {
               className="flex flex-col items-center"
             >
               <span
-                className="font-bold tracking-[0.08em] text-[#F0E9E1] uppercase"
+                className="font-bold tracking-[0.08em] text-[#eef4ff] uppercase"
                 style={{
                   fontSize: WORD_FONT * 0.72,
                   textShadow: '0 2px 10px rgba(0,0,0,0.9)',
@@ -607,12 +607,12 @@ export default function LetsBuildRadialBloom() {
                     animate={{ y: 0, opacity: 1 }}
                     exit={{ y: -WORD_FONT * 0.55, opacity: 0 }}
                     transition={{ duration: 0.4, ease: 'easeOut' }}
-                    className="block font-black uppercase tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-[#F6E3B4] to-[#E1B948]"
+                    className="block font-black uppercase tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-[#cfe3ff] to-[#6ca6ff]"
                     style={{
                       fontSize: WORD_FONT,
                       WebkitBackgroundClip: 'text',
                       WebkitTextFillColor: 'transparent',
-                      filter: 'drop-shadow(0 0 22px rgba(212,175,55,0.45))',
+                      filter: 'drop-shadow(0 0 22px rgba(108,166,255,0.45))',
                     }}
                   >
                     {ROTATING_WORDS[wordIndex]}.
@@ -620,7 +620,7 @@ export default function LetsBuildRadialBloom() {
                 </AnimatePresence>
               </div>
               <span
-                className="font-mono font-medium text-[#E4CFA8] uppercase mt-3.5"
+                className="font-mono font-medium text-[#a9c6ff] uppercase mt-3.5"
                 style={{
                   fontSize: 13 * hubScale,
                   letterSpacing: '0.34em',
@@ -630,7 +630,7 @@ export default function LetsBuildRadialBloom() {
                 Skill Ecosystem
               </span>
               <span
-                className="font-mono text-[#C6A575] uppercase mt-2"
+                className="font-mono text-[#a6b6d4] uppercase mt-2"
                 style={{ fontSize: 11 * hubScale, letterSpacing: '0.22em' }}
               >
                 Hover a tile to pause
