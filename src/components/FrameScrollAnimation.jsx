@@ -104,52 +104,24 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
     };
   }, [opacity, headingOpacity, headingY, smoothProgress]);
 
-  // Near-viewport flag: this cinematic sits ~300vh down the page (after the
-  // hero's scroll track), so preloading its 240 frames at page load wastes
-  // bandwidth and starves everything else (the hero frames, the laptop frames)
-  // for no benefit. Preloading starts only once the section approaches.
-  const [nearViewport, setNearViewport] = useState(false);
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    let done = false;
-    const check = () => {
-      if (done) return;
-      const r = el.getBoundingClientRect();
-      const vh = window.innerHeight || 1;
-      if (r.top < vh * 2.2 && r.bottom > -vh) {
-        done = true;
-        setNearViewport(true);
-        window.removeEventListener('scroll', check);
-        window.removeEventListener('resize', check);
-      }
-    };
-    window.addEventListener('scroll', check, { passive: true });
-    window.addEventListener('resize', check);
-    check();
-    return () => {
-      window.removeEventListener('scroll', check);
-      window.removeEventListener('resize', check);
-    };
-  }, []);
-
   // Show the loader only if the first frame has not arrived after one second.
   useEffect(() => {
-    if (!nearViewport || ready) {
+    if (ready) {
       setShowLoader(false);
       return;
     }
     const timer = setTimeout(() => setShowLoader(true), 1000);
     return () => clearTimeout(timer);
-  }, [nearViewport, ready]);
+  }, [ready]);
 
-  // Streaming preload — starts when the section approaches (the very next
-  // section after the hero, so effectively right after load). The whole set
-  // is only ~4.5MB of small 720p JPEGs, so ALL frames are queued up front
-  // (low priority, 10 at a time) instead of waiting for scroll to request
-  // them — by the time the visitor reaches this section the scrub is instant.
+  // Preload ALL frames at page load — no viewport gating. The whole set is
+  // ~4.5MB of small 720p JPEGs, so every frame is queued the moment this
+  // section mounts (right after the initial render, while the hero is on
+  // screen). The first frames go out at high priority so the canvas can
+  // paint at once; the rest stream in at low priority in the background so
+  // the hero video/poster still win the first bytes. By the time the visitor
+  // scrolls to the laptop every frame is already decoded — scrubbing is instant.
   useEffect(() => {
-    if (!nearViewport) return;
     const sequence = createFrameSequence({
       count: frameCount,
       urlFor: frameUrl,
@@ -169,7 +141,7 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
       sequence.cancel();
       if (sequenceRef.current === sequence) sequenceRef.current = null;
     };
-  }, [frameCount, nearViewport]);
+  }, [frameCount]);
 
   // Canvas rendering — redraw whenever the scrubbed frame changes
   useEffect(() => {

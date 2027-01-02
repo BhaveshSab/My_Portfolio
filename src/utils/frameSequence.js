@@ -2,10 +2,11 @@
  * Progressive frame loader for scroll-scrubbed canvas sequences.
  *
  *  - fetches frame 0 first at high priority, so the canvas can paint at once;
- *  - loads only the first `eagerCount` frames up front (default 20);
+ *  - loads the first `eagerCount` frames up front (defaults to every frame —
+ *    the laptop cinematic preloads its full 240-frame set at page load, with
+ *    only the first 8 at high priority so the hero still wins the first bytes);
  *  - `prefetch(index, ahead)` queues the frames the user is about to scroll to,
- *    nearest to the scrubbed frame first, so the rest of the clip streams in
- *    as the scroll moves instead of loading 240 images at once;
+ *    nearest to the scrubbed frame first (only needed when eagerCount < count);
  *  - exposes `get(index)`, which falls back to the nearest decoded frame, so
  *    scrubbing never stalls on a frame that is still in flight;
  *  - throttles progress callbacks (~10/s) instead of firing one React state
