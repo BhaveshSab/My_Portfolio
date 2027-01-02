@@ -96,8 +96,7 @@ html {
 /* Selection — moonlit ice text on periwinkle */
 ::selection {
   background: rgba(108, 166, 255, 0.30);
-  color: #eef4ff;
-}
+  color: #eef4ff;}
 
 /* Custom scrollbar — deep midnight track, periwinkle thumb */
 ::-webkit-scrollbar {
@@ -271,4 +270,26 @@ html {
     transition-duration: 0.6s;
     transform: translateY(20px);
   }
+}
+
+/* ContributionSkyline — stack the four stat blocks into a single column on
+   narrow phones so long units like "1,009 contributions" never overlap. */
+@media (max-width: 520px) {
+  #contributions .grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ContributionSkyline tooltip — the component colors the bubble with
+   var(--color-foreground) and the text with var(--color-background), which
+   this theme sets to transparent for the glass card. Pin both to the navy
+   theme so the tooltip text is always readable. */
+#contributions [role="tooltip"] {
+  background: #080d1a !important;
+  color: #eef4ff !important;
+  border: 1px solid rgba(108, 166, 255, 0.28);
+  box-shadow: 0 10px 30px rgba(5, 9, 20, 0.85);
+}
+#contributions [role="tooltip"] > span[aria-hidden] {
+  border-top-color: #080d1a !important;
 }
