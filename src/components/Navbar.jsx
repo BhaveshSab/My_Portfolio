@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { FiMenu, FiX, FiArrowUpRight, FiSearch } from 'react-icons/fi';
+import { FiMenu, FiX, FiArrowUpRight, FiMessageCircle } from 'react-icons/fi';
 import CommandMenu from './CommandMenu';
 
 const navLinks = [
@@ -105,10 +105,10 @@ export default function Navbar() {
 
       <nav className="fixed left-0 top-0 z-[200] w-full px-3 pt-3 md:px-8 md:pt-4">
         <div
-          className={`mx-auto flex h-[56px] max-w-[1360px] items-center justify-between gap-4 rounded-2xl border px-4 backdrop-blur-xl transition-all duration-500 md:px-6 ${
+          className={`mx-auto flex h-[56px] max-w-[1360px] items-center justify-between gap-4 rounded-2xl border px-1 transition-all duration-500 md:border md:px-6 md:backdrop-blur-xl ${
             isScrolled
-              ? 'border-[rgba(143,193,255,0.16)] bg-[rgba(8,13,26,0.82)] shadow-[0_10px_34px_rgba(0,0,0,0.45)]'
-              : 'border-[rgba(143,193,255,0.12)] bg-[rgba(8,13,26,0.5)]'
+              ? 'border-transparent bg-transparent md:border-[rgba(143,193,255,0.16)] md:bg-[rgba(8,13,26,0.82)] md:shadow-[0_10px_34px_rgba(0,0,0,0.45)]'
+              : 'border-transparent bg-transparent md:border-[rgba(143,193,255,0.12)] md:bg-[rgba(8,13,26,0.5)]'
           }`}
         >
           {/* Brand */}
@@ -178,22 +178,21 @@ export default function Navbar() {
             </a>
           </div>
 
-          {/* Mobile — search icon + menu toggle */}
+          {/* Mobile — "Let's talk" pill + menu toggle */}
           <div className="flex items-center gap-2 md:hidden">
-            <button
-              type="button"
-              onClick={() => setMenuOpen(true)}
-              aria-label="Search"
-              className="grid h-9 w-9 place-items-center rounded-lg border border-[#8fb2d8]/20 text-[#a6b6d4] transition-colors hover:text-[#eef4ff]"
+            <a
+              href="#contactme"
+              className="inline-flex items-center gap-2 rounded-full border border-[#8fb2d8]/25 bg-[#0b1424]/60 px-4 py-2 text-[13px] font-semibold tracking-wide text-[#eef4ff] backdrop-blur-md transition-colors duration-300 hover:border-[#6ca6ff]/55 hover:text-[#cfe3ff]"
             >
-              <FiSearch size={17} />
-            </button>
+              <FiMessageCircle size={15} aria-hidden />
+              Let&rsquo;s talk
+            </a>
             <button
-              className="grid h-9 w-9 place-items-center text-[#eef4ff]/70 transition-colors hover:text-[#eef4ff]"
+              className="grid h-10 w-10 place-items-center text-[#eef4ff]/85 transition-colors hover:text-[#eef4ff]"
               aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
-              {isMobileMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
+              {isMobileMenuOpen ? <FiX size={26} /> : <FiMenu size={26} />}
             </button>
           </div>
         </div>

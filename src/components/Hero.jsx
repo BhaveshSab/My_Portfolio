@@ -1,25 +1,34 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { FiArrowRight, FiDownload } from 'react-icons/fi';
+import { FiArrowRight, FiDownload, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
 import { TextShimmer } from './ui/text-shimmer';
 import HeroBackground from './HeroBackground';
 
 /**
  * Hero — midnight-navy rooftop night video plays at the start of the site.
  *
- * NO scroll-linked animation anymore: the copy is fully visible the moment
- * the page loads, staged by one short timed stagger (disabled for
- * prefers-reduced-motion). Darkness only sits behind the text column —
- * the video itself plays clean and bright everywhere else.
+ * Same copy on every breakpoint, two layouts:
+ *   • phones  — bottom-anchored stack over the full-bleed scene: availability
+ *               pill, big headline, accent role line, bio, pill CTAs, quote,
+ *               then a bottom row of social links.
+ *   • md+     — role tags on top, headline, bio, CTAs, quote under them.
  *
- * The old 117-frame person scrub is gone (removed along with
- * public/hero-frames); the background is HeroBackground: a looping muted
- * rooftop clip with a static-keyframe fallback for reduced motion / video
- * load failure.
+ * NO scroll-linked animation: the copy is fully visible the moment the page
+ * loads, staged by one short timed stagger (disabled for prefers-reduced-motion).
  */
 
 /** Role accent dots — periwinkle / violet / warm amber (skyline lights echo). */
 const ROLE_DOTS = ['#6ca6ff', '#7b6dff', '#f0b36a'];
+
+const SOCIALS = [
+  { Icon: FiGithub, label: 'GitHub', href: 'https://github.com/BhaveshSab' },
+  {
+    Icon: FiLinkedin,
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/bhavesh-sabnani-256946372/',
+  },
+  { Icon: FiMail, label: 'Email', href: 'mailto:bhavesh.sabnani2005@gmail.com' },
+];
 
 const stagger = {
   hidden: {},
@@ -51,7 +60,7 @@ function RoleLine({ dot, children }) {
 }
 
 export default function Hero() {
-  // One hero for desktop AND phones — same video, same layout, same timing.
+  // One hero for desktop AND phones — same video, same copy, same timing.
   const [reduceMotion, setReduceMotion] = useState(false);
   // Background-first reveal: the copy waits for the rooftop scene (poster or
   // video) to be on screen so text never appears on a bare dark panel.
@@ -83,96 +92,154 @@ export default function Hero() {
       data-hero
       id="hero"
       aria-label="Hero — Engineering scalable systems & agentic AI"
-      className="relative flex min-h-screen items-center overflow-hidden bg-[#050914] font-sans tracking-wide"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#050914] font-sans tracking-wide md:min-h-screen md:justify-center"
     >
-      {/* --- ROOFTOP NIGHT VIDEO BACKGROUND (z-0): dots + navbar blend only,
-          no full-screen darkness --- */}
+      {/* --- ROOFTOP NIGHT VIDEO BACKGROUND (z-0) --- */}
       <HeroBackground onReady={() => setBgReady(true)} />
 
-      {/* Darkness ONLY behind the text column (left on desktop, soft ellipse
-          behind the copy on mobile) — the video stays bright everywhere else */}
-      <div className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_60%_75%_at_28%_55%,rgba(8,13,26,0.72)_0%,rgba(8,13,26,0.35)_45%,transparent_72%)] md:bg-[linear-gradient(90deg,rgba(8,13,26,0.82)_0%,rgba(8,13,26,0.62)_30%,rgba(8,13,26,0.18)_58%,transparent_80%)]" />
+      {/* Scrim — phones: darkens the top bar and bottom copy zone so the
+          scene stays bright mid-frame; desktop: darkness only on the left */}
+      <div className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(5,9,20,0.5)_0%,rgba(5,9,20,0.06)_20%,rgba(5,9,20,0.3)_46%,rgba(5,9,20,0.82)_72%,#050914_100%)] md:bg-[linear-gradient(90deg,rgba(8,13,26,0.82)_0%,rgba(8,13,26,0.62)_30%,rgba(8,13,26,0.18)_58%,transparent_80%)]" />
 
       {/* --- COPY — visible immediately, one short stagger, no scroll link --- */}
       <motion.div
         initial={reduceMotion ? false : 'hidden'}
         animate={reduceMotion || reveal ? 'show' : 'hidden'}
         variants={stagger}
-        className="relative z-50 flex w-full max-w-[860px] flex-col px-6 py-24 sm:px-10 md:px-[6%] lg:px-[6%]"
+        className="relative z-50 flex w-full flex-1 flex-col justify-end px-6 pb-7 pt-24 sm:px-10 md:max-w-[860px] md:flex-none md:justify-center md:px-[6%] md:py-24"
       >
-        {/* Role tags — phones: under the paragraph; desktop: on top of the headline */}
+        {/* Desktop — role tags on top */}
         <motion.div
           variants={item}
-          className="order-2 mt-6 flex flex-nowrap items-center gap-x-5 md:order-1 md:mt-0 md:mb-5 md:gap-x-8"
+          className="order-1 hidden flex-nowrap items-center gap-x-8 md:order-1 md:mb-5 md:flex"
         >
-          {['Software Engineer', 'Full Stack Development'].map(
-            (role, i) => (
-              <RoleLine key={role} dot={ROLE_DOTS[i % ROLE_DOTS.length]}>
-                {role}
-              </RoleLine>
-            )
-          )}
+          {['Software Engineer', 'Full Stack Development'].map((role, i) => (
+            <RoleLine key={role} dot={ROLE_DOTS[i % ROLE_DOTS.length]}>
+              {role}
+            </RoleLine>
+          ))}
         </motion.div>
 
-        <motion.div variants={item} className="order-1 md:order-2">
-          <h1 className="text-3xl sm:text-4xl md:text-6xl xl:text-[clamp(3.5rem,4.2vw,5.25rem)] font-black tracking-tight leading-[0.98] uppercase drop-shadow-[0_4px_18px_rgba(5,9,20,0.8)]">
-            <TextShimmer
-              className="whitespace-pre-line [--base-gradient-color:#cfe3ff]"
-              duration={3.2}
-              baseGradient="linear-gradient(to right, #6ca6ff, #cfe3ff)"
-            >
-              {'Engineering\nScalable Systems\n& Agentic AI'}
-            </TextShimmer>
+        {/* Headline */}
+        <motion.div variants={item} className="order-2">
+          <h1 className="text-[34px] font-black uppercase leading-[1.04] tracking-tight text-[#f4f8ff] drop-shadow-[0_4px_18px_rgba(5,9,20,0.8)] sm:text-[42px] md:text-6xl md:leading-[0.98] xl:text-[clamp(3.5rem,4.2vw,5.25rem)]">
+            {/* Phones — solid white with the last line in the accent gradient */}
+            <span className="md:hidden">
+              Engineering
+              <br />
+              Scalable Systems
+              <br />
+              &amp;{' '}
+              <span className="bg-gradient-to-r from-[#cfe3ff] via-[#6ca6ff] to-[#7b6dff] bg-clip-text text-transparent">
+                Agentic AI
+              </span>
+            </span>
+            {/* Desktop — shimmering headline (unchanged) */}
+            <span className="hidden md:block">
+              <TextShimmer
+                className="whitespace-pre-line [--base-gradient-color:#cfe3ff]"
+                duration={3.2}
+                baseGradient="linear-gradient(to right, #6ca6ff, #cfe3ff)"
+              >
+                {'Engineering\nScalable Systems\n& Agentic AI'}
+              </TextShimmer>
+            </span>
           </h1>
-          <p
-            className="mt-4 md:mt-5 text-sm md:text-base lg:text-lg text-[#a6b6d4] max-w-xl lg:max-w-2xl leading-relaxed"
-            style={{ textShadow: '0 1px 2px rgba(5,9,20,0.9), 0 2px 14px rgba(5,9,20,0.7)' }}
-          >
-            <span className="font-semibold text-[#eef4ff]">Full-Stack Engineer</span>{' '}
-            shipping high-concurrency{' '}
-            <span className="font-medium text-[#8fbeff]">Node.js &amp; NestJS</span>{' '}
-            backends, fluid{' '}
-            <span className="font-medium text-[#9c92ff]">React &amp; TypeScript</span>{' '}
-            interfaces, and autonomous{' '}
-            <span className="font-medium text-[#8fbeff]">LLM orchestration</span>{' '}
-            pipelines &mdash; secure, real-time systems built to scale.
+        </motion.div>
+
+        {/* Phones — accent role line with a typing caret */}
+        <motion.div variants={item} className="order-3 mt-3 md:hidden">
+          <p className="flex flex-wrap items-center gap-x-1.5 text-[19px] font-bold leading-snug tracking-tight">
+            <span className="bg-gradient-to-r from-[#e6eeff] via-[#8fbeff] to-[#6ca6ff] bg-clip-text text-transparent">
+              Software Engineer
+            </span>
+            <span className="text-[#6ca6ff]/60">·</span>
+            <span className="bg-gradient-to-r from-[#8fbeff] via-[#7b6dff] to-[#a99bff] bg-clip-text text-transparent">
+              Full Stack Development
+            </span>
+            <span
+              aria-hidden
+              className="inline-block h-[1.05em] w-[2.5px] animate-pulse rounded-full bg-[#8fbeff]"
+            />
           </p>
         </motion.div>
 
-        {/* CTAs — larger, rounded, side by side */}
+        {/* Bio */}
+        <motion.p
+          variants={item}
+          className="order-4 mt-4 max-w-xl text-[15px] leading-relaxed text-[#a6b6d4] md:order-3 md:mt-5 md:text-base lg:max-w-2xl lg:text-lg"
+          style={{ textShadow: '0 1px 2px rgba(5,9,20,0.9), 0 2px 14px rgba(5,9,20,0.7)' }}
+        >
+          <span className="font-semibold text-[#eef4ff]">Full-Stack Engineer</span>{' '}
+          shipping high-concurrency{' '}
+          <span className="font-medium text-[#8fbeff]">Node.js &amp; NestJS</span>{' '}
+          backends, fluid{' '}
+          <span className="font-medium text-[#9c92ff]">React &amp; TypeScript</span>{' '}
+          interfaces, and autonomous{' '}
+          <span className="font-medium text-[#8fbeff]">LLM orchestration</span>{' '}
+          pipelines &mdash; secure, real-time systems built to scale.
+        </motion.p>
+
+        {/* CTAs — phones: full pill buttons side by side; desktop: rounded rects */}
         <motion.div
           variants={item}
-          className="order-4 mt-8 flex flex-nowrap items-center gap-2.5 sm:gap-4 md:order-3 md:mt-7 md:gap-5"
+          className="order-5 mt-6 flex flex-nowrap items-center gap-3 md:order-4 md:mt-7 md:gap-5"
         >
           <a
             href="#projects"
-            className="group inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap px-4 py-2.5 sm:px-7 sm:py-3 md:px-8 md:py-3.5 bg-[#6ca6ff] text-[#080d1a] font-mono text-[10.5px] sm:text-xs md:text-sm uppercase tracking-[0.16em] md:tracking-[0.2em] hover:bg-[#8fbeff] transition-all duration-300 rounded-xl shadow-[0_0_28px_rgba(108,166,255,0.22)] hover:shadow-[0_0_36px_rgba(108,166,255,0.4)] font-semibold"
+            className="group inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#6ca6ff] px-3.5 py-3.5 text-[13px] font-semibold tracking-normal text-[#080d1a] shadow-[0_0_28px_rgba(108,166,255,0.28)] transition-all duration-300 hover:bg-[#8fbeff] hover:shadow-[0_0_36px_rgba(108,166,255,0.45)] md:flex-none md:gap-2.5 md:rounded-xl md:px-8 md:py-3.5 md:font-mono md:text-sm md:uppercase md:tracking-[0.2em]"
           >
             Explore My Work
             <FiArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
           </a>
           <a
             href="/resume.pdf"
-            className="group inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap px-4 py-2.5 sm:px-7 sm:py-3 md:px-8 md:py-3.5 border border-[rgba(143,193,255,0.22)] bg-[rgba(14,23,42,0.58)] backdrop-blur-md text-[#eef4ff] font-mono text-[10.5px] sm:text-xs md:text-sm uppercase tracking-[0.16em] md:tracking-[0.2em] hover:border-[rgba(123,109,255,0.52)] hover:text-[#cfe3ff] hover:shadow-[0_0_28px_rgba(123,109,255,0.2)] transition-all duration-300 rounded-xl"
+            className="group inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[rgba(143,193,255,0.3)] bg-[rgba(14,23,42,0.58)] px-3.5 py-3.5 text-[13px] font-semibold tracking-normal text-[#eef4ff] backdrop-blur-md transition-all duration-300 hover:border-[rgba(123,109,255,0.52)] hover:text-[#cfe3ff] hover:shadow-[0_0_28px_rgba(123,109,255,0.2)] md:flex-none md:gap-2.5 md:rounded-xl md:border-[rgba(143,193,255,0.22)] md:px-8 md:py-3.5 md:font-mono md:text-sm md:uppercase md:tracking-[0.2em]"
           >
             Download Resume
             <FiDownload size={18} className="transition-transform group-hover:translate-y-0.5" />
           </a>
         </motion.div>
 
-        {/* Quote — phones: between roles and CTAs; desktop: under the CTAs */}
-        <motion.div variants={item} className="order-3 mt-7 md:order-4 md:mt-6">
+        {/* Quote */}
+        <motion.div variants={item} className="order-6 mt-4 md:order-5 md:mt-6">
           <p
-            className="text-[#eef4ff] text-base md:text-lg lg:text-xl italic leading-relaxed tracking-wide"
+            className="text-[13.5px] italic leading-relaxed tracking-wide text-[#a6b6d4] md:text-lg lg:text-xl"
             style={{ textShadow: '0 1px 3px rgba(5,9,20,0.9), 0 2px 14px rgba(5,9,20,0.75)' }}
           >
             &ldquo;Code is my craft. Impact is my goal.&rdquo;
           </p>
         </motion.div>
+
+        {/* Phones — bottom row: socials left, scroll hint right */}
+        <motion.div
+          variants={item}
+          className="order-7 mt-6 flex items-center justify-between md:hidden"
+        >
+          <div className="flex items-center gap-2.5">
+            {SOCIALS.map(({ Icon: SocialIcon, label, href }) => (
+              <a
+                key={label}
+                href={href}
+                {...(href.startsWith('http')
+                  ? { target: '_blank', rel: 'noopener noreferrer' }
+                  : {})}
+                aria-label={label}
+                title={label}
+                className="grid h-10 w-10 place-items-center rounded-full border border-[#8fb2d8]/25 bg-[#0b1424]/60 text-[#dfe8f8] backdrop-blur-md transition-colors duration-300 hover:border-[#6ca6ff]/60 hover:text-[#6ca6ff]"
+              >
+                <SocialIcon size={18} aria-hidden />
+              </a>
+            ))}
+          </div>
+          <span className="font-mono text-[10.5px] uppercase tracking-[0.34em] text-[#8296ba]">
+            Scroll
+          </span>
+        </motion.div>
       </motion.div>
 
-      {/* Scroll hint */}
-      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-50 text-[#8296ba] font-mono text-[11px] uppercase tracking-[0.4em] pointer-events-none animate-[heroHintPulse_2.6s_ease-in-out_infinite]">
+      {/* Scroll hint — desktop only (phones carry it in the bottom row) */}
+      <div className="absolute bottom-5 left-1/2 z-50 hidden -translate-x-1/2 font-mono text-[11px] uppercase tracking-[0.4em] text-[#8296ba] pointer-events-none animate-[heroHintPulse_2.6s_ease-in-out_infinite] md:block">
         Scroll
       </div>
     </section>
