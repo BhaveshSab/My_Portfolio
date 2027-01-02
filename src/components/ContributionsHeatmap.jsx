@@ -29,7 +29,7 @@ const SKYLINE_THEME_VARS = {
   '--color-muted-foreground': '#8296ba',
 };
 
-export default function ContributionsHeatmap() {
+export default function ContributionsHeatmap({ embedded = false }) {
   const [data, setData] = useState(null);
   const [status, setStatus] = useState('loading'); // loading | ready | error
   const reduceRef = useRef(false);
@@ -92,7 +92,9 @@ export default function ContributionsHeatmap() {
     <section
       id="contributions"
       aria-label="GitHub contributions — live activity for the last year"
-      className="relative w-full overflow-hidden bg-transparent py-24 md:py-32"
+      className={`relative w-full overflow-hidden bg-transparent ${
+        embedded ? '' : 'py-24 md:py-32'
+      }`}
     >
       {/* Very soft corner glows echoing the neighboring sections' ambience */}
       <div
@@ -115,7 +117,9 @@ export default function ContributionsHeatmap() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 mx-auto max-w-7xl px-6 md:px-12"
+        className={`relative z-10 ${
+          embedded ? 'w-full' : 'mx-auto max-w-7xl px-6 md:px-12'
+        }`}
       >
         {/* Eyebrow */}
         <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-[#6ca6ff]">

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FiAward, FiBookOpen, FiCode, FiDownload, FiLayers } from 'react-icons/fi';
 import { TextShimmer } from './ui/text-shimmer';
+import ContributionsHeatmap from './ContributionsHeatmap';
 
 // Shared ease so every reveal in this section moves with the same rhythm.
 const EASE = [0.22, 1, 0.36, 1];
@@ -205,7 +206,7 @@ export default function About() {
     <div
       id="about"
       ref={sectionRef}
-      className="snap-stop relative w-full min-h-screen bg-[#050914] overflow-hidden flex items-center justify-center font-sans tracking-wide py-20 px-6 md:px-12"
+      className="snap-stop relative w-full min-h-screen bg-[#050914] overflow-hidden flex flex-col items-center justify-center font-sans tracking-wide py-20 px-6 md:px-12"
     >
       {/* --- BG EFFECTS --- */}
       <div
@@ -415,6 +416,11 @@ export default function About() {
             </a>
           </Rise>
         </div>
+      </div>
+
+      {/* --- CONTRIBUTIONS IN THE LAST YEAR — live GitHub skyline inside About Me --- */}
+      <div className="relative z-[50] mt-16 w-full lg:mt-24 lg:w-[92%]">
+        <ContributionsHeatmap embedded />
       </div>
 
       {/* Diagonal gold accent line — portrait frame → ABOUT ME. heading (desktop only) */}
