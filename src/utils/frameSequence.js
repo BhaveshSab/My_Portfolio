@@ -74,7 +74,9 @@ export function createFrameSequence({
 
       const img = new Image();
       img.decoding = 'async';
-      if (index === 0) img.fetchPriority = 'high';
+      // First frames are urgent (paint the canvas now); the rest stream in
+      // at low priority so they never starve the hero video or API calls.
+      img.fetchPriority = index < 8 ? 'high' : 'low';
 
       const finish = () => {
         active -= 1;

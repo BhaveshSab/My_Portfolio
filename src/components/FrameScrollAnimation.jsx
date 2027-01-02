@@ -143,16 +143,18 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
     return () => clearTimeout(timer);
   }, [nearViewport, ready]);
 
-  // Streaming preload — starts only when the section approaches, paints on the
-  // first decoded frame, then fetches the rest through a small pool. Only the
-  // first 20 frames load up front; the rest load as the scroll moves (prefetch).
+  // Streaming preload — starts when the section approaches (the very next
+  // section after the hero, so effectively right after load). The whole set
+  // is only ~4.5MB of small 720p JPEGs, so ALL frames are queued up front
+  // (low priority, 10 at a time) instead of waiting for scroll to request
+  // them — by the time the visitor reaches this section the scrub is instant.
   useEffect(() => {
     if (!nearViewport) return;
     const sequence = createFrameSequence({
       count: frameCount,
       urlFor: frameUrl,
-      concurrency: 6,
-      eagerCount: 20,
+      concurrency: 10,
+      eagerCount: frameCount,
       onFirstFrame: () => setReady(true),
       onProgress: (settled, total) => {
         setLoadingProgress(Math.floor((settled / total) * 100));
