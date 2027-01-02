@@ -1,6 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { FiAward, FiBookOpen, FiCode, FiDownload, FiLayers } from 'react-icons/fi';
+import {
+  FiAward,
+  FiBookOpen,
+  FiCode,
+  FiDownload,
+  FiGithub,
+  FiInstagram,
+  FiLayers,
+  FiLinkedin,
+} from 'react-icons/fi';
 import { TextShimmer } from './ui/text-shimmer';
 import ContributionsHeatmap from './ContributionsHeatmap';
 
@@ -9,7 +18,19 @@ const EASE = [0.22, 1, 0.36, 1];
 
 // Per-letter reveal of the big heading — each glyph rises on its own beat so
 // the title reads as an animated cascade the moment it scrolls into view.
-const HEADING_TEXT = 'About Me.';
+const HEADING_LEAD = 'About';
+const HEADING_ACCENT = 'Me.';
+
+// Social row under the portrait CTA (same profiles as the rest of the site).
+const SOCIALS = [
+  { Icon: FiGithub, label: 'GitHub', url: 'https://github.com/BhaveshSab' },
+  {
+    Icon: FiLinkedin,
+    label: 'LinkedIn',
+    url: 'https://www.linkedin.com/in/bhavesh-sabnani-256946372/',
+  },
+  { Icon: FiInstagram, label: 'Instagram', url: 'https://www.instagram.com/bhaveshsab184' },
+];
 
 /**
  * In-view detector with a scroll fallback. IntersectionObserver is the fast
@@ -80,62 +101,11 @@ function Rise({ as = 'div', delay = 0, y = 30, className, children, style }) {
 }
 
 export default function About() {
-  const sectionRef = useRef(null);
-  const contentRef = useRef(null);
   const portraitRef = useRef(null);
-  const headingRef = useRef(null);
-  const [connector, setConnector] = useState(null);
 
   // Reveal triggers: portrait + header block each fire once truly visible.
   const [portraitBox, portraitShown] = useInViewOnce();
   const [headerBox, headerShown] = useInViewOnce();
-
-  // Diagonal gold accent connecting the portrait frame to the ABOUT ME.
-  // heading (desktop only)
-  useEffect(() => {
-    const section = sectionRef.current;
-    const portrait = portraitRef.current;
-    const heading = headingRef.current;
-    if (!section || !portrait || !heading) return;
-    const img = portrait.querySelector('img');
-    const update = () => {
-      if (window.innerWidth < 1024) {
-        setConnector(null);
-        return;
-      }
-      const sr = section.getBoundingClientRect();
-      const pr = portrait.getBoundingClientRect();
-      const hr = heading.getBoundingClientRect();
-      // Start just outside the top-right corner bracket, in the gap before the outer double-frame
-      const x1 = pr.right - sr.left + 16;
-      const y1 = pr.top - sr.top + 12;
-      // End in the pane padding, just left of the heading's vertical center
-      const x2 = hr.left - sr.left - 20;
-      const y2 = hr.top - sr.top + hr.height / 2;
-      const dx = x2 - x1;
-      const dy = y2 - y1;
-      setConnector({ x1, y1, x2, y2, length: Math.hypot(dx, dy), angle: Math.atan2(dy, dx) });
-    };
-    update();
-    const ro = new ResizeObserver(update);
-    ro.observe(section);
-    window.addEventListener('resize', update);
-    window.addEventListener('load', update);
-    if (img) img.addEventListener('load', update);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener('resize', update);
-      window.removeEventListener('load', update);
-      if (img) img.removeEventListener('load', update);
-    };
-  }, []);
-
-  // Once the entrance plays (fonts/layout settle ~1.5s after mount) re-measure
-  // the diagonal connector so it snaps onto the portrait corner and heading.
-  useEffect(() => {
-    const t = setTimeout(() => window.dispatchEvent(new Event('resize')), 1500);
-    return () => clearTimeout(t);
-  }, []);
 
   // Subtle parallax drift for the portrait card as the page scrolls past it
   useEffect(() => {
@@ -205,7 +175,6 @@ export default function About() {
   return (
     <div
       id="about"
-      ref={sectionRef}
       className="snap-stop relative w-full min-h-screen bg-[#050914] overflow-hidden flex flex-col items-center justify-center font-sans tracking-wide py-20 px-6 md:px-12"
     >
       {/* --- BG EFFECTS --- */}
@@ -224,62 +193,90 @@ export default function About() {
 
       {/* --- CONTENT (each element reveals the moment it scrolls into view:
           portrait, header, bio, stat cards and CTA rise on their own beat) --- */}
-      <div
-        ref={contentRef}
-        className="relative z-[50] w-full lg:w-[92%] flex flex-col md:flex-row items-center justify-between gap-10 md:gap-8 lg:gap-16"
-      >
-        {/* --- PORTRAIT CARD (larger, gold corner brackets, double-frame look) --- */}
-        <div
-          ref={portraitRef}
-          className="relative w-64 sm:w-80 md:w-60 lg:w-[420px] xl:w-[500px] shrink-0 aspect-[3/4] will-change-transform"
-        >
-          {/* Entrance — portrait tilts upright and rises in as it scrolls into
-              view (outer div is owned by the scroll parallax; this inner
-              layer animates) */}
-          <motion.div
-            ref={portraitBox}
-            initial={{ opacity: 0, y: 64, rotate: -2.5, scale: 0.96 }}
-            animate={portraitShown ? { opacity: 1, y: 0, rotate: 0, scale: 1 } : {}}
-            transition={{ duration: 0.9, ease: EASE, delay: 0.05 }}
-            className="relative h-full w-full"
+      <div className="relative z-[50] flex w-full flex-col items-center gap-12 md:flex-row md:items-start md:justify-between md:gap-8 lg:w-[92%] lg:gap-14">
+        {/* ---------- LEFT — portrait frame, resume CTA, socials ---------- */}
+        <div className="flex w-full shrink-0 flex-col items-center gap-5 md:w-[38%] lg:w-[36%] xl:w-[34%]">
+          <div
+            ref={portraitRef}
+            className="relative aspect-[3/4] w-64 shrink-0 will-change-transform sm:w-80 md:w-full"
           >
-            {/* outer double-frame — dimmer gold, offset beyond the corner brackets */}
-            <div className="absolute -inset-5 border-[1.5px] border-[#6ca6ff]/25" />
-            {/* corner brackets — slow breathing glow, phase-shifted so they pulse independently */}
-            <div
-              className="absolute -top-3 -left-3 w-11 h-11 border-t-2 border-l-2 border-[#6ca6ff] animate-bracketBreath"
-              style={{ animationDelay: '-0.4s' }}
-            />
-            <div
-              className="absolute -top-3 -right-3 w-11 h-11 border-t-2 border-r-2 border-[#6ca6ff] animate-bracketBreath"
-              style={{ animationDelay: '-1.6s' }}
-            />
-            <div
-              className="absolute -bottom-3 -left-3 w-11 h-11 border-b-2 border-l-2 border-[#6ca6ff] animate-bracketBreath"
-              style={{ animationDelay: '-3.1s' }}
-            />
-            <div
-              className="absolute -bottom-3 -right-3 w-11 h-11 border-b-2 border-r-2 border-[#6ca6ff] animate-bracketBreath"
-              style={{ animationDelay: '-2.2s' }}
-            />
-            {/* subtle full border */}
-            <div className="absolute inset-0 border border-[#6ca6ff]/20" />
-            {/* photo */}
-            <img
-              src="/images/bhavesh-portrait.png"
-              alt="Bhavesh Sabnani — Software Engineer"
-              className="w-full h-full object-cover object-top"
-            />
-            {/* caption — like the reference's signature watermark */}
-            <div className="absolute bottom-3 right-3 font-mono text-[11px] md:text-xs uppercase tracking-[0.25em] text-[#6ca6ff] bg-black/45 px-3 py-1.5 rounded-sm">
-              Bhavesh Sabnani
-            </div>
-          </motion.div>
+            {/* Entrance — portrait tilts upright and rises in as it scrolls into
+                view (outer div is owned by the scroll parallax; this inner
+                layer animates) */}
+            <motion.div
+              ref={portraitBox}
+              initial={{ opacity: 0, y: 64, rotate: -2.5, scale: 0.96 }}
+              animate={portraitShown ? { opacity: 1, y: 0, rotate: 0, scale: 1 } : {}}
+              transition={{ duration: 0.9, ease: EASE, delay: 0.05 }}
+              className="relative h-full w-full rounded-2xl border border-[#6ca6ff]/25 bg-[#081120]/50 p-1.5 shadow-[0_0_44px_rgba(108,166,255,0.10)]"
+            >
+              {/* corner brackets — slow breathing glow, phase-shifted so they pulse independently */}
+              <div
+                className="absolute -top-1.5 -left-1.5 h-9 w-9 rounded-tl-lg border-t-2 border-l-2 border-[#6ca6ff] animate-bracketBreath"
+                style={{ animationDelay: '-0.4s' }}
+              />
+              <div
+                className="absolute -top-1.5 -right-1.5 h-9 w-9 rounded-tr-lg border-t-2 border-r-2 border-[#6ca6ff] animate-bracketBreath"
+                style={{ animationDelay: '-1.6s' }}
+              />
+              <div
+                className="absolute -bottom-1.5 -left-1.5 h-9 w-9 rounded-bl-lg border-b-2 border-l-2 border-[#6ca6ff] animate-bracketBreath"
+                style={{ animationDelay: '-3.1s' }}
+              />
+              <div
+                className="absolute -bottom-1.5 -right-1.5 h-9 w-9 rounded-br-lg border-b-2 border-r-2 border-[#6ca6ff] animate-bracketBreath"
+                style={{ animationDelay: '-2.2s' }}
+              />
+              {/* photo + caption bar inside the frame */}
+              <div className="relative h-full w-full overflow-hidden rounded-xl">
+                <img
+                  src="/images/bhavesh-portrait.png"
+                  alt="Bhavesh Sabnani — Software Engineer"
+                  className="h-full w-full object-cover object-top"
+                />
+                <div className="absolute inset-x-3 bottom-3 rounded-md border border-[#8fb2d8]/15 bg-[#050914]/70 px-3 py-2 text-center font-mono text-[9.5px] uppercase tracking-[0.22em] text-[#cfe3ff] backdrop-blur-sm md:text-[10.5px]">
+                  Bhavesh Sabnani · Software Engineer
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Resume CTA — full width under the portrait */}
+          <Rise delay={0.05} className="w-full max-w-[420px] md:max-w-none">
+            <a
+              href="/resume.pdf"
+              download="Bhavesh_Sabnani_Resume.pdf"
+              className="group flex w-full items-center justify-center gap-2.5 rounded-lg border border-[#8fb2d8]/20 bg-[#0b1424]/70 px-5 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.25em] text-[#eef4ff] transition-all duration-300 hover:border-[#6ca6ff]/60 hover:text-[#cfe3ff] hover:shadow-[0_0_28px_rgba(108,166,255,0.18)] md:text-xs"
+            >
+              Download Resume
+              <FiDownload
+                size={16}
+                className="transition-transform duration-300 group-hover:translate-y-0.5"
+              />
+            </a>
+          </Rise>
+
+          {/* Social row */}
+          <Rise delay={0.1} className="flex items-center gap-7 pb-1">
+            {SOCIALS.map(({ Icon: SocialIcon, label, url }) => (
+              <a
+                key={label}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                title={label}
+                className="text-[#8296ba] transition-colors duration-300 hover:text-[#6ca6ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff]"
+              >
+                <SocialIcon size={19} aria-hidden />
+              </a>
+            ))}
+          </Rise>
         </div>
 
-        {/* Main Content Pane */}
-        <div className="w-full flex-1 min-w-0 flex flex-col space-y-6 pointer-events-auto bg-black/40 backdrop-blur-sm p-6 sm:p-7 lg:p-10 border border-[#8fb2d8]/5 rounded-2xl lg:flex-none lg:w-[56%]">
-          {/* Header — label, per-letter heading, self-drawing underline */}
+        {/* ---------- RIGHT — bio, proof strip, cards, process, learning ---------- */}
+        <div className="flex w-full min-w-0 flex-1 flex-col gap-5 md:pt-2">
+          {/* Header — label + per-letter heading */}
           <motion.div
             ref={headerBox}
             initial={{ opacity: 0, y: 24 }}
@@ -287,90 +284,110 @@ export default function About() {
             transition={{ duration: 0.6, ease: EASE }}
             className="space-y-3"
           >
-            <p className="text-[#a6b6d4] font-mono text-[10px] md:text-xs uppercase tracking-[0.5em]">
-              System Info
+            <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-[#9fb6d8] md:text-xs">
+              01 / System Info
             </p>
 
             <motion.h2
-              ref={headingRef}
               aria-label="About Me."
-              className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter uppercase"
+              className="text-4xl font-black uppercase leading-none tracking-tight md:text-5xl lg:text-[56px]"
             >
-              <TextShimmer
-                className="[--base-gradient-color:#f2f7ff]"
-                duration={2.8}
-                baseGradient="linear-gradient(to right, #cfe3ff 0%, #a9c6ff 28%, #8fbeff 55%, #6ca6ff 78%, #5e93f0 100%)"
-              >
-                {HEADING_TEXT.split('').map((ch, i) => (
+              <span aria-hidden className="inline-flex text-[#f4f8ff]">
+                {HEADING_LEAD.split('').map((ch, i) => (
                   <motion.span
                     key={i}
-                    aria-hidden
                     initial={{ opacity: 0, y: 30, rotate: 6 }}
                     animate={headerShown ? { opacity: 1, y: 0, rotate: 0 } : {}}
                     transition={{ duration: 0.5, ease: EASE, delay: 0.1 + i * 0.045 }}
-                    className={`inline-block ${ch === '.' ? 'text-[#9c92ff]' : ''}`}
+                    className="inline-block"
                   >
-                    {ch === ' ' ? '\u00A0' : ch}
+                    {ch}
                   </motion.span>
                 ))}
-              </TextShimmer>
+              </span>
+              <span aria-hidden className="ml-[0.22em] inline-flex">
+                <TextShimmer
+                  as="span"
+                  duration={2.8}
+                  baseGradient="linear-gradient(to right, #cfe3ff 0%, #8fbeff 40%, #6ca6ff 75%, #5e93f0 100%)"
+                >
+                  {HEADING_ACCENT.split('').map((ch, i) => (
+                    <motion.span
+                      key={i}
+                      initial={{ opacity: 0, y: 30, rotate: 6 }}
+                      animate={headerShown ? { opacity: 1, y: 0, rotate: 0 } : {}}
+                      transition={{
+                        duration: 0.5,
+                        ease: EASE,
+                        delay: 0.1 + (HEADING_LEAD.length + i) * 0.045,
+                      }}
+                      className="inline-block"
+                    >
+                      {ch}
+                    </motion.span>
+                  ))}
+                </TextShimmer>
+              </span>
             </motion.h2>
-
-            {/* gold underline that draws itself under the title */}
-            <motion.div
-              initial={{ scaleX: 0 }}
-              animate={headerShown ? { scaleX: 1 } : {}}
-              transition={{ duration: 0.8, ease: EASE, delay: 0.5 }}
-              className="h-[3px] w-16 origin-left bg-gradient-to-r from-[#6ca6ff] to-transparent"
-            />
           </motion.div>
 
-          {/* Bio Paragraphs — short and scannable, each rises as it scrolls in */}
-          <Rise as="p" delay={0.05} className="text-[#eef4ff] text-sm md:text-[15px] lg:text-base leading-relaxed max-w-2xl">
-            I build <span className="text-[#6ca6ff] font-semibold">scalable backends and accessible interfaces</span>{' '}
-            — Node.js and NestJS services, React front ends, and evidence-grounded LLM pipelines,
-            shipped on <span className="text-[#a6b6d4] font-medium">AWS</span>.
+          {/* Bio — one scannable paragraph */}
+          <Rise as="p" delay={0.05} className="max-w-2xl text-[15px] leading-relaxed text-[#a6b6d4] md:text-base">
+            I build <span className="font-semibold text-[#eef4ff]">scalable backends</span> and{' '}
+            <span className="font-semibold text-[#eef4ff]">accessible interfaces</span> — Node.js and
+            NestJS services, React front ends, and evidence-grounded LLM pipelines, shipped on AWS.
           </Rise>
-          <Rise as="p" delay={0.1} className="text-[#eef4ff] text-sm md:text-[15px] lg:text-base leading-relaxed max-w-2xl">
-            Proof: <span className="text-[#6ca6ff] font-semibold">692</span> automated checks on
-            VendorBridge, <span className="text-[#6ca6ff] font-semibold">451</span> on AssetFlow,{' '}
-            <span className="text-[#6ca6ff] font-semibold">p95 35.4 ms</span> at 25 VUs, and{' '}
-            <span className="text-[#6ca6ff] font-semibold">88.2%</span> single-agent accuracy on AuditLens.
-            Full Stack Intern at Kagnus; B.Tech at PEC, Chandigarh (GPA 7.69).
+
+          {/* Proof strip — glowing stat band */}
+          <Rise
+            delay={0.08}
+            className="rounded-xl border border-[#6ca6ff]/30 bg-[linear-gradient(180deg,rgba(22,36,62,0.72),rgba(10,18,34,0.72))] px-4 py-3.5 text-[12.5px] leading-relaxed text-[#a6b6d4] shadow-[0_0_30px_rgba(108,166,255,0.14),inset_0_1px_0_rgba(143,193,255,0.14)] md:px-5 md:text-[13.5px]"
+          >
+            <span className="font-semibold text-[#eef4ff]">692</span> checks on VendorBridge
+            <span className="mx-1.5 text-[#6ca6ff]/70">·</span>
+            <span className="font-semibold text-[#eef4ff]">451</span> on AssetFlow
+            <span className="mx-1.5 text-[#6ca6ff]/70">·</span>
+            <span className="font-semibold text-[#eef4ff]">p95 35.4 ms</span> at 25 VUs
+            <span className="mx-1.5 text-[#6ca6ff]/70">·</span>
+            <span className="font-semibold text-[#eef4ff]">88.2%</span> single-agent accuracy on AuditLens
+            <span className="mx-1.5 text-[#6ca6ff]/70">·</span>
+            <span className="font-semibold text-[#eef4ff]">Full Stack Intern</span> at Kagnus
+            <span className="mx-1.5 text-[#6ca6ff]/70">·</span>
+            <span className="font-semibold text-[#eef4ff]">B.Tech</span> at PEC, Chandigarh (GPA 7.69)
           </Rise>
 
           {/* Cards Grid — each card springs up the moment it scrolls in */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {Aboutdata.map((item) => (
               <Rise
                 key={item.title}
                 delay={0.08}
                 y={40}
-                className="group p-5 bg-[#a6b6d4]/5 border border-[#8fb2d8]/10 hover:border-[#a6b6d4]/40 hover:-translate-y-1.5 hover:bg-[#a6b6d4]/[0.08] hover:shadow-[0_14px_36px_rgba(0,0,0,0.5),0_0_22px_rgba(166,182,212,0.08)] transition-all duration-300 rounded-xl"
+                className="group rounded-xl border border-[#8fb2d8]/12 bg-[#0a1324]/60 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#6ca6ff]/35 hover:bg-[#0d1a30]/70 md:p-5"
               >
-                <div className="text-[#a6b6d4] mb-3 opacity-80 group-hover:opacity-100 transition-all duration-300 group-hover:scale-110 group-hover:text-[#6ca6ff]">
+                <div className="mb-3 text-[#6ca6ff] transition-transform duration-300 group-hover:scale-110">
                   {item.icon}
                 </div>
-                <h4 className="text-[#eef4ff] text-sm font-bold uppercase tracking-widest mb-1.5">
+                <h4 className="mb-1.5 text-[13px] font-bold uppercase tracking-[0.08em] text-[#eef4ff]">
                   {item.title}
                 </h4>
-                <p className="text-[#a6b6d4] text-xs leading-relaxed md:text-[13px]">{item.desc}</p>
+                <p className="text-xs leading-relaxed text-[#8296ba] md:text-[13px]">{item.desc}</p>
               </Rise>
             ))}
           </div>
 
           {/* How I work — four short steps from idea to deploy */}
-          <Rise delay={0.05} className="rounded-xl border border-[#8fb2d8]/20 bg-[#a6b6d4]/[0.03] p-5">
-            <p className="font-mono text-[10px] md:text-[11px] uppercase tracking-[0.3em] text-[#6ca6ff]">
-              How I work
-            </p>
-            <ol className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
+          <Rise
+            delay={0.05}
+            className="rounded-xl border border-[#8fb2d8]/15 bg-[#0a1324]/50 px-4 py-3.5 md:px-5"
+          >
+            <ol className="grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2">
               {HOW_I_WORK.map((item) => (
                 <li key={item.step} className="flex items-baseline gap-2 text-xs md:text-[13px]">
                   <span className="font-mono text-[10px] text-[#6ca6ff]">{item.step}</span>
                   <span>
                     <span className="font-semibold text-[#eef4ff]">{item.title}</span>
-                    <span className="text-[#a6b6d4]"> — {item.text}</span>
+                    <span className="text-[#8296ba]"> — {item.text}</span>
                   </span>
                 </li>
               ))}
@@ -378,42 +395,20 @@ export default function About() {
           </Rise>
 
           {/* Currently learning — keeps the page current */}
-          <Rise
-            delay={0.05}
-            className="rounded-xl border border-[#8fb2d8]/20 bg-[#a6b6d4]/[0.03] p-5"
-          >
-            <p className="font-mono text-[10px] md:text-[11px] uppercase tracking-[0.3em] text-[#6ca6ff]">
+          <Rise delay={0.05} className="pt-1">
+            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#8296ba] md:text-[11px]">
               Currently learning
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               {LEARNING.map((item) => (
                 <span
                   key={item}
-                  className="rounded-md border border-[#a6b6d4]/25 bg-black/40 px-2.5 py-1 font-mono text-[10px] text-[#eef4ff] md:text-[11px]"
+                  className="rounded-full border border-[#8fb2d8]/15 bg-[#0b1424]/70 px-3.5 py-1.5 text-[11.5px] text-[#c9d6ee] md:text-xs"
                 >
                   {item}
                 </span>
               ))}
             </div>
-          </Rise>
-
-          {/* CTA */}
-          <Rise delay={0.05} className="pt-1">
-            <a
-              href="/resume.pdf"
-              className="group relative inline-flex items-center gap-3.5 overflow-hidden px-8 py-3 rounded-md border-2 border-[#6ca6ff]/80 bg-black/40 text-[#6ca6ff] font-mono text-xs md:text-sm font-bold uppercase tracking-[0.3em] backdrop-blur-sm transition-all duration-300 hover:bg-[#6ca6ff] hover:text-[#080d1a] hover:border-[#6ca6ff] shadow-[0_0_24px_rgba(108,166,255,0.12)] hover:shadow-[0_0_44px_rgba(108,166,255,0.45)]"
-            >
-              {/* gold sheen sweep on hover, matching the site's CTAs */}
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent -translate-x-[200%] transition-transform duration-700 ease-out group-hover:translate-x-[500%]"
-              />
-              <span>Download Resume</span>
-              <FiDownload
-                size={18}
-                className="transition-transform duration-300 group-hover:translate-y-0.5"
-              />
-            </a>
           </Rise>
         </div>
       </div>
@@ -422,33 +417,6 @@ export default function About() {
       <div className="relative z-[50] mt-16 w-full lg:mt-24 lg:w-[92%]">
         <ContributionsHeatmap embedded />
       </div>
-
-      {/* Diagonal gold accent line — portrait frame → ABOUT ME. heading (desktop only) */}
-      {connector && (
-        <div className="hidden lg:block absolute z-[45] pointer-events-none" aria-hidden="true">
-          {/* start dot at the portrait corner */}
-          <div
-            className="absolute w-2 h-2 rounded-full bg-[#6ca6ff]/70 shadow-[0_0_8px_rgba(108,166,255,0.6)]"
-            style={{ left: connector.x1 - 4, top: connector.y1 - 4 }}
-          />
-          {/* diagonal line */}
-          <div
-            className="absolute h-[1.5px] bg-gradient-to-r from-[#6ca6ff]/70 via-[#6ca6ff]/35 to-transparent"
-            style={{
-              left: connector.x1,
-              top: connector.y1 - 0.75,
-              width: connector.length,
-              transform: `rotate(${connector.angle}rad)`,
-              transformOrigin: '0 50%',
-            }}
-          />
-          {/* diamond endpoint beside the heading */}
-          <div
-            className="absolute w-[9px] h-[9px] rotate-45 border border-[#6ca6ff]/80 bg-[#6ca6ff]/15"
-            style={{ left: connector.x2 - 4.5, top: connector.y2 - 4.5 }}
-          />
-        </div>
-      )}
     </div>
   );
 }
