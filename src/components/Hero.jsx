@@ -53,6 +53,10 @@ function RoleLine({ dot, children }) {
 export default function Hero() {
   // One hero for desktop AND phones — same video, same layout, same timing.
   const [reduceMotion, setReduceMotion] = useState(false);
+  // Background-first reveal: the copy waits for the rooftop scene (poster or
+  // video) to be on screen so text never appears on a bare dark panel.
+  const [bgReady, setBgReady] = useState(false);
+  const [reveal, setReveal] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -64,6 +68,16 @@ export default function Hero() {
     };
   }, []);
 
+  useEffect(() => {
+    if (reduceMotion || bgReady) {
+      setReveal(true);
+      return undefined;
+    }
+    // Safety net: never hold the copy back for more than 1.2s.
+    const t = setTimeout(() => setReveal(true), 1200);
+    return () => clearTimeout(t);
+  }, [bgReady, reduceMotion]);
+
   return (
     <section
       data-hero
@@ -73,7 +87,7 @@ export default function Hero() {
     >
       {/* --- ROOFTOP NIGHT VIDEO BACKGROUND (z-0): dots + navbar blend only,
           no full-screen darkness --- */}
-      <HeroBackground />
+      <HeroBackground onReady={() => setBgReady(true)} />
 
       {/* Darkness ONLY behind the text column (left on desktop, soft ellipse
           behind the copy on mobile) — the video stays bright everywhere else */}
@@ -82,7 +96,7 @@ export default function Hero() {
       {/* --- COPY — visible immediately, one short stagger, no scroll link --- */}
       <motion.div
         initial={reduceMotion ? false : 'hidden'}
-        animate={reduceMotion ? undefined : 'show'}
+        animate={reduceMotion || reveal ? 'show' : 'hidden'}
         variants={stagger}
         className="relative z-50 w-full max-w-[720px] px-6 py-24 sm:px-10 md:px-[6%] lg:px-[7%]"
       >

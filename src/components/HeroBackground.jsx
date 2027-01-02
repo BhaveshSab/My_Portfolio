@@ -7,9 +7,9 @@ import React, { useEffect, useRef, useState } from 'react';
  * fails to load.
  *
  * Assets live in /public:
- *   hero-bg.mp4  — looping anime rooftop night clip (H.264, muted)
- *   hero-bg.webm — optional VP9 variant (auto-preferred when present)
- *   hero-bg.png  — static keyframe poster / reduced-motion fallback
+ *   hero-bg.webm — looping anime rooftop night clip (VP9, 1080p, ~1MB)
+ *   hero-bg.mp4  — H.264 fallback (~1.2MB)
+ *   hero-bg-poster.jpg — static keyframe poster / reduced-motion fallback
  *
  * Layering (bottom → top):
  *   1. VIDEO (object-cover, slight scale to tuck the frame edges)
@@ -20,11 +20,22 @@ import React, { useEffect, useRef, useState } from 'react';
  * NOTE: there is deliberately NO full-screen darkness here — legibility
  * scrims live in Hero.jsx, positioned only behind the text column.
  */
-export default function HeroBackground() {
+const POSTER_SRC = '/hero-bg-poster.jpg';
+
+export default function HeroBackground({ onReady }) {
   const videoRef = useRef(null);
   const [reduceMotion, setReduceMotion] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
+  const [posterReady, setPosterReady] = useState(false);
+
+  // Tell the hero the background is on screen (poster painted, video ready,
+  // or a fallback is active) so the copy can reveal AFTER the scene shows.
+  useEffect(() => {
+    if (posterReady || videoReady || reduceMotion || videoFailed) {
+      if (onReady) onReady();
+    }
+  }, [posterReady, videoReady, reduceMotion, videoFailed, onReady]);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -68,10 +79,24 @@ export default function HeroBackground() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#080d1a]"
     >
+      {/* Poster keyframe — always rendered underneath so the rooftop scene is
+          visible from the very first paint, before the video can play. */}
+      <img
+        src={POSTER_SRC}
+        alt=""
+        fetchPriority="high"
+        decoding="async"
+        onLoad={() => setPosterReady(true)}
+        onError={() => setPosterReady(true)}
+        className="absolute inset-0 h-full w-full scale-[1.03] object-cover object-[78%_center] md:object-[right_center]"
+      />
+
+      {/* Video fades in over the poster once it can play — same framing, so
+          the hand-off is invisible. */}
       {showVideo ? (
         <video
           ref={videoRef}
-          className={`h-full w-full scale-[1.03] object-cover object-[78%_center] transition-opacity duration-700 md:object-[right_center] ${
+          className={`absolute inset-0 h-full w-full scale-[1.03] object-cover object-[78%_center] transition-opacity duration-700 md:object-[right_center] ${
             videoReady ? 'opacity-100' : 'opacity-0'
           }`}
           autoPlay
@@ -79,20 +104,14 @@ export default function HeroBackground() {
           loop
           playsInline
           preload="auto"
-          poster="/hero-bg.png"
+          poster={POSTER_SRC}
           onCanPlay={() => setVideoReady(true)}
           onError={() => setVideoFailed(true)}
         >
           <source src="/hero-bg.webm" type="video/webm" />
           <source src="/hero-bg.mp4" type="video/mp4" />
         </video>
-      ) : (
-        <img
-          src="/hero-bg.png"
-          alt=""
-          className="h-full w-full scale-[1.03] object-cover object-[78%_center] md:object-[right_center]"
-        />
-      )}
+      ) : null}
 
       {/* Multi-layer overlay: dot grid + navbar blend + soft bottom fade */}
       <div

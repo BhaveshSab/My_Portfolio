@@ -67,13 +67,9 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
   const scale = useTransform(smoothProgress, [0, 0.8, 0.95], [1, 1.05, 1.2]);
   const z = useTransform(smoothProgress, [0, 1], [0, 100]);
 
-  // 5. Final scene fade + blur (applied imperatively — see header note)
+  // 5. Final scene fade (opacity only — a full-screen blur filter on a
+  //    high-DPR canvas is what made the scrub stutter/hang on first load)
   const opacity = useTransform(smoothProgress, [0.85, 0.96], [1, 0]);
-  const blur = useTransform(
-    smoothProgress,
-    [0.85, 0.96],
-    ["blur(0px)", "blur(20px)"]
-  );
 
   // 6. Heading — appears over the laptop as it opens, holds, then hands off
   const headingOpacity = useTransform(
@@ -87,10 +83,6 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
     const sync = () => {
       if (canvasWrapRef.current) {
         canvasWrapRef.current.style.opacity = opacity.get().toFixed(4);
-        // Skip identity filters: a `blur(0px)` still costs a filter pass.
-        const blurValue = blur.get();
-        canvasWrapRef.current.style.filter =
-          blurValue === 'blur(0px)' ? '' : blurValue;
       }
       if (headingRef.current) {
         headingRef.current.style.opacity = headingOpacity.get().toFixed(4);
@@ -98,7 +90,7 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
       }
     };
     sync();
-    const unsubs = [opacity, blur, headingOpacity, headingY].map((mv) =>
+    const unsubs = [opacity, headingOpacity, headingY].map((mv) =>
       mv.on("change", sync)
     );
     // Chapter bar: Welcome while the laptop plays, About as it hands off.
@@ -110,7 +102,7 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
       unsubs.forEach((un) => un());
       unsubChapter();
     };
-  }, [opacity, blur, headingOpacity, headingY, smoothProgress]);
+  }, [opacity, headingOpacity, headingY, smoothProgress]);
 
   // Near-viewport flag: this cinematic sits ~300vh down the page (after the
   // hero's scroll track), so preloading its 240 frames at page load wastes
@@ -164,6 +156,9 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
       onFirstFrame: () => setReady(true),
       onProgress: (settled, total) => {
         setLoadingProgress(Math.floor((settled / total) * 100));
+        // Never hang on the loader: if every frame has settled (even all
+        // failed), release the overlay instead of sitting at 100% forever.
+        if (settled >= total) setReady(true);
         if (renderRef.current) renderRef.current();
       },
     });
@@ -181,7 +176,8 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
 
-    const render = () => {
+    let lastKey = "";
+    const render = (force = false) => {
       const index = Math.max(
         0,
         Math.min(frameCount - 1, Math.round(frameIndex.get()))
@@ -191,6 +187,12 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
       // Nearest decoded frame — scrubbing never stalls on an in-flight one.
       const img = sequenceRef.current?.get(index);
       if (!img || !img.complete || img.naturalHeight === 0) return;
+
+      // Skip redundant repaints: same frame at the same canvas size is a
+      // no-op — the spring fires many intermediate values per scroll tick.
+      const key = `${img.src}|${canvas.width}x${canvas.height}`;
+      if (!force && key === lastKey) return;
+      lastKey = key;
 
       const { clientWidth: cw, clientHeight: ch } = canvas;
       ctx.clearRect(0, 0, cw, ch);
@@ -203,12 +205,14 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
     };
 
     const resizeCanvas = () => {
-      // Previously `canvas.width = window.innerWidth` sized the backing store
-      // in CSS pixels, treating 1 canvas pixel as 1 device pixel. On every
-      // screen above 1x DPR (Retina Macs, most Windows laptops at 150-200%
-      // scaling, phones) the browser then had to upscale that raster again to
-      // fill the real pixel grid — this was the main source of the blur.
-      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      // Cap the backing store at 2x DPR (and 2560px wide): 3x on a 4K/Retina
+      // screen meant a ~20-megapixel canvas repainted on every scroll tick,
+      // which is what made the scrub hang on first load. 2x is still crisp.
+      const dpr = Math.min(
+        window.devicePixelRatio || 1,
+        2,
+        2560 / Math.max(1, window.innerWidth)
+      );
       const cw = window.innerWidth;
       const ch = window.innerHeight;
       const bw = Math.max(1, Math.round(cw * dpr));
@@ -219,14 +223,14 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      render();
+      ctx.imageSmoothingQuality = 'medium';
+      render(true);
     };
 
     renderRef.current = render;
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
-    const unsubscribe = frameIndex.on("change", render);
+    const unsubscribe = frameIndex.on("change", () => render());
 
     return () => {
       renderRef.current = null;

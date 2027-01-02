@@ -10,9 +10,11 @@
     <meta property="og:description" content="Engineering scalable systems & agentic AI — portfolio of Bhavesh Sabnani." />
     <meta name="theme-color" content="#080d1a" />
     <title>Bhavesh Portfolio | Engineering Scalable Systems & Agentic AI</title>
-    <!-- Rooftop night hero video loads with the page; the static keyframe
-         (hero-bg.png) is the poster / reduced-motion fallback. -->
-    <link rel="preload" as="video" href="/hero-bg.mp4" fetchpriority="high" />
+    <!-- The poster keyframe paints instantly; the <video preload="auto">
+         then streams the source the browser actually picks (webm first).
+         (An earlier `preload as="video"` for the mp4 forced a wasted 17MB
+         download alongside the webm and starved the first load.) -->
+    <link rel="preload" as="image" href="/hero-bg-poster.jpg" fetchpriority="high" />
   </head>
   <body>
     <div id="root"></div>
