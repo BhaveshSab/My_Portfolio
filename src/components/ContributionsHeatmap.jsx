@@ -4,17 +4,17 @@ import { FiGithub } from 'react-icons/fi';
 import ContributionSkyline from './ui/contribution-skyline';
 
 /**
- * ContributionsHeatmap — `05 / CONTRIBUTIONS`
+ * ContributionsHeatmap — `05 / OPEN SOURCE & CONTRIBUTIONS`
  *
  * Live GitHub contributions for @BhaveshSab (last 365 days), fed by the
  * server-side endpoint /api/github-contributions (GitHub GraphQL API — the
  * token lives only on the server). Rendered with the ContributionSkyline
  * component: the flat heat map folds up into an isometric 3D skyline as it
- * scrolls into view — drag to orbit, hover/arrow-keys to read a day.
+ * scrolls into view — drag to orbit, scroll to zoom, double-click to reset.
  *
  * Theme: the skyline reads shadcn-style CSS variables; we scope them here to
- * the midnight-navy palette and feed it the site's periwinkle→violet ramp,
- * so the canvas bars, legend, stats and tooltip all blend with the site.
+ * the midnight-navy palette and feed it the site's periwinkle ramp, so the
+ * canvas bars, legend, stats and tooltip all blend with the site.
  */
 
 // Every bar the same ice-blue regardless of level — height still carries the
@@ -27,9 +27,9 @@ const SKYLINE_THEME_VARS = {
   '--color-foreground': '#eef4ff',
   '--color-border': 'rgba(143, 193, 255, 0.16)',
   '--color-muted-foreground': '#8296ba',
-  // Active 2D/3D toggle icon sits on the light thumb — must stay dark, so it
-  // cannot reuse --color-background (transparent here).
-  '--color-toggle-active': '#050914',
+  '--color-tab-active': 'rgba(108, 166, 255, 0.14)',
+  '--color-tab-border': 'rgba(108, 166, 255, 0.45)',
+  '--color-fullscreen-bg': '#070c18',
 };
 
 export default function ContributionsHeatmap({ embedded = false }) {
@@ -75,21 +75,20 @@ export default function ContributionsHeatmap({ embedded = false }) {
     [data]
   );
 
-  const total = data ? data.totalContributions.toLocaleString('en-US') : '—';
+  // "Updated 12m ago" — derived from the server fetch timestamp.
+  const updatedLabel = useMemo(() => {
+    if (!data?.fetchedAt) return null;
+    const t = new Date(data.fetchedAt).getTime();
+    if (!Number.isFinite(t)) return null;
+    const mins = Math.max(0, Math.round((Date.now() - t) / 60000));
+    if (mins < 1) return 'just now';
+    if (mins < 60) return `${mins}m ago`;
+    const hrs = Math.round(mins / 60);
+    if (hrs < 24) return `${hrs}h ago`;
+    return `${Math.round(hrs / 24)}d ago`;
+  }, [data]);
 
-  const skylineTitle = (
-    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8296ba] sm:text-[11px] sm:tracking-[0.25em]">
-      Live from{' '}
-      <a
-        href={GITHUB_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-[#8fbeff] transition-colors hover:text-[#cfe3ff]"
-      >
-        @BhaveshSab
-      </a>
-    </span>
-  );
+  const total = data ? data.totalContributions.toLocaleString('en-US') : '—';
 
   return (
     <section
@@ -124,30 +123,54 @@ export default function ContributionsHeatmap({ embedded = false }) {
           embedded ? 'w-full' : 'mx-auto max-w-7xl px-6 md:px-12'
         }`}
       >
-        {/* Eyebrow */}
-        <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-[#6ca6ff]">
-          05 / Contributions
-        </p>
+        {/* Header — eyebrow + headline + gradient rule on the left, live pill on the right */}
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-10">
+          <div className="min-w-0">
+            <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-[#6ca6ff]">
+              05 / Open Source &amp; Contributions
+            </p>
 
-        {/* Heading + accent underline */}
-        <h2 className="mt-4 text-3xl font-black uppercase tracking-tight text-[#eef4ff] sm:text-4xl md:text-5xl">
-          <span className="text-[#6ca6ff]">{total}</span> Contributions in the
-          last year
-        </h2>
-        <div
-          className="mt-5 h-1 w-16 rounded-full"
-          style={{ background: 'linear-gradient(90deg, #6ca6ff, #7b6dff)' }}
-        />
+            <h2 className="mt-4 text-3xl font-black uppercase tracking-tight text-[#eef4ff] sm:text-4xl md:text-[44px] md:leading-[1.05]">
+              {total} Contributions in the last year
+            </h2>
 
-        {/* Skyline card — thin periwinkle→violet gradient border over glass navy */}
+            <div
+              className="mt-5 h-[3px] w-full max-w-[640px] rounded-full"
+              style={{
+                background:
+                  'linear-gradient(90deg, #6ca6ff 0%, #38bdf8 45%, #2dd4bf 72%, rgba(45, 212, 191, 0) 100%)',
+              }}
+            />
+          </div>
+
+          <div className="flex shrink-0 flex-col items-start gap-2 md:items-end">
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 rounded-full border border-[#34d399]/35 bg-[#34d399]/[0.07] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#4ade9f] transition-colors duration-300 hover:border-[#34d399]/60 hover:text-[#86efac]"
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34d399] opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34d399]" />
+              </span>
+              Live from @BhaveshSab
+            </a>
+            {updatedLabel && (
+              <span className="font-mono text-[11px] text-[#8296ba]">Updated {updatedLabel}</span>
+            )}
+          </div>
+        </div>
+
+        {/* Skyline card — thin periwinkle gradient border over glass navy */}
         <div
-          className="mt-10 rounded-2xl p-[1px]"
+          className="mt-8 rounded-2xl p-[1px] md:mt-10"
           style={{
             background:
               'linear-gradient(180deg, rgba(108,166,255,0.35) 0%, rgba(123,109,255,0.18) 100%)',
           }}
         >
-          <div className="rounded-[15px] border border-[rgba(143,193,255,0.08)] bg-[rgba(8,13,26,0.72)] p-4 backdrop-blur-md md:p-6">
+          <div className="rounded-[15px] bg-[rgba(8,13,26,0.72)] p-2 backdrop-blur-md md:p-3">
             {status === 'error' ? (
               /* Clean fallback — never fake numbers */
               <div className="flex flex-col items-center justify-center gap-3 py-14 text-center">
@@ -176,10 +199,11 @@ export default function ContributionsHeatmap({ embedded = false }) {
                   data={days}
                   endDate={endDate}
                   palette={LEVEL_RAMP}
-                  title={skylineTitle}
                   defaultView="3d"
                   heightScale={1}
                   duration={1400}
+                  profileUrl={GITHUB_URL}
+                  profileLabel="@bhaveshsab"
                 />
               </div>
             )}

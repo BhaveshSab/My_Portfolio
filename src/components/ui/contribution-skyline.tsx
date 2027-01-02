@@ -33,6 +33,10 @@ export type ContributionStats = {
   busiest: { count: number; date: string | null }
   longest: Streak
   current: Streak
+  /** Days in the window with at least one contribution. */
+  activeDays: number
+  /** Number of days in the window. */
+  windowDays: number
 }
 export type RGB = [number, number, number]
 
@@ -148,8 +152,10 @@ export const computeStats = (cells: Cell[]): ContributionStats => {
   let run = 0
   let runStart: string | null = null
   let longest: Streak = { days: 0, start: null, end: null }
+  let activeDays = 0
   for (const c of cells) {
     total += c.count
+    if (c.count > 0) activeDays++
     if (c.count > best) {
       best = c.count
       bestDate = c.date
@@ -173,6 +179,8 @@ export const computeStats = (cells: Cell[]): ContributionStats => {
     busiest: { count: best, date: bestDate },
     longest,
     current,
+    activeDays,
+    windowDays: cells.length,
   }
 }
 
@@ -286,6 +294,9 @@ export interface ContributionSkylineProps {
   showStats?: boolean
   showLegend?: boolean
   showToggle?: boolean
+  /** Link shown under "Active Days" in the stat row, e.g. a GitHub profile. */
+  profileUrl?: string
+  profileLabel?: string
   /** Replaces the hint under the chart. `null` renders none. */
   footer?: React.ReactNode
   locale?: string
@@ -369,70 +380,104 @@ const CubeIcon = () => (
 
 const MUTED = "var(--color-muted-foreground, #737373)"
 
-function Stat({
+/** Tiny trend line for the stat cards (values are scaled to their own max). */
+function Sparkline({ points, color, width = 78, height = 32 }: { points: number[]; color: string; width?: number; height?: number }) {
+  const gid = React.useId().replace(/[^a-zA-Z0-9_-]/g, "")
+  if (points.length < 2) return null
+  const max = Math.max(1, ...points)
+  const n = points.length
+  const step = width / (n - 1)
+  const coords = points.map((p, i) => [i * step, height - 3 - (p / max) * (height - 7)] as const)
+  const line = coords.map(([x, y], i) => (i === 0 ? "M" : "L") + x.toFixed(1) + " " + y.toFixed(1)).join(" ")
+  const area = line + " L" + width + " " + height + " L0 " + height + " Z"
+  const [lx, ly] = coords[n - 1]
+  return (
+    <svg width={width} height={height} viewBox={"0 0 " + width + " " + height} aria-hidden="true" style={{ maxWidth: "none", overflow: "visible" }} className="shrink-0">
+      <defs>
+        <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={color} stopOpacity="0.3" />
+          <stop offset="100%" stopColor={color} stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path d={area} fill={"url(#" + gid + ")"} />
+      <path d={line} fill="none" stroke={color} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx={lx} cy={ly} r="2.3" fill={color} />
+    </svg>
+  )
+}
+
+const FlameIcon = ({ color = "#6ca6ff" }: { color?: string }) => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ maxWidth: "none" }} className="shrink-0">
+    <path
+      d="M12.4 2.8c.4 3-1.6 4.7-3 6.4-1.3 1.6-2 3-2 4.9a4.6 4.6 0 0 0 9.2 0c0-1.3-.5-2.5-1.3-3.5-.4 1.1-1 1.8-1.9 2.3.5-2.7-.1-6.4-1-10.1z"
+      stroke={color}
+      strokeWidth="1.6"
+      strokeLinejoin="round"
+    />
+    <path d="M12 21.6a2.9 2.9 0 0 0 2.9-2.9c0-1.3-.9-2.2-1.7-3-.5.9-1 1.4-1.8 2-.8.7-1.4 1.4-1.4 2.3A2 2 0 0 0 12 21.6z" fill={color} />
+  </svg>
+)
+
+const ResetIcon = () => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ maxWidth: "none" }}>
+    <path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+    <path d="M3.5 4.5v5h5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
+const ExpandIcon = ({ collapsed = false }: { collapsed?: boolean }) => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ maxWidth: "none" }}>
+    {collapsed ? (
+      <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    ) : (
+      <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    )}
+  </svg>
+)
+
+function StatCard({
   label,
   value,
   unit,
   sub,
-  accent,
-  size,
-  align,
+  children,
 }: {
   label: string
   value: string
-  unit: string
-  sub: string
-  accent: string
-  size: number
-  align: "start" | "end" | "stack"
+  unit?: string
+  sub: React.ReactNode
+  children?: React.ReactNode
 }) {
-  if (align === "stack") {
-    return (
+  return (
+    <div
+      className="flex min-w-0 items-center justify-between gap-2 rounded-lg border px-3 py-2.5 sm:px-3.5 sm:py-3"
+      style={{ borderColor: "var(--color-border, #e5e5e5)" }}
+    >
       <div className="min-w-0">
-        <div className="text-[13px] leading-tight" style={{ color: MUTED }}>
+        <div className="text-[11px] leading-tight sm:text-[11.5px]" style={{ color: MUTED }}>
           {label}
         </div>
-        <div className="mt-1 flex items-baseline gap-1.5">
+        <div className="mt-1.5 flex flex-wrap items-baseline gap-x-1.5">
           <span
-            className="font-semibold tabular-nums transition-colors duration-500 motion-reduce:transition-none"
-            style={{ color: accent, fontSize: size, lineHeight: 1, letterSpacing: "-0.02em" }}
+            className="text-[17px] font-bold leading-none tracking-tight tabular-nums sm:text-[21px]"
+            style={{ color: "var(--color-foreground, #171717)" }}
           >
             {value}
           </span>
-          <span className="text-[14px]">{unit}</span>
+          {unit ? (
+            <span
+              className="text-[10.5px] font-semibold uppercase leading-none tracking-[0.08em] sm:text-[12px]"
+              style={{ color: "var(--color-foreground, #171717)" }}
+            >
+              {unit}
+            </span>
+          ) : null}
         </div>
-        <div className="mt-0.5 truncate text-[12px]" style={{ color: MUTED }}>
+        <div className="mt-1.5 truncate text-[11px] sm:text-[11.5px]" style={{ color: MUTED }}>
           {sub}
         </div>
       </div>
-    )
-  }
-  return (
-    <div className="grid grid-cols-[auto_auto] items-end gap-x-2" style={{ justifyContent: align }}>
-      {align === "end" ? (
-        <>
-          <div className="text-right text-[13px] leading-tight" style={{ color: MUTED }}>
-            {label}
-          </div>
-          <div />
-        </>
-      ) : (
-        <div className="col-span-2 text-[13px] leading-tight" style={{ color: MUTED }}>
-          {label}
-        </div>
-      )}
-      <div
-        className="text-right font-semibold tabular-nums transition-colors duration-500 motion-reduce:transition-none"
-        style={{ color: accent, fontSize: size, lineHeight: 0.95, letterSpacing: "-0.02em" }}
-      >
-        {value}
-      </div>
-      <div className="pb-[0.15em] leading-tight">
-        <div className="text-[15px]">{unit}</div>
-        <div className="whitespace-nowrap text-[13px]" style={{ color: MUTED }}>
-          {sub}
-        </div>
-      </div>
+      {children ? <div className="shrink-0">{children}</div> : null}
     </div>
   )
 }
@@ -454,6 +499,8 @@ export default function ContributionSkyline({
   showStats = true,
   showLegend = true,
   showToggle = true,
+  profileUrl,
+  profileLabel,
   footer,
   locale = "en-US",
   seed = 7,
@@ -484,12 +531,30 @@ export default function ContributionSkyline({
   const [active, setActive] = React.useState(-1)
   const [legendLevel, setLegendLevel] = React.useState(-1)
   const [announce, setAnnounce] = React.useState("")
+  // Fullscreen: native Fullscreen API on the card itself (a CSS `fixed`
+  // overlay would be trapped by the blurred ancestors' containing blocks).
+  const [full, setFull] = React.useState(false)
+  React.useEffect(() => {
+    const onChange = () =>
+      setFull(!!document.fullscreenElement && document.fullscreenElement === rootRef.current)
+    document.addEventListener("fullscreenchange", onChange)
+    return () => document.removeEventListener("fullscreenchange", onChange)
+  }, [])
+  const toggleFull = () => {
+    const el = rootRef.current
+    if (!el) return
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.()
+    } else if (el.requestFullscreen) {
+      el.requestFullscreen().catch(() => {})
+    }
+  }
 
   const rootRef = React.useRef<HTMLElement>(null)
   const stageRef = React.useRef<HTMLDivElement>(null)
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
   const tipRef = React.useRef<HTMLDivElement>(null)
-  const engine = React.useRef<{ kick: () => void; load: () => void; retheme: () => void; tipWidth: (w: number) => void } | null>(null)
+  const engine = React.useRef<{ kick: () => void; load: () => void; retheme: () => void; reset: () => void; tipWidth: (w: number) => void } | null>(null)
 
   const plural = unitPlural ?? unit + "s"
   const nf = React.useMemo(() => new Intl.NumberFormat(locale), [locale])
@@ -529,6 +594,9 @@ export default function ContributionSkyline({
     let elev = 0
     let yawGoal = 0
     let elevGoal = 0
+    // wheel zoom in 3D (1 = fit), eased like the orbit
+    let zoom = 1
+    let zoomGoal = 1
     // layout
     let W = 0
     let H2 = 0
@@ -670,7 +738,7 @@ export default function ContributionSkyline({
       H2 = 20 + 4 + ((b2.maxy - b2.miny) / (b2.maxx - b2.minx)) * (W - gutter - 4)
       const b3 = extent(camera(1), 1, true)
       const natural = ((b3.maxy - b3.miny) / (b3.maxx - b3.minx)) * (W - 40) + 40
-      H3 = Math.max(Math.min(natural, W * 0.72, 620), Math.min(natural, 240))
+      H3 = Math.max(Math.min(natural, W * 0.45, 500), Math.min(natural, 240))
       Hmax = Math.ceil(Math.max(H2, H3))
       canvas.width = Math.round(W * dpr)
       canvas.height = Math.round(Hmax * dpr)
@@ -699,7 +767,7 @@ export default function ContributionSkyline({
       const ah = Hc - top - pad
       const bw = Math.max(1e-6, b.maxx - b.minx)
       const bh = Math.max(1e-6, b.maxy - b.miny)
-      const s = Math.min(aw / bw, ah / bh)
+      const s = Math.min(aw / bw, ah / bh) * zoom
       const ox = left + (aw - bw * s) / 2 - b.minx * s
       const oy = top + (ah - bh * s) / 2 - b.miny * s
       const { cs, sn, se, ce } = cam
@@ -857,10 +925,12 @@ export default function ContributionSkyline({
       const ko = reduced ? 1 : 1 - Math.exp(-dt * 12)
       yaw += (yawGoal - yaw) * ko
       elev += (elevGoal - elev) * ko
-      if (Math.abs(yawGoal - yaw) > 1e-4 || Math.abs(elevGoal - elev) > 1e-4) moving = true
+      zoom += (zoomGoal - zoom) * ko
+      if (Math.abs(yawGoal - yaw) > 1e-4 || Math.abs(elevGoal - elev) > 1e-4 || Math.abs(zoomGoal - zoom) > 1e-3) moving = true
       else {
         yaw = yawGoal
         elev = elevGoal
+        zoom = zoomGoal
       }
 
       const kc = reduced ? 1 : 1 - Math.exp(-dt * 7)
@@ -996,6 +1066,14 @@ export default function ContributionSkyline({
     const onDbl = () => {
       yawGoal = 0
       elevGoal = 0
+      zoomGoal = 1
+      kick()
+    }
+
+    const onWheel = (ev: WheelEvent) => {
+      if (target !== 1 || !cfg.current.orbit) return
+      ev.preventDefault()
+      zoomGoal = Math.min(1.8, Math.max(0.7, zoomGoal * (ev.deltaY < 0 ? 1.12 : 1 / 1.12)))
       kick()
     }
 
@@ -1043,6 +1121,7 @@ export default function ContributionSkyline({
         if (goal === 0) {
           yawGoal = 0
           elevGoal = 0
+          zoomGoal = 1
         }
         canvas.style.cursor = cfg.current.orbit && target === 1 ? "grab" : "default"
         kick()
@@ -1094,6 +1173,7 @@ export default function ContributionSkyline({
     canvas.addEventListener("pointercancel", onCancel)
     canvas.addEventListener("pointerleave", onLeave)
     canvas.addEventListener("dblclick", onDbl)
+    canvas.addEventListener("wheel", onWheel, { passive: false })
     canvas.addEventListener("keydown", onKey)
     canvas.addEventListener("blur", onBlur)
 
@@ -1108,6 +1188,12 @@ export default function ContributionSkyline({
         relayout()
       },
       retheme,
+      reset: () => {
+        yawGoal = 0
+        elevGoal = 0
+        zoomGoal = 1
+        kick()
+      },
       tipWidth: (w: number) => {
         tipW = w
         draw()
@@ -1127,6 +1213,7 @@ export default function ContributionSkyline({
       canvas.removeEventListener("pointercancel", onCancel)
       canvas.removeEventListener("pointerleave", onLeave)
       canvas.removeEventListener("dblclick", onDbl)
+      canvas.removeEventListener("wheel", onWheel)
       canvas.removeEventListener("keydown", onKey)
       canvas.removeEventListener("blur", onBlur)
       engine.current = null
@@ -1161,80 +1248,162 @@ export default function ContributionSkyline({
   }
   const is3d = view === "3d"
   const corners = showStats && width >= 560
-  const bigSize = Math.round(Math.max(30, Math.min(56, width * 0.058)))
-  const statBlocks = [
-    { label: "1 year total", value: nf.format(stats.total), unit: noun(stats.total), sub: range(stats.first, stats.last, true) },
-    { label: "Busiest day", value: nf.format(stats.busiest.count), unit: noun(stats.busiest.count), sub: stats.busiest.date ? df.format(dayMs(stats.busiest.date)) : "—" },
-    { label: "Longest streak", value: nf.format(stats.longest.days), unit: stats.longest.days === 1 ? "day" : "days", sub: range(stats.longest.start, stats.longest.end) },
-    { label: "Current streak", value: nf.format(stats.current.days), unit: stats.current.days === 1 ? "day" : "days", sub: range(stats.current.start, stats.current.end) },
-  ]
-  const showRow = showStats && !(is3d && corners)
   const ease = "cubic-bezier(0.65, 0, 0.35, 1)"
   const levelNames = ["No " + plural, "Light", "Moderate", "Heavy", "Heaviest"]
 
-  const hints = ["Hover a day for details · arrow keys to explore", "Drag to orbit · double-click to reset"]
+  // Trend lines for the stat cards, read straight from the daily counts.
+  const streakSeries = (() => {
+    if (!stats.longest.start || !stats.longest.end) return []
+    const a = model.cells.findIndex((c) => c.date === stats.longest.start)
+    const b = model.cells.findIndex((c) => c.date === stats.longest.end)
+    if (a < 0 || b < 0 || b <= a) return []
+    let sum = 0
+    return model.cells.slice(a, b + 1).map((c) => (sum += c.count))
+  })()
+  const peakSeries = (() => {
+    if (!stats.busiest.date) return []
+    const i = model.cells.findIndex((c) => c.date === stats.busiest.date)
+    if (i < 0) return []
+    return model.cells.slice(Math.max(0, i - 10), Math.min(model.cells.length, i + 4)).map((c) => c.count)
+  })()
+  const profileSub = profileUrl ? (
+    <a
+      href={profileUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="underline-offset-2 hover:underline"
+      style={{ color: "var(--color-foreground, #171717)" }}
+    >
+      GitHub Profile: {profileLabel ?? profileUrl.replace(/^https?:\/\/(www\.)?github\.com\//, "@")}
+    </a>
+  ) : (
+    range(stats.first, stats.last, true)
+  )
+  const windowDays = data && data.length ? data.length : stats.windowDays
+  const statBlocks = [
+    {
+      label: "Longest Streak",
+      value: nf.format(stats.longest.days),
+      unit: stats.longest.days === 1 ? "day" : "days",
+      sub: range(stats.longest.start, stats.longest.end),
+      visual: streakSeries.length > 1 ? <Sparkline points={streakSeries} color={theme.accent} /> : null,
+    },
+    {
+      label: "Current Streak",
+      value: nf.format(stats.current.days),
+      unit: stats.current.days === 1 ? "day" : "days",
+      sub: range(stats.current.start, stats.current.end),
+      visual: <FlameIcon color={theme.accent} />,
+    },
+    {
+      label: "Peak Day",
+      value: nf.format(stats.busiest.count),
+      unit: noun(stats.busiest.count),
+      sub: stats.busiest.date ? df.format(dayMs(stats.busiest.date)) : "—",
+      visual: peakSeries.length > 1 ? <Sparkline points={peakSeries} color={theme.accent} /> : null,
+    },
+    {
+      label: "Active Days",
+      value: nf.format(stats.activeDays) + " / " + nf.format(windowDays),
+      unit: "",
+      sub: profileSub,
+      visual: null,
+    },
+  ]
+
+  const hints = ["Hover a day for details · arrow keys to explore", "Drag to orbit · Scroll to zoom · Double-click to reset"]
   const hint = hints[is3d && orbit ? 1 : 0]
 
   return (
     <section
       ref={rootRef}
-      className={"relative w-full rounded-xl border p-4 font-sans sm:p-5 " + className}
+      className={
+        "w-full font-sans " +
+        (full
+          ? "flex h-full w-full flex-col overflow-y-auto rounded-none border-0 p-4 sm:p-6 "
+          : "relative rounded-xl border p-4 sm:p-5 ") +
+        className
+      }
       style={{
-        background: "var(--color-background, #ffffff)",
+        background: full
+          ? "var(--color-fullscreen-bg, var(--color-background, #ffffff))"
+          : "var(--color-background, #ffffff)",
         color: "var(--color-foreground, #171717)",
         borderColor: "var(--color-border, #e5e5e5)",
       }}
     >
-      <header className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <h3 className="m-0 text-[15px] font-normal leading-snug">
-          {title ?? (
-            <>
-              <span className="font-semibold tabular-nums">{nf.format(stats.total)}</span> {noun(stats.total)} in the last year
-            </>
-          )}
-        </h3>
-        {showToggle && (
+      <header
+        className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b pb-3"
+        style={{ borderColor: "var(--color-border, #e5e5e5)" }}
+      >
+        {showToggle ? (
           <div
             role="group"
             aria-label="Chart view"
-            className="relative inline-flex rounded-lg border p-1"
+            className="inline-flex items-center gap-1 rounded-lg border p-1"
             style={{ borderColor: "var(--color-border, #e5e5e5)" }}
           >
-            <span
-              aria-hidden="true"
-              className="absolute top-1 bottom-1 left-1 w-12 rounded-md transition-transform duration-500 motion-reduce:transition-none"
-              style={{
-                background: "var(--color-foreground, #171717)",
-                transform: is3d ? "translateX(100%)" : "translateX(0)",
-                transitionTimingFunction: ease,
-              }}
-            />
-            {(["2d", "3d"] as const).map((v) => (
-              <button
-                key={v}
-                type="button"
-                aria-pressed={view === v}
-                aria-label={v === "2d" ? "Flat heat map" : "3D skyline"}
-                title={v === "2d" ? "Flat heat map" : "3D skyline"}
-                onClick={() => setView(v)}
-                className="relative z-10 grid h-10 w-12 cursor-pointer place-items-center rounded-md border-0 bg-transparent p-0 transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none"
-                style={{
-                  color:
-                    view === v
-                      ? "var(--color-toggle-active, var(--color-background, #ffffff))"
-                      : MUTED,
-                  outlineColor: "var(--color-foreground, #171717)",
-                }}
-              >
-                {v === "2d" ? <GridIcon /> : <CubeIcon />}
-              </button>
-            ))}
+            {(["3d", "2d"] as const).map((v) => {
+              const on = view === v
+              return (
+                <button
+                  key={v}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setView(v)}
+                  className="cursor-pointer rounded-md border px-3 py-1.5 text-[12px] font-medium transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none sm:px-3.5 sm:text-[12.5px]"
+                  style={{
+                    color: on ? "var(--color-foreground, #171717)" : MUTED,
+                    background: on ? "var(--color-tab-active, rgba(108,166,255,0.12))" : "transparent",
+                    borderColor: on ? "var(--color-tab-border, rgba(108,166,255,0.45))" : "transparent",
+                    outlineColor: "var(--color-foreground, #171717)",
+                  }}
+                >
+                  {v === "3d" ? "3D Skyline" : "2D Heatmap"}
+                </button>
+              )
+            })}
           </div>
+        ) : title ? (
+          <h3 className="m-0 text-[15px] font-normal leading-snug">{title}</h3>
+        ) : (
+          <span />
         )}
+
+        <span
+          className="hidden items-center rounded-full border px-3.5 py-1.5 text-[12px] xl:inline-flex"
+          style={{ color: MUTED, borderColor: "var(--color-border, #e5e5e5)" }}
+        >
+          {hint}
+        </span>
+
+        <div className="ml-auto flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => engine.current?.reset()}
+            aria-label="Reset view"
+            title="Reset view"
+            className="grid h-9 w-9 cursor-pointer place-items-center rounded-lg border bg-transparent transition-opacity duration-300 hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2"
+            style={{ borderColor: "var(--color-border, #e5e5e5)", color: MUTED }}
+          >
+            <ResetIcon />
+          </button>
+          <button
+            type="button"
+            onClick={toggleFull}
+            aria-label={full ? "Exit fullscreen" : "Fullscreen"}
+            aria-pressed={full}
+            title={full ? "Exit fullscreen" : "Fullscreen"}
+            className="grid h-9 w-9 cursor-pointer place-items-center rounded-lg border bg-transparent transition-opacity duration-300 hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2"
+            style={{ borderColor: "var(--color-border, #e5e5e5)", color: MUTED }}
+          >
+            <ExpandIcon collapsed={full} />
+          </button>
+        </div>
       </header>
 
-      <div className="relative rounded-lg border" style={{ borderColor: "var(--color-border, #e5e5e5)" }}>
-        <div className="relative px-3 pt-3 sm:px-4 sm:pt-4">
+      <div className="relative pt-1">
+        <div className="relative">
           <div
             ref={stageRef}
             className="relative w-full overflow-hidden rounded-md outline-offset-4 has-[:focus-visible]:outline-2"
@@ -1253,38 +1422,59 @@ export default function ContributionSkyline({
             />
 
             {showStats && corners && (
-              <>
+              <div
+                aria-hidden={!is3d}
+                className="pointer-events-none absolute top-2 right-2 text-right transition-[opacity,transform] motion-reduce:transition-none"
+                style={{
+                  opacity: is3d ? 1 : 0,
+                  transform: is3d ? "translateY(0)" : "translateY(-10px)",
+                  transitionDuration: is3d ? "600ms" : "300ms",
+                  transitionDelay: is3d ? Math.round(duration * 0.55) + "ms" : "0ms",
+                  transitionTimingFunction: ease,
+                }}
+              >
                 <div
-                  aria-hidden={!is3d}
-                  className="pointer-events-none absolute top-1 right-1 flex flex-col items-end gap-5 transition-[opacity,transform] motion-reduce:transition-none"
-                  style={{
-                    opacity: is3d ? 1 : 0,
-                    transform: is3d ? "translateY(0)" : "translateY(-10px)",
-                    transitionDuration: is3d ? "600ms" : "300ms",
-                    transitionDelay: is3d ? Math.round(duration * 0.55) + "ms" : "0ms",
-                    transitionTimingFunction: ease,
-                  }}
+                  className="text-[30px] font-semibold leading-none tracking-tight tabular-nums sm:text-[38px]"
+                  style={{ color: "var(--color-foreground, #171717)" }}
                 >
-                  <Stat {...statBlocks[0]} accent={theme.accent} size={bigSize} align="end" />
-                  <Stat {...statBlocks[1]} accent={theme.accent} size={bigSize} align="end" />
+                  {nf.format(stats.total)}
                 </div>
-                <div
-                  aria-hidden={!is3d}
-                  className="pointer-events-none absolute bottom-1 left-1 flex flex-col items-start gap-5 transition-[opacity,transform] motion-reduce:transition-none"
-                  style={{
-                    opacity: is3d ? 1 : 0,
-                    transform: is3d ? "translateY(0)" : "translateY(10px)",
-                    transitionDuration: is3d ? "600ms" : "300ms",
-                    transitionDelay: is3d ? Math.round(duration * 0.65) + "ms" : "0ms",
-                    transitionTimingFunction: ease,
-                  }}
-                >
-                  <Stat {...statBlocks[2]} accent={theme.accent} size={bigSize} align="start" />
-                  <Stat {...statBlocks[3]} accent={theme.accent} size={bigSize} align="start" />
+                <div className="mt-1.5 text-[12.5px]" style={{ color: MUTED }}>
+                  {noun(stats.total)} total
                 </div>
-              </>
+              </div>
             )}
           </div>
+
+          {showLegend && (
+            <div
+              className="absolute right-2 bottom-2 z-10 flex items-center gap-1.5 rounded-md px-1.5 py-1 text-[11.5px]"
+              style={{ color: MUTED }}
+              onMouseLeave={() => setLegendLevel(-1)}
+            >
+              <span className="mr-0.5">Less</span>
+              {theme.swatches.map((c, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  aria-label={"Highlight " + levelNames[i].toLowerCase() + " days"}
+                  aria-pressed={legendLevel === i}
+                  title={levelNames[i]}
+                  onMouseEnter={() => setLegendLevel(i)}
+                  onFocus={() => setLegendLevel(i)}
+                  onBlur={() => setLegendLevel(-1)}
+                  onClick={() => setLegendLevel((l) => (l === i ? -1 : i))}
+                  className="h-[11px] w-[11px] cursor-pointer rounded-[2px] border-0 p-0 transition-[background-color,transform] duration-500 hover:scale-125 focus-visible:outline-2 focus-visible:outline-offset-1 motion-reduce:transition-none"
+                  style={{
+                    background: c,
+                    outlineColor: "var(--color-foreground, #171717)",
+                    boxShadow: "inset 0 0 0 1px rgba(127,127,127,0.12)",
+                  }}
+                />
+              ))}
+              <span className="ml-0.5">More</span>
+            </div>
+          )}
 
           <div
             ref={tipRef}
@@ -1322,69 +1512,20 @@ export default function ContributionSkyline({
         </div>
 
         {showStats && (
-          <div
-            aria-hidden={!showRow}
-            className="grid transition-[grid-template-rows,opacity] motion-reduce:transition-none"
-            style={{
-              gridTemplateRows: showRow ? "1fr" : "0fr",
-              opacity: showRow ? 1 : 0,
-              transitionDuration: duration + "ms",
-              transitionTimingFunction: ease,
-            }}
-          >
-            <div className="min-h-0 overflow-hidden">
-              <div className="grid grid-cols-2 gap-x-4 gap-y-4 px-3 pt-4 pb-1 sm:px-4 md:grid-cols-4">
-                {statBlocks.map((b) => (
-                  <Stat key={b.label} {...b} accent={theme.accent} size={28} align="stack" />
-                ))}
-              </div>
-            </div>
+          <div className="grid grid-cols-2 gap-2.5 pt-4 md:grid-cols-4 md:gap-3">
+            {statBlocks.map((b) => (
+              <StatCard key={b.label} label={b.label} value={b.value} unit={b.unit} sub={b.sub}>
+                {b.visual}
+              </StatCard>
+            ))}
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-3 pt-3 pb-3 text-[12px] sm:px-4" style={{ color: MUTED }}>
-          {footer === undefined ? (
-            <span className="relative grid flex-1">
-              {hints.map((h) => (
-                <span
-                  key={h}
-                  aria-hidden={h !== hint}
-                  className="[grid-area:1/1] transition-opacity duration-500 motion-reduce:transition-none"
-                  style={{ opacity: h === hint ? 1 : 0 }}
-                >
-                  {h}
-                </span>
-              ))}
-            </span>
-          ) : (
-            <span className="flex-1">{footer}</span>
-          )}
-          {showLegend && (
-            <div className="flex items-center gap-1.5" onMouseLeave={() => setLegendLevel(-1)}>
-              <span className="mr-0.5">Less</span>
-              {theme.swatches.map((c, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  aria-label={"Highlight " + levelNames[i].toLowerCase() + " days"}
-                  aria-pressed={legendLevel === i}
-                  title={levelNames[i]}
-                  onMouseEnter={() => setLegendLevel(i)}
-                  onFocus={() => setLegendLevel(i)}
-                  onBlur={() => setLegendLevel(-1)}
-                  onClick={() => setLegendLevel((l) => (l === i ? -1 : i))}
-                  className="h-[11px] w-[11px] cursor-pointer rounded-[2px] border-0 p-0 transition-[background-color,transform] duration-500 hover:scale-125 focus-visible:outline-2 focus-visible:outline-offset-1 motion-reduce:transition-none"
-                  style={{
-                    background: c,
-                    outlineColor: "var(--color-foreground, #171717)",
-                    boxShadow: "inset 0 0 0 1px rgba(127,127,127,0.12)",
-                  }}
-                />
-              ))}
-              <span className="ml-0.5">More</span>
-            </div>
-          )}
-        </div>
+        {footer !== undefined && (
+          <div className="px-1 pt-3 text-[12px]" style={{ color: MUTED }}>
+            {footer}
+          </div>
+        )}
       </div>
 
       <p aria-live="polite" className="sr-only">
