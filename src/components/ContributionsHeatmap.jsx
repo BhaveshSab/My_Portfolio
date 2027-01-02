@@ -27,6 +27,9 @@ const SKYLINE_THEME_VARS = {
   '--color-foreground': '#eef4ff',
   '--color-border': 'rgba(143, 193, 255, 0.16)',
   '--color-muted-foreground': '#8296ba',
+  // Active 2D/3D toggle icon sits on the light thumb — must stay dark, so it
+  // cannot reuse --color-background (transparent here).
+  '--color-toggle-active': '#050914',
 };
 
 export default function ContributionsHeatmap({ embedded = false }) {
@@ -75,7 +78,7 @@ export default function ContributionsHeatmap({ embedded = false }) {
   const total = data ? data.totalContributions.toLocaleString('en-US') : '—';
 
   const skylineTitle = (
-    <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-[#8296ba]">
+    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8296ba] sm:text-[11px] sm:tracking-[0.25em]">
       Live from{' '}
       <a
         href={GITHUB_URL}

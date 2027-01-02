@@ -352,7 +352,7 @@ const quadPath = (ctx: CanvasRenderingContext2D, p: Float32Array, o: number, r: 
 }
 
 const GridIcon = () => (
-  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" style={{ maxWidth: "none" }}>
+  <svg viewBox="0 0 16 16" width="19" height="19" aria-hidden="true" style={{ maxWidth: "none" }}>
     <rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1" fill="currentColor" />
     <rect x="9" y="1.5" width="5.5" height="5.5" rx="1" fill="currentColor" />
     <rect x="1.5" y="9" width="5.5" height="5.5" rx="1" fill="currentColor" />
@@ -361,7 +361,7 @@ const GridIcon = () => (
 )
 
 const CubeIcon = () => (
-  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" style={{ maxWidth: "none" }}>
+  <svg viewBox="0 0 16 16" width="19" height="19" aria-hidden="true" style={{ maxWidth: "none" }}>
     <path d="M8 1.2 14.2 4.6v6.8L8 14.8 1.8 11.4V4.6Z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
     <path d="M1.8 4.6 8 8l6.2-3.4M8 8v6.8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
   </svg>
@@ -1197,12 +1197,12 @@ export default function ContributionSkyline({
           <div
             role="group"
             aria-label="Chart view"
-            className="relative inline-flex rounded-md border p-0.5"
+            className="relative inline-flex rounded-lg border p-1"
             style={{ borderColor: "var(--color-border, #e5e5e5)" }}
           >
             <span
               aria-hidden="true"
-              className="absolute top-0.5 bottom-0.5 left-0.5 w-8 rounded transition-transform duration-500 motion-reduce:transition-none"
+              className="absolute top-1 bottom-1 left-1 w-12 rounded-md transition-transform duration-500 motion-reduce:transition-none"
               style={{
                 background: "var(--color-foreground, #171717)",
                 transform: is3d ? "translateX(100%)" : "translateX(0)",
@@ -1217,9 +1217,12 @@ export default function ContributionSkyline({
                 aria-label={v === "2d" ? "Flat heat map" : "3D skyline"}
                 title={v === "2d" ? "Flat heat map" : "3D skyline"}
                 onClick={() => setView(v)}
-                className="relative z-10 grid h-7 w-8 cursor-pointer place-items-center rounded border-0 bg-transparent p-0 transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none"
+                className="relative z-10 grid h-10 w-12 cursor-pointer place-items-center rounded-md border-0 bg-transparent p-0 transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none"
                 style={{
-                  color: view === v ? "var(--color-background, #ffffff)" : MUTED,
+                  color:
+                    view === v
+                      ? "var(--color-toggle-active, var(--color-background, #ffffff))"
+                      : MUTED,
                   outlineColor: "var(--color-foreground, #171717)",
                 }}
               >

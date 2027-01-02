@@ -9,6 +9,8 @@ import {
   FiGithub,
   FiLinkedin,
   FiInstagram,
+  FiMail,
+  FiChevronRight,
   FiCopy,
   FiCheck,
 } from 'react-icons/fi';
@@ -44,6 +46,20 @@ const SOCIALS = [
     url: 'https://www.linkedin.com/in/bhavesh-sabnani-256946372/',
   },
   { Icon: FiInstagram, label: 'Instagram', url: 'https://www.instagram.com/bhaveshsab184' },
+];
+
+// Phone-only "Get in touch" card — one tap per link, icon + label + chevron.
+// GitHub's mark reads smaller at the same box size, so it is drawn larger.
+const GET_IN_TOUCH = [
+  { Icon: FiMail, label: 'Email', href: `mailto:${EMAIL}`, iconSize: 20 },
+  { Icon: FiGithub, label: 'GitHub', href: 'https://github.com/BhaveshSab', iconSize: 27 },
+  {
+    Icon: FiLinkedin,
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/bhavesh-sabnani-256946372/',
+    iconSize: 22,
+  },
+  { Icon: FiInstagram, label: 'Instagram', href: 'https://www.instagram.com/bhaveshsab184', iconSize: 22 },
 ];
 
 const Contact = () => {
@@ -213,30 +229,66 @@ const Contact = () => {
             </dl>
 
             {/* Links */}
-            <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <a
-                href="/resume.pdf"
-                download="Bhavesh_Sabnani_Resume.pdf"
-                className="inline-flex items-center gap-2.5 rounded-full border border-[#6ca6ff]/70 px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#6ca6ff] transition-colors duration-300 hover:bg-[#6ca6ff] hover:text-[#080d1a]"
-              >
-                <FiDownload aria-hidden />
-                Resume
-              </a>
+            <div className="mt-12">
+              {/* Phone — "Get in touch" card: every link one tap away */}
+              <div className="md:hidden">
+                <div className="rounded-2xl border border-[#a6b6d4]/20 bg-white/[0.02] p-4">
+                  <p className="mb-3.5 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.3em] text-[#e6eeff]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#6ca6ff]" />
+                    Get in touch
+                  </p>
+                  <div className="flex flex-col gap-2.5">
+                    {GET_IN_TOUCH.map(({ Icon: TouchIcon, label, href, iconSize }) => (
+                      <a
+                        key={label}
+                        href={href}
+                        {...(href.startsWith('http')
+                          ? { target: '_blank', rel: 'noopener noreferrer' }
+                          : {})}
+                        className="group flex items-center gap-3.5 rounded-xl border border-[#a6b6d4]/15 bg-[#0a1222]/70 px-4 py-3 transition-all duration-300 hover:border-[#6ca6ff]/50 hover:bg-[#6ca6ff]/[0.06] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff]"
+                      >
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#6ca6ff]/20 bg-[#6ca6ff]/10 text-[#8fbeff] transition-colors duration-300 group-hover:border-[#6ca6ff]/45 group-hover:text-[#cfe3ff]">
+                          <TouchIcon size={iconSize} aria-hidden />
+                        </span>
+                        <span className="text-[15px] font-medium tracking-wide text-[#eef4ff]">
+                          {label}
+                        </span>
+                        <FiChevronRight
+                          size={20}
+                          aria-hidden
+                          className="ml-auto shrink-0 text-[#8296ba] transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-[#6ca6ff]"
+                        />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
 
-              <div className="flex items-center gap-3">
-                {SOCIALS.map(({ Icon: SocialIcon, label, url }) => (
-                  <a
-                    key={label}
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    title={label}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#a6b6d4]/30 text-[#a9c6ff] transition-colors duration-300 hover:border-[#6ca6ff] hover:text-[#6ca6ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050914]"
-                  >
-                    <SocialIcon aria-hidden />
-                  </a>
-                ))}
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 md:mt-0">
+                <a
+                  href="/resume.pdf"
+                  download="Bhavesh_Sabnani_Resume.pdf"
+                  className="inline-flex items-center gap-2.5 rounded-full border border-[#6ca6ff]/70 px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#6ca6ff] transition-colors duration-300 hover:bg-[#6ca6ff] hover:text-[#080d1a]"
+                >
+                  <FiDownload aria-hidden />
+                  Resume
+                </a>
+
+                <div className="hidden items-center gap-3 md:flex">
+                  {SOCIALS.map(({ Icon: SocialIcon, label, url }) => (
+                    <a
+                      key={label}
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      title={label}
+                      className="flex h-10 w-10 items-center justify-center rounded-full border border-[#a6b6d4]/30 text-[#a9c6ff] transition-colors duration-300 hover:border-[#6ca6ff] hover:text-[#6ca6ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050914]"
+                    >
+                      <SocialIcon aria-hidden />
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </motion.div>
