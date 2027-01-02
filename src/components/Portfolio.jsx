@@ -39,7 +39,8 @@ import {
   FiCloud,
   FiGithub,
   FiPlay,
-  FiChevronDown,
+  FiMaximize2,
+  FiX,
 } from "react-icons/fi";
 import { TextShimmer } from "./ui/text-shimmer";
 import ProjectsScene from "./ui/projects-scene";
@@ -368,8 +369,7 @@ function DemoVideoFrame({ project }) {
    Clicking anywhere on the card (or the Details toggle) expands a
    deeper engineering panel: highlights, request flow, next step.
    --------------------------------------------------------------------- */
-function ProjectCardBody({ project, expanded, onToggle }) {
-  const reduceMotionSafe = useReducedMotion();
+function ProjectCardBody({ project }) {
   const shownMetrics = project.metrics.slice(0, 4);
   const topTech = project.techStack.slice(0, 5);
   const extraTech = project.techStack.length - topTech.length;
@@ -450,22 +450,6 @@ function ProjectCardBody({ project, expanded, onToggle }) {
             {GROUP_LABEL[project.group]} · {project.techStack.length} technologies
           </span>
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={onToggle}
-              aria-expanded={expanded}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-[10.5px] tracking-[0.06em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff] ${
-                expanded
-                  ? "border-[#6ca6ff] bg-[#6ca6ff]/10 text-[#cfe3ff]"
-                  : "border-[#263552] bg-[rgba(11,16,29,0.9)] text-[#c8d3ea] hover:border-[#6ca6ff] hover:text-[#f3f7ff]"
-              }`}
-            >
-              {expanded ? "Hide Details" : "More Details"}
-              <FiChevronDown
-                aria-hidden
-                className={`text-[13px] transition-transform duration-300 ${expanded ? "rotate-180" : ""}`}
-              />
-            </button>
             {project.githubUrl ? (
               <a
                 href={project.githubUrl}
@@ -495,76 +479,11 @@ function ProjectCardBody({ project, expanded, onToggle }) {
       <DemoVideoFrame project={project} />
       </div>
 
-      {/* EXPANDED DETAILS — deeper engineering panel behind a click */}
-      <AnimatePresence initial={false}>
-        {expanded ? (
-          <motion.div
-            key="details"
-            initial={reduceMotionSafe ? false : { height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.4, ease: EASE }}
-            className="overflow-hidden"
-          >
-            <div className="mt-4 grid gap-5 border-t border-[#162036] pt-5 lg:grid-cols-[1.05fr_1fr] lg:gap-7">
-              {/* Engineering highlights */}
-              <div>
-                <div className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-[#6ca6ff]">
-                  Engineering Highlights
-                </div>
-                <ul className="mt-3 space-y-2.5">
-                  {project.highlights.map((point, i) => (
-                    <li key={i} className="flex gap-2.5 text-[13px] leading-[1.6] text-[#c8d3ea]">
-                      <span className="mt-[3px] font-mono text-[10px] text-[#6ca6ff]">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Next step */}
-                <div className="mt-4 rounded-xl border border-[#1e2a42] bg-[rgba(12,19,34,0.7)] px-3.5 py-3">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8a99b8]">
-                    Next Step
-                  </div>
-                  <p className="mt-1.5 text-[12.5px] leading-[1.55] text-[#a6b6d4]">
-                    {project.nextStep}
-                  </p>
-                </div>
-              </div>
-
-              {/* Request flow + full stack */}
-              <div>
-                <div className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-[#6ca6ff]">
-                  Request Flow
-                </div>
-                <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                  {project.flow.map((node, i) => (
-                    <React.Fragment key={node}>
-                      <span className="rounded-lg border border-[#263552] bg-[rgba(7,11,21,0.85)] px-2.5 py-1.5 font-mono text-[10.5px] text-[#c8d3ea]">
-                        {node}
-                      </span>
-                      {i < project.flow.length - 1 ? (
-                        <span aria-hidden className="font-mono text-[11px] text-[#4a5d85]">→</span>
-                      ) : null}
-                    </React.Fragment>
-                  ))}
-                </div>
-
-                <div className="mt-5 font-mono text-[10.5px] uppercase tracking-[0.22em] text-[#6ca6ff]">
-                  Full Stack
-                </div>
-                <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                  {project.techStack.map((tech) => (
-                    <TechPill key={tech} name={tech} />
-                  ))}
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+      {/* Click hint — the full case study opens in a modal */}
+      <div className="mt-3 flex items-center justify-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-[#6f7f9e] transition-colors duration-200 group-hover:text-[#8ab4ff]">
+        <FiMaximize2 aria-hidden className="text-[11px]" />
+        Click card for full case study
+      </div>
     </div>
   );
 }
@@ -619,8 +538,7 @@ function useCardTilt(reduceMotion) {
    giving the scroll a physical "depth stack" feel. Clicking the card
    (outside links/video) expands the deeper engineering details.
    --------------------------------------------------------------------- */
-function StackCard({ project, nextProject, refs, reduceMotion, index, total }) {
-  const [expanded, setExpanded] = useState(false);
+function StackCard({ project, nextProject, refs, reduceMotion, index, total, onOpen }) {
   const isLast = index === total - 1;
   const sticky = !reduceMotion && !isLast;
   const tiltRef = useCardTilt(reduceMotion);
@@ -638,7 +556,7 @@ function StackCard({ project, nextProject, refs, reduceMotion, index, total }) {
 
   const handleCardClick = (e) => {
     if (e.target.closest("a, button, video")) return;
-    setExpanded((v) => !v);
+    onOpen(project);
   };
 
   return (
@@ -656,16 +574,228 @@ function StackCard({ project, nextProject, refs, reduceMotion, index, total }) {
       <div
         ref={tiltRef}
         onClick={handleCardClick}
-        className={`max-w-[1060px] mx-auto rounded-[32px] border border-[#22304d] bg-[linear-gradient(155deg,rgba(15,22,40,0.94)_0%,rgba(11,16,29,0.98)_55%,rgba(8,12,22,0.98)_100%)] p-4 shadow-[0_24px_64px_-24px_rgba(0,0,0,0.85)] transition-colors duration-300 hover:border-[#355084] hover:shadow-[0_36px_90px_-28px_rgba(0,0,0,0.9)] sm:p-6 md:p-7 ${
-          expanded ? "" : "cursor-pointer"
-        }`}
+        role="button"
+        tabIndex={0}
+        aria-label={`Open the full case study for ${project.title}`}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onOpen(project);
+          }
+        }}
+        className="group max-w-[1060px] mx-auto cursor-pointer rounded-[32px] border border-[#22304d] bg-[linear-gradient(155deg,rgba(15,22,40,0.94)_0%,rgba(11,16,29,0.98)_55%,rgba(8,12,22,0.98)_100%)] p-4 shadow-[0_24px_64px_-24px_rgba(0,0,0,0.85)] transition-colors duration-300 hover:border-[#355084] hover:shadow-[0_36px_90px_-28px_rgba(0,0,0,0.9)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff] sm:p-6 md:p-7"
       >
-        <ProjectCardBody
-          project={project}
-          expanded={expanded}
-          onToggle={() => setExpanded((v) => !v)}
-        />
+        <ProjectCardBody project={project} />
       </div>
+    </motion.div>
+  );
+}
+
+/* ---------------------------------------------------------------------
+   ProjectModal — the full case study. Opens when a card is clicked and
+   shows everything: demo video, problem, all metrics, engineering
+   highlights, request flow, full stack, next step and action links.
+   Closes via the X button, backdrop click or Escape. Locks page scroll.
+   --------------------------------------------------------------------- */
+function ProjectModal({ project, onClose }) {
+  const reduceMotion = useReducedMotion();
+
+  // Escape to close + scroll lock while open.
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [onClose]);
+
+  return (
+    <motion.div
+      initial={reduceMotion ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.25, ease: EASE }}
+      className="fixed inset-0 z-[300] flex items-center justify-center p-3 sm:p-6 md:p-8"
+    >
+      {/* Backdrop */}
+      <div
+        className="absolute inset-0 bg-[#02040a]/85 backdrop-blur-sm"
+        onClick={onClose}
+        aria-hidden="true"
+      />
+
+      <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${project.title} — full case study`}
+        initial={reduceMotion ? false : { opacity: 0, y: 44, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 28, scale: 0.97 }}
+        transition={{ duration: 0.38, ease: EASE }}
+        className="relative z-10 flex max-h-[92vh] w-full max-w-[1020px] flex-col overflow-hidden rounded-[28px] border border-[#22304d] bg-[linear-gradient(160deg,rgba(15,22,40,0.97)_0%,rgba(9,13,24,0.98)_60%,rgba(7,10,19,0.99)_100%)] shadow-[0_40px_120px_-30px_rgba(0,0,0,0.95)]"
+      >
+        {/* Sticky header with close button */}
+        <div className="flex items-start justify-between gap-4 border-b border-[#162036] px-5 py-4 sm:px-7 sm:py-5">
+          <div>
+            <div className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#6ca6ff]">
+              <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-[#3dd6b5]" aria-hidden="true" />
+              {project.category}
+            </div>
+            <h3 className="mt-1.5 text-[24px] font-bold leading-[1.15] tracking-[-0.02em] text-[#f3f7ff] sm:text-[30px]">
+              {project.title}
+            </h3>
+            <p className="mt-0.5 text-[12.5px] text-[#8a99b8] sm:text-[13px]">{project.tagline}</p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close case study"
+            className="shrink-0 rounded-lg border border-[#263552] bg-[rgba(11,16,29,0.9)] p-2 text-[#c8d3ea] transition-colors duration-200 hover:border-[#6ca6ff] hover:text-[#f3f7ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff]"
+          >
+            <FiX aria-hidden className="text-[16px]" />
+          </button>
+        </div>
+
+        {/* Scrollable body */}
+        <div className="overflow-y-auto px-5 py-5 sm:px-7 sm:py-6">
+          <div className="grid gap-6 lg:grid-cols-[1.02fr_1fr] lg:gap-7">
+            {/* LEFT — video, metrics, actions */}
+            <div className="flex flex-col gap-5">
+              <DemoVideoFrame project={project} />
+
+              {/* All metrics */}
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+                {project.metrics.map((metric) => {
+                  const valueNode = metric.href ? (
+                    <a
+                      href={metric.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${metric.value} ${metric.label}. Open the checks on GitHub`}
+                      className="font-mono text-[16px] font-semibold leading-tight text-[#8ab4ff] underline decoration-[#6ca6ff]/40 underline-offset-4 transition-colors hover:text-[#cfe3ff]"
+                    >
+                      {metric.value}
+                      <span aria-hidden className="ml-0.5 align-middle text-[11px]">↗</span>
+                    </a>
+                  ) : (
+                    <div className="font-mono text-[16px] font-semibold leading-tight text-[#8ab4ff]">
+                      {metric.value}
+                    </div>
+                  );
+                  return (
+                    <div
+                      key={metric.label}
+                      className="rounded-[10px] border border-[#1a263d] bg-[rgba(7,11,21,0.78)] px-3 py-2.5"
+                    >
+                      {valueNode}
+                      <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-[0.08em] text-[#6f7f9e]">
+                        {metric.label}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Action links */}
+              <div className="flex flex-wrap items-center gap-2">
+                {project.githubUrl ? (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#263552] bg-[rgba(11,16,29,0.9)] px-3.5 py-2 font-mono text-[11px] tracking-[0.06em] text-[#c8d3ea] transition-colors duration-200 hover:border-[#6ca6ff] hover:bg-[rgba(123,169,255,0.08)] hover:text-[#f3f7ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff]"
+                  >
+                    <FiGithub aria-hidden className="text-[12px]" />
+                    Source Code ↗
+                  </a>
+                ) : null}
+                {project.liveUrl ? (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#6ca6ff] px-4 py-2 font-mono text-[11px] font-semibold tracking-[0.06em] text-[#05070e] transition-all duration-200 hover:-translate-y-px hover:bg-[#8fbeff] hover:shadow-[0_0_22px_-4px_rgba(128,170,255,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8fbeff]"
+                  >
+                    Live Preview →
+                  </a>
+                ) : null}
+              </div>
+
+              {/* Request flow */}
+              <div className="rounded-xl border border-[#1e2a42] bg-[rgba(7,11,21,0.6)] p-4">
+                <div className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-[#6ca6ff]">
+                  Request Flow
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                  {project.flow.map((node, i) => (
+                    <React.Fragment key={node}>
+                      <span className="rounded-lg border border-[#263552] bg-[rgba(7,11,21,0.85)] px-2.5 py-1.5 font-mono text-[10.5px] text-[#c8d3ea]">
+                        {node}
+                      </span>
+                      {i < project.flow.length - 1 ? (
+                        <span aria-hidden className="font-mono text-[11px] text-[#4a5d85]">→</span>
+                      ) : null}
+                    </React.Fragment>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* RIGHT — problem, highlights, next step, full stack */}
+            <div className="flex flex-col gap-5">
+              <div>
+                <div className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-[#6ca6ff]">
+                  The Problem
+                </div>
+                <p className="mt-2.5 text-[13.5px] leading-[1.7] text-[#c8d3ea]">
+                  {project.problem}
+                </p>
+              </div>
+
+              <div>
+                <div className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-[#6ca6ff]">
+                  Engineering Highlights
+                </div>
+                <ul className="mt-3 space-y-3">
+                  {project.highlights.map((point, i) => (
+                    <li key={i} className="flex gap-3 text-[13px] leading-[1.65] text-[#c8d3ea]">
+                      <span className="mt-[3px] shrink-0 rounded-md border border-[#6ca6ff]/30 bg-[#6ca6ff]/10 px-1.5 py-0.5 font-mono text-[9.5px] text-[#8ab4ff]">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="rounded-xl border border-[#1e2a42] bg-[rgba(12,19,34,0.7)] px-3.5 py-3.5">
+                <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8a99b8]">
+                  Next Step
+                </div>
+                <p className="mt-1.5 text-[12.5px] leading-[1.6] text-[#a6b6d4]">
+                  {project.nextStep}
+                </p>
+              </div>
+
+              <div>
+                <div className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-[#6ca6ff]">
+                  Full Technology Stack
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                  {project.techStack.map((tech) => (
+                    <TechPill key={tech} name={tech} />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </motion.div>
     </motion.div>
   );
 }
@@ -682,6 +812,7 @@ export default function Portfolio() {
   const headerRef = useRef(null);
   const [headerLive, setHeaderLive] = useState(false);
   const [pendingOpen, setPendingOpen] = useState(null);
+  const [openProject, setOpenProject] = useState(null);
   const hashSynced = useRef(false);
   const reduceMotion = useReducedMotion();
 
@@ -889,9 +1020,17 @@ export default function Portfolio() {
             nextProject={index < visible.length - 1 ? visible[index + 1] : null}
             refs={stackRefs}
             reduceMotion={reduceMotion}
+            onOpen={setOpenProject}
           />
         ))}
       </div>
+
+      {/* Full case-study modal — opens on card click */}
+      <AnimatePresence>
+        {openProject ? (
+          <ProjectModal project={openProject} onClose={() => setOpenProject(null)} />
+        ) : null}
+      </AnimatePresence>
     </section>
   );
 }
