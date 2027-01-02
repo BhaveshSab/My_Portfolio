@@ -131,7 +131,7 @@ export default function Hero() {
           )}
         </motion.div>
 
-        {/* Quote + name */}
+        {/* Quote */}
         <motion.div variants={item} className="mt-7">
           <p
             className="text-[#eef4ff] text-base md:text-lg lg:text-xl italic leading-relaxed tracking-wide"
@@ -139,32 +139,23 @@ export default function Hero() {
           >
             &ldquo;Code is my craft. Impact is my goal.&rdquo;
           </p>
-          <div className="mt-2 flex items-center gap-2">
-            <span className="text-[#9c92ff] font-mono text-base md:text-lg">&lt; /&gt;</span>
-            <span
-              className="text-[#eef4ff] text-base md:text-lg font-medium tracking-wide"
-              style={{ textShadow: '0 1px 3px rgba(5,9,20,0.9)' }}
-            >
-              Bhavesh
-            </span>
-          </div>
         </motion.div>
 
-        {/* CTAs */}
-        <motion.div variants={item} className="mt-8 flex flex-wrap gap-4 md:gap-5">
+        {/* CTAs — compact, side by side */}
+        <motion.div variants={item} className="mt-8 flex flex-nowrap items-center gap-3 md:gap-4">
           <a
             href="#projects"
-            className="group inline-flex items-center gap-3 px-8 py-3 bg-[#6ca6ff] text-[#080d1a] font-mono text-xs md:text-sm uppercase tracking-[0.22em] hover:bg-[#8fbeff] transition-all duration-300 rounded-sm shadow-[0_0_28px_rgba(108,166,255,0.22)] hover:shadow-[0_0_36px_rgba(108,166,255,0.4)] font-semibold"
+            className="group inline-flex items-center gap-2 whitespace-nowrap px-5 py-2.5 md:px-6 md:py-2.5 bg-[#6ca6ff] text-[#080d1a] font-mono text-[11px] md:text-xs uppercase tracking-[0.18em] hover:bg-[#8fbeff] transition-all duration-300 rounded-sm shadow-[0_0_28px_rgba(108,166,255,0.22)] hover:shadow-[0_0_36px_rgba(108,166,255,0.4)] font-semibold"
           >
             Explore My Work
-            <FiArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+            <FiArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
           </a>
           <a
             href="/resume.pdf"
-            className="group inline-flex items-center gap-3 px-8 py-3 border border-[rgba(143,193,255,0.22)] bg-[rgba(14,23,42,0.58)] backdrop-blur-md text-[#eef4ff] font-mono text-xs md:text-sm uppercase tracking-[0.22em] hover:border-[rgba(123,109,255,0.52)] hover:text-[#cfe3ff] hover:shadow-[0_0_28px_rgba(123,109,255,0.2)] transition-all duration-300 rounded-sm"
+            className="group inline-flex items-center gap-2 whitespace-nowrap px-5 py-2.5 md:px-6 md:py-2.5 border border-[rgba(143,193,255,0.22)] bg-[rgba(14,23,42,0.58)] backdrop-blur-md text-[#eef4ff] font-mono text-[11px] md:text-xs uppercase tracking-[0.18em] hover:border-[rgba(123,109,255,0.52)] hover:text-[#cfe3ff] hover:shadow-[0_0_28px_rgba(123,109,255,0.2)] transition-all duration-300 rounded-sm"
           >
             Download Resume
-            <FiDownload size={18} className="transition-transform group-hover:translate-y-0.5" />
+            <FiDownload size={15} className="transition-transform group-hover:translate-y-0.5" />
           </a>
         </motion.div>
       </motion.div>

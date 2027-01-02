@@ -591,6 +591,24 @@ function StackCard({ project, nextProject, refs, reduceMotion, index, total, onO
   );
 }
 
+/* Key tokens inside highlight copy — numbers with units and important
+   engineering terms — rendered bold in ice-blue so they pop out. */
+const KEY_TOKEN_RE =
+  /(\b\d[\d.,]*(?:%|×)?(?:\s?(?:ms|s|kB|MB|endpoints|models|triggers|constraints|checks|services|rules|tests|targets|rows|trials|suites|controllers|handlers|views|tools|agents|repeats|pairs|jobs|VUs|req\/s))?(?!\w)|\b(?:SELECT \.\.\. FOR UPDATE|FOR UPDATE|DECIMAL\(\d+,\d+\)|REST API|PostgreSQL|Prisma|Stripe|Redis|JWT|RBAC|httpOnly|BullMQ|pgvector|Docker Compose|Nginx|Terraform|AWS|EC2|Prometheus|Alertmanager|Grafana|GitHub Actions|NestJS|React 18|React 19|TypeScript|Node\.js|Express|Python|MCP|WebRTC|DeepSeek|Deepgram|LLM|CI|S3)\b)/g;
+
+function HighlightText({ text }) {
+  const parts = text.split(KEY_TOKEN_RE);
+  return parts.map((part, i) =>
+    i % 2 === 1 ? (
+      <strong key={i} className="font-semibold text-[#8ab4ff]">
+        {part}
+      </strong>
+    ) : (
+      <React.Fragment key={i}>{part}</React.Fragment>
+    )
+  );
+}
+
 /* ---------------------------------------------------------------------
    ProjectModal — the full case study. Opens when a card is clicked and
    shows everything: demo video, problem, all metrics, engineering
@@ -763,11 +781,13 @@ function ProjectModal({ project, onClose }) {
                 </div>
                 <ul className="mt-3 space-y-3">
                   {project.highlights.map((point, i) => (
-                    <li key={i} className="flex gap-3 text-[13px] leading-[1.65] text-[#c8d3ea]">
-                      <span className="mt-[3px] shrink-0 rounded-md border border-[#6ca6ff]/30 bg-[#6ca6ff]/10 px-1.5 py-0.5 font-mono text-[9.5px] text-[#8ab4ff]">
+                    <li key={i} className="flex items-start gap-2.5 text-[13px] leading-[1.65] text-[#c8d3ea]">
+                      <span className="mt-[2px] shrink-0 font-mono text-[10px] font-semibold tracking-wider text-[#6ca6ff]/85">
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span>{point}</span>
+                      <span>
+                        <HighlightText text={point} />
+                      </span>
                     </li>
                   ))}
                 </ul>
