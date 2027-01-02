@@ -83,6 +83,17 @@ const ITEMS = [
     ],
   },
   {
+    id: 'microsoft-dp800',
+    year: '2026',
+    date: 'DEC 2026',
+    title: 'Microsoft Certified: SQL AI Developer Associate',
+    org: 'Microsoft · Exam DP-800',
+    points: [
+      'Passed Exam DP-800 — SQL AI Developer Associate (Dec 2026).',
+      'Credential ID: 6F13962EF9057390.',
+    ],
+  },
+  {
     id: 'redis',
     year: '2026',
     date: 'JUL 2026 – AUG 2026',

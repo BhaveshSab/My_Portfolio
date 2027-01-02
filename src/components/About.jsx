@@ -197,7 +197,7 @@ export default function About() {
     {
       icon: <FiAward size={22} />,
       title: 'Achievements',
-      desc: 'Redis dev (92%) · NPTEL C++ Elite (Top 5%) · 250+ LeetCode',
+      desc: 'Microsoft SQL AI Developer (DP-800) · Redis dev (92%) · NPTEL C++ Elite (Top 5%) · 250+ LeetCode',
     },
   ];
 
