@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { FiMenu, FiX, FiArrowUpRight } from 'react-icons/fi';
+import { FiMenu, FiX, FiArrowUpRight, FiSearch } from 'react-icons/fi';
 import CommandMenu from './CommandMenu';
 
 const navLinks = [
@@ -103,82 +103,99 @@ export default function Navbar() {
         />
       </button>
 
-      <nav
-        className={`fixed top-0 left-0 w-full z-[200] transition-all duration-500 ease-in-out border-b ${
-          isScrolled
-            ? 'py-4 bg-[rgba(8,13,26,0.52)] backdrop-blur-md border-[rgba(143,193,255,0.14)]'
-            : 'py-6 bg-transparent border-transparent'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center h-12">
+      <nav className="fixed left-0 top-0 z-[200] w-full px-3 pt-3 md:px-8 md:pt-4">
+        <div
+          className={`mx-auto flex h-[56px] max-w-[1360px] items-center justify-between gap-4 rounded-2xl border px-4 backdrop-blur-xl transition-all duration-500 md:px-6 ${
+            isScrolled
+              ? 'border-[rgba(143,193,255,0.16)] bg-[rgba(8,13,26,0.82)] shadow-[0_10px_34px_rgba(0,0,0,0.45)]'
+              : 'border-[rgba(143,193,255,0.12)] bg-[rgba(8,13,26,0.5)]'
+          }`}
+        >
           {/* Brand */}
           <div
-            className="flex items-center cursor-pointer"
+            className="flex shrink-0 cursor-pointer items-center"
             onClick={() => (window.location.href = '#')}
           >
-            <span className="text-[#eef4ff] text-xl font-bold tracking-[0.25em] uppercase leading-none">
-              Bhavesh<span className="text-[#a6b6d4]">.</span>
+            <span className="text-[17px] font-extrabold uppercase leading-none tracking-[0.18em] text-[#eef4ff] md:text-[19px]">
+              Bhavesh<span className="text-[#6ca6ff]">.</span>
             </span>
           </div>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center">
-            <ul className="flex space-x-12 items-center">
-              {navLinks.map((link) => (
+          {/* Desktop Navigation — centered links */}
+          <ul className="hidden items-center gap-6 md:flex lg:gap-9 xl:gap-11">
+            {navLinks.map((link) => {
+              const active = activeLink === link.name;
+              return (
                 <li key={link.name}>
                   <a
                     href={link.href}
                     onClick={() => setActiveLink(link.name)}
-                    aria-current={activeLink === link.name ? 'page' : undefined}
-                    className={`relative text-sm font-semibold uppercase tracking-[0.2em] transition-all duration-300 pb-1 group ${
-                      activeLink === link.name
-                        ? 'text-[#eef4ff]'
-                        : 'text-[#8296ba] hover:text-[#eef4ff]'
+                    aria-current={active ? 'page' : undefined}
+                    className={`relative block py-1 text-[11.5px] font-medium uppercase tracking-[0.16em] transition-colors duration-300 lg:text-[12.5px] ${
+                      active ? 'text-[#eef4ff]' : 'text-[#8296ba] hover:text-[#eef4ff]'
                     }`}
                   >
                     {link.name}
+                    {/* active indicator — short blue bar hugging the pill's bottom edge */}
                     <span
-                      className={`absolute left-0 bottom-0 h-[1px] bg-[#a6b6d4] transition-all duration-300 origin-left ${
-                        activeLink === link.name
-                          ? 'w-full scale-x-100 opacity-100'
-                          : 'w-full scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100'
+                      className={`absolute -bottom-[13px] left-1/2 h-[2px] -translate-x-1/2 rounded-full bg-[#6ca6ff] transition-all duration-300 ${
+                        active ? 'w-7 opacity-100' : 'w-0 opacity-0'
                       }`}
                     />
                   </a>
                 </li>
-              ))}
-            </ul>
+              );
+            })}
+          </ul>
 
-            {/* Command menu hint */}
+          {/* Desktop right — search pill + CTA */}
+          <div className="hidden items-center gap-3 md:flex">
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="ml-8 inline-flex items-center gap-2 rounded-md border border-[#64789c]/60 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#a6b6d4] transition-colors duration-200 hover:border-[#6ca6ff]/70 hover:text-[#8fbeff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050914]"
+              aria-label="Search (Ctrl K)"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#8fb2d8]/20 bg-[#0b1424]/60 px-2 py-1.5 text-[11px] text-[#a6b6d4] transition-colors duration-200 hover:border-[#6ca6ff]/50 hover:text-[#cfe3ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ca6ff]"
             >
-              Jump
-              <kbd className="rounded border border-[#64789c]/60 px-1 py-0.5 text-[10px] text-[#eef4ff]">
+              <kbd className="rounded border border-[#8fb2d8]/25 bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] leading-none text-[#eef4ff]">
+                ⌘K
+              </kbd>
+              <span className="px-0.5">Search</span>
+              <span className="text-[#64789c]">or</span>
+              <kbd className="rounded border border-[#8fb2d8]/25 bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] leading-none text-[#eef4ff]">
                 Ctrl K
               </kbd>
             </button>
 
-            {/* LET'S TALK button — far right */}
             <a
               href="#contactme"
-              className="ml-8 group inline-flex items-center gap-2.5 px-7 py-3 bg-[#6ca6ff] text-[#080d1a] text-xs font-semibold uppercase tracking-[0.2em] hover:bg-[#8fbeff] hover:shadow-[0_0_28px_rgba(108,166,255,0.35)] transition-all duration-300 rounded-sm"
+              className="group inline-flex items-center gap-1.5 rounded-lg bg-[#6ca6ff] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#080d1a] transition-all duration-300 hover:bg-[#8fbeff] hover:shadow-[0_0_24px_rgba(108,166,255,0.4)]"
             >
               Let&rsquo;s Talk
-              <FiArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              <FiArrowUpRight
+                size={15}
+                className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
             </a>
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden text-[#eef4ff]/60 hover:text-[#eef4ff] transition-colors z-[110]"
-            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            {isMobileMenuOpen ? <FiX size={28} /> : <FiMenu size={28} />}
-          </button>
+          {/* Mobile — search icon + menu toggle */}
+          <div className="flex items-center gap-2 md:hidden">
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              aria-label="Search"
+              className="grid h-9 w-9 place-items-center rounded-lg border border-[#8fb2d8]/20 text-[#a6b6d4] transition-colors hover:text-[#eef4ff]"
+            >
+              <FiSearch size={17} />
+            </button>
+            <button
+              className="grid h-9 w-9 place-items-center text-[#eef4ff]/70 transition-colors hover:text-[#eef4ff]"
+              aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            >
+              {isMobileMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
+            </button>
+          </div>
         </div>
       </nav>
 

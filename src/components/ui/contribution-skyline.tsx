@@ -594,9 +594,6 @@ export default function ContributionSkyline({
     let elev = 0
     let yawGoal = 0
     let elevGoal = 0
-    // wheel zoom in 3D (1 = fit), eased like the orbit
-    let zoom = 1
-    let zoomGoal = 1
     // layout
     let W = 0
     let H2 = 0
@@ -767,7 +764,7 @@ export default function ContributionSkyline({
       const ah = Hc - top - pad
       const bw = Math.max(1e-6, b.maxx - b.minx)
       const bh = Math.max(1e-6, b.maxy - b.miny)
-      const s = Math.min(aw / bw, ah / bh) * zoom
+      const s = Math.min(aw / bw, ah / bh)
       const ox = left + (aw - bw * s) / 2 - b.minx * s
       const oy = top + (ah - bh * s) / 2 - b.miny * s
       const { cs, sn, se, ce } = cam
@@ -925,12 +922,10 @@ export default function ContributionSkyline({
       const ko = reduced ? 1 : 1 - Math.exp(-dt * 12)
       yaw += (yawGoal - yaw) * ko
       elev += (elevGoal - elev) * ko
-      zoom += (zoomGoal - zoom) * ko
-      if (Math.abs(yawGoal - yaw) > 1e-4 || Math.abs(elevGoal - elev) > 1e-4 || Math.abs(zoomGoal - zoom) > 1e-3) moving = true
+      if (Math.abs(yawGoal - yaw) > 1e-4 || Math.abs(elevGoal - elev) > 1e-4) moving = true
       else {
         yaw = yawGoal
         elev = elevGoal
-        zoom = zoomGoal
       }
 
       const kc = reduced ? 1 : 1 - Math.exp(-dt * 7)
@@ -1066,14 +1061,6 @@ export default function ContributionSkyline({
     const onDbl = () => {
       yawGoal = 0
       elevGoal = 0
-      zoomGoal = 1
-      kick()
-    }
-
-    const onWheel = (ev: WheelEvent) => {
-      if (target !== 1 || !cfg.current.orbit) return
-      ev.preventDefault()
-      zoomGoal = Math.min(1.8, Math.max(0.7, zoomGoal * (ev.deltaY < 0 ? 1.12 : 1 / 1.12)))
       kick()
     }
 
@@ -1121,7 +1108,6 @@ export default function ContributionSkyline({
         if (goal === 0) {
           yawGoal = 0
           elevGoal = 0
-          zoomGoal = 1
         }
         canvas.style.cursor = cfg.current.orbit && target === 1 ? "grab" : "default"
         kick()
@@ -1173,7 +1159,6 @@ export default function ContributionSkyline({
     canvas.addEventListener("pointercancel", onCancel)
     canvas.addEventListener("pointerleave", onLeave)
     canvas.addEventListener("dblclick", onDbl)
-    canvas.addEventListener("wheel", onWheel, { passive: false })
     canvas.addEventListener("keydown", onKey)
     canvas.addEventListener("blur", onBlur)
 
@@ -1191,7 +1176,6 @@ export default function ContributionSkyline({
       reset: () => {
         yawGoal = 0
         elevGoal = 0
-        zoomGoal = 1
         kick()
       },
       tipWidth: (w: number) => {
@@ -1213,7 +1197,6 @@ export default function ContributionSkyline({
       canvas.removeEventListener("pointercancel", onCancel)
       canvas.removeEventListener("pointerleave", onLeave)
       canvas.removeEventListener("dblclick", onDbl)
-      canvas.removeEventListener("wheel", onWheel)
       canvas.removeEventListener("keydown", onKey)
       canvas.removeEventListener("blur", onBlur)
       engine.current = null
@@ -1311,7 +1294,7 @@ export default function ContributionSkyline({
     },
   ]
 
-  const hints = ["Hover a day for details · arrow keys to explore", "Drag to orbit · Scroll to zoom · Double-click to reset"]
+  const hints = ["Hover a day for details · arrow keys to explore", "Drag to orbit · Double-click to reset"]
   const hint = hints[is3d && orbit ? 1 : 0]
 
   return (
