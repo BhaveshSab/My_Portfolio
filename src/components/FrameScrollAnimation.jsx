@@ -1,7 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useSpring, useReducedMotion } from "framer-motion";
 import useIsMobile from '../utils/useIsMobile';
-import { createFrameSequence } from '../utils/frameSequence';
+import {
+  LAPTOP_FRAME_COUNT,
+  getLaptopFrameSequence,
+  isLaptopFirstFrameReady,
+  subscribeLaptopFrames,
+} from '../utils/laptopFrames';
 
 /**
  * "Welcome to my Portfolio" — the laptop cinematic.
@@ -9,8 +14,10 @@ import { createFrameSequence } from '../utils/frameSequence';
  * scrubs the 240-frame laptop-opening clip — gradual enough to still feel
  * cinematic, but short enough that About arrives noticeably sooner than the
  * original 600vh pacing.
- * The laptop video lives in src/assets/image2 (240 frames) — the person
- * footage in the hero (public/images, 63 frames) is separate and untouched.
+ * The laptop frames live in public/laptop-frames (240 plain static URLs) and
+ * are preloaded app-wide from src/utils/laptopFrames.js the moment the entry
+ * module runs — the person footage in the hero (public/images, 63 frames) is
+ * separate and untouched.
  *
  * Reliability fixes vs. the original implementation:
  *  - opacity/blur are scrubbed imperatively from the section-scoped progress
@@ -18,12 +25,7 @@ import { createFrameSequence } from '../utils/frameSequence';
  *    against whole-page scroll, which desynced the title from this section).
  *  - preload counts failures, resets safely, and never hangs the loader.
  */
-const DEFAULT_FRAME_COUNT = 240;
-const frameUrl = (index) =>
-  new URL(
-    `../assets/image2/ezgif-frame-${String(index + 1).padStart(3, "0")}.jpg`,
-    import.meta.url
-  ).href;
+const DEFAULT_FRAME_COUNT = LAPTOP_FRAME_COUNT;
 
 const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
   const containerRef = useRef(null);
@@ -114,31 +116,32 @@ const DesktopFrame = ({ frameCount = DEFAULT_FRAME_COUNT }) => {
     return () => clearTimeout(timer);
   }, [ready]);
 
-  // Preload ALL frames at page load — no viewport gating. The whole set is
-  // ~4.5MB of small 720p JPEGs, so every frame is queued the moment this
-  // section mounts (right after the initial render, while the hero is on
-  // screen). The first frames go out at high priority so the canvas can
-  // paint at once; the rest stream in at low priority in the background so
-  // the hero video/poster still win the first bytes. By the time the visitor
-  // scrolls to the laptop every frame is already decoded — scrubbing is instant.
+  // The 240-frame preload is kicked off once at app entry
+  // (src/utils/laptopFrames.js) — before React mounts and without waiting for
+  // any lazy chunk or scroll — so every frame is already in flight while the
+  // hero paints. Here we simply attach to that shared sequence: paint as soon
+  // as the first frame is decoded and repaint as the rest stream in. The
+  // shared sequence is intentionally NOT cancelled on unmount.
   useEffect(() => {
-    const sequence = createFrameSequence({
-      count: frameCount,
-      urlFor: frameUrl,
-      concurrency: 10,
-      eagerCount: frameCount,
-      onFirstFrame: () => setReady(true),
-      onProgress: (settled, total) => {
-        setLoadingProgress(Math.floor((settled / total) * 100));
-        // Never hang on the loader: if every frame has settled (even all
-        // failed), release the overlay instead of sitting at 100% forever.
-        if (settled >= total) setReady(true);
-        if (renderRef.current) renderRef.current();
-      },
-    });
+    const sequence = getLaptopFrameSequence();
+    if (!sequence) return undefined;
     sequenceRef.current = sequence;
+    if (isLaptopFirstFrameReady() || sequence.get(0)) setReady(true);
+    if (sequence.settled) {
+      setLoadingProgress(Math.floor((sequence.settled / frameCount) * 100));
+    }
+    const unsubscribe = subscribeLaptopFrames((event) => {
+      if (event.first) setReady(true);
+      if (event.settled !== undefined) {
+        setLoadingProgress(Math.floor((event.settled / event.total) * 100));
+        // Never hang on the loader: once every frame has settled (even if
+        // some failed) release the overlay instead of sitting at 100% forever.
+        if (event.settled >= event.total) setReady(true);
+        if (renderRef.current) renderRef.current();
+      }
+    });
     return () => {
-      sequence.cancel();
+      unsubscribe();
       if (sequenceRef.current === sequence) sequenceRef.current = null;
     };
   }, [frameCount]);

@@ -2,9 +2,12 @@ import React, { Suspense, lazy } from 'react';
 import Hero from './components/Hero';
 import Navbar from './components/Navbar';
 import CursorGlow from './components/CursorGlow';
+// The laptop cinematic is the very next section after the hero, so it is
+// bundled eagerly: a lazy import here would sit behind the single Suspense
+// boundary (waiting for every other section's chunk) and mount too late.
+import FrameScrollAnimation from './components/FrameScrollAnimation';
 
 // Lazy load non-critical sections for performance
-const FrameScrollAnimation = lazy(() => import('./components/FrameScrollAnimation'));
 const About = lazy(() => import('./components/About'));
 const TechStackOrbit = lazy(() => import('./components/TechStackOrbit'));
 const EducationMilestonesTimeline = lazy(() => import('./components/EducationMilestonesTimeline'));

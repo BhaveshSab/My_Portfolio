@@ -15,6 +15,10 @@
          (An earlier `preload as="video"` for the mp4 forced a wasted 17MB
          download alongside the webm and starved the first load.) -->
     <link rel="preload" as="image" href="/hero-bg-poster.jpg" fetchpriority="high" />
+    <!-- First laptop frame (the cinematic's opening shot) — fetched the moment
+         the HTML parses so the canvas has something to paint instantly; the
+         remaining 239 frames are kicked off by the app entry module. -->
+    <link rel="preload" as="image" href="/laptop-frames/ezgif-frame-001.jpg" fetchpriority="high" media="(min-width: 768px)" />
   </head>
   <body>
     <div id="root"></div>

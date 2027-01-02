@@ -17,6 +17,7 @@ export function createFrameSequence({
   urlFor,
   concurrency = 6,
   eagerCount = count,
+  highPriorityCount = 8,
   onFirstFrame,
   onProgress,
 }) {
@@ -75,9 +76,9 @@ export function createFrameSequence({
 
       const img = new Image();
       img.decoding = 'async';
-      // First frames are urgent (paint the canvas now); the rest stream in
-      // at low priority so they never starve the hero video or API calls.
-      img.fetchPriority = index < 8 ? 'high' : 'low';
+      // The first frames are urgent (paint the canvas now); the rest stay at
+      // normal priority so they are not starved behind other low-priority work.
+      img.fetchPriority = index < highPriorityCount ? 'high' : 'auto';
 
       const finish = () => {
         active -= 1;
