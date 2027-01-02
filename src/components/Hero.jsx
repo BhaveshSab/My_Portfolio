@@ -98,9 +98,23 @@ export default function Hero() {
         initial={reduceMotion ? false : 'hidden'}
         animate={reduceMotion || reveal ? 'show' : 'hidden'}
         variants={stagger}
-        className="relative z-50 w-full max-w-[720px] px-6 py-24 sm:px-10 md:px-[6%] lg:px-[7%]"
+        className="relative z-50 flex w-full max-w-[860px] flex-col px-6 py-24 sm:px-10 md:px-[6%] lg:px-[6%]"
       >
-        <motion.div variants={item}>
+        {/* Role tags — phones: under the paragraph; desktop: on top of the headline */}
+        <motion.div
+          variants={item}
+          className="order-2 mt-6 flex flex-nowrap items-center gap-x-5 md:order-1 md:mt-0 md:mb-5 md:gap-x-8"
+        >
+          {['Software Engineer', 'Full Stack Development'].map(
+            (role, i) => (
+              <RoleLine key={role} dot={ROLE_DOTS[i % ROLE_DOTS.length]}>
+                {role}
+              </RoleLine>
+            )
+          )}
+        </motion.div>
+
+        <motion.div variants={item} className="order-1 md:order-2">
           <h1 className="text-3xl sm:text-4xl md:text-6xl xl:text-[clamp(3.5rem,4.2vw,5.25rem)] font-black tracking-tight leading-[0.98] uppercase drop-shadow-[0_4px_18px_rgba(5,9,20,0.8)]">
             <TextShimmer
               className="whitespace-pre-line [--base-gradient-color:#cfe3ff]"
@@ -125,29 +139,11 @@ export default function Hero() {
           </p>
         </motion.div>
 
-        {/* Role tags — two, side by side */}
-        <motion.div variants={item} className="mt-6 md:mt-8 flex flex-nowrap items-center gap-x-5 md:gap-x-8">
-          {['Software Engineer', 'Full Stack Development'].map(
-            (role, i) => (
-              <RoleLine key={role} dot={ROLE_DOTS[i % ROLE_DOTS.length]}>
-                {role}
-              </RoleLine>
-            )
-          )}
-        </motion.div>
-
-        {/* Quote */}
-        <motion.div variants={item} className="mt-7">
-          <p
-            className="text-[#eef4ff] text-base md:text-lg lg:text-xl italic leading-relaxed tracking-wide"
-            style={{ textShadow: '0 1px 3px rgba(5,9,20,0.9), 0 2px 14px rgba(5,9,20,0.75)' }}
-          >
-            &ldquo;Code is my craft. Impact is my goal.&rdquo;
-          </p>
-        </motion.div>
-
         {/* CTAs — larger, rounded, side by side */}
-        <motion.div variants={item} className="mt-8 flex flex-nowrap items-center gap-2.5 sm:gap-4 md:gap-5">
+        <motion.div
+          variants={item}
+          className="order-4 mt-8 flex flex-nowrap items-center gap-2.5 sm:gap-4 md:order-3 md:mt-7 md:gap-5"
+        >
           <a
             href="#projects"
             className="group inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap px-4 py-2.5 sm:px-7 sm:py-3 md:px-8 md:py-3.5 bg-[#6ca6ff] text-[#080d1a] font-mono text-[10.5px] sm:text-xs md:text-sm uppercase tracking-[0.16em] md:tracking-[0.2em] hover:bg-[#8fbeff] transition-all duration-300 rounded-xl shadow-[0_0_28px_rgba(108,166,255,0.22)] hover:shadow-[0_0_36px_rgba(108,166,255,0.4)] font-semibold"
@@ -162,6 +158,16 @@ export default function Hero() {
             Download Resume
             <FiDownload size={18} className="transition-transform group-hover:translate-y-0.5" />
           </a>
+        </motion.div>
+
+        {/* Quote — phones: between roles and CTAs; desktop: under the CTAs */}
+        <motion.div variants={item} className="order-3 mt-7 md:order-4 md:mt-6">
+          <p
+            className="text-[#eef4ff] text-base md:text-lg lg:text-xl italic leading-relaxed tracking-wide"
+            style={{ textShadow: '0 1px 3px rgba(5,9,20,0.9), 0 2px 14px rgba(5,9,20,0.75)' }}
+          >
+            &ldquo;Code is my craft. Impact is my goal.&rdquo;
+          </p>
         </motion.div>
       </motion.div>
 
