@@ -87,15 +87,6 @@ export default function Hero() {
         className="relative z-50 w-full max-w-[720px] px-6 py-24 sm:px-10 md:px-[6%] lg:px-[7%]"
       >
         <motion.div variants={item}>
-          <p
-            className="text-[#eef4ff] text-sm md:text-lg tracking-[0.3em] uppercase"
-            style={{ textShadow: '0 1px 3px rgba(5,9,20,0.9), 0 2px 12px rgba(5,9,20,0.7)' }}
-          >
-            Bhavesh Sabnani.
-          </p>
-        </motion.div>
-
-        <motion.div variants={item} className="mt-4">
           <h1 className="text-3xl sm:text-4xl md:text-6xl xl:text-[clamp(3.5rem,4.2vw,5.25rem)] font-black tracking-tight leading-[0.98] uppercase drop-shadow-[0_4px_18px_rgba(5,9,20,0.8)]">
             <TextShimmer
               className="whitespace-pre-line [--base-gradient-color:#cfe3ff]"

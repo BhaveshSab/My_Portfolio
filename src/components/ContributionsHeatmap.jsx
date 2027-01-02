@@ -17,7 +17,9 @@ import ContributionSkyline from './ui/contribution-skyline';
  * so the canvas bars, legend, stats and tooltip all blend with the site.
  */
 
-const LEVEL_RAMP = ['#1a3060', '#2f53a8', '#5478f0', '#6ca6ff'];
+// Every bar the same ice-blue regardless of level — height still carries the
+// data; empty (zero-contribution) days keep the component's dark ground tile.
+const LEVEL_RAMP = ['#6ca6ff', '#6ca6ff', '#6ca6ff', '#6ca6ff'];
 const GITHUB_URL = 'https://github.com/BhaveshSab';
 
 const SKYLINE_THEME_VARS = {
